@@ -1,0 +1,1505 @@
+<title>藝文星際通訊站討論室</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：頂部分頁 → 每頁左「可操作的原型」右「要和您討論」；手機改上下排 */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --sunk:#eceeea; --ink:#1d2320; --muted:#5d6661;
+  --line:#cfd4cf; --wire:#9aa39e; --accent:#2c6a5c; --accent-ink:#ffffff; --accent-soft:#e2efeb;
+  --warn:#a3541a; --warn-soft:#f7e9dd; --ok:#2c6a5c;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141816; --surface:#1c211f; --sunk:#232926; --ink:#e7ebe8; --muted:#a2aca6;
+  --line:#38403c; --wire:#6d7772; --accent:#6fc1ac; --accent-ink:#0f1a17; --accent-soft:#1f3530;
+  --warn:#e3a06c; --warn-soft:#3a2a1e; --ok:#6fc1ac; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141816; --surface:#1c211f; --sunk:#232926; --ink:#e7ebe8; --muted:#a2aca6;
+  --line:#38403c; --wire:#6d7772; --accent:#6fc1ac; --accent-ink:#0f1a17; --accent-soft:#1f3530;
+  --warn:#e3a06c; --warn-soft:#3a2a1e; --ok:#6fc1ac; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(22px,3vw,28px)} h2{font-size:20px} h3{font-size:16px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.topin{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.brand{font-weight:700;margin-right:auto}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.prog{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ink)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:999px;font-size:14px;border:1px solid transparent}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+nav.tabs a:hover{border-color:var(--line)}
+main{padding-block:24px 80px}
+.view{display:flex;flex-direction:column;gap:20px}
+.lead{color:var(--muted);max-width:68ch}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.panel>h3{margin-bottom:10px}
+.hint{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);letter-spacing:.02em}
+.tag.new{background:var(--accent-soft);color:var(--accent)}
+.tag.fix{background:var(--warn-soft);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.sm{padding:7px 11px;font-size:13px;min-height:36px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.sim{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+.sim .label{font-size:12px;color:var(--muted);margin-right:4px}
+
+/* 手機原型 */
+.stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:320px;max-width:100%;border:2px solid var(--ink);border-radius:30px;padding:14px;background:var(--surface);min-height:580px;display:flex;flex-direction:column;gap:10px;position:relative}
+.pbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.steps{display:flex;gap:4px}.steps i{width:22px;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--ink)}
+.ph-title{font-weight:700;font-size:17px}
+.planets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.planet{border:1.5px dashed var(--wire);border-radius:12px;padding:10px 8px;text-align:center;background:var(--surface);min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.planet:last-child:nth-child(odd){grid-column:span 2}
+.site.tb{width:768px;max-width:100%;border-radius:18px}
+.site.tb .splanets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.site.tb .slist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.devbar{margin-bottom:10px}
+.phone.tb{width:min(600px,100%);border-radius:18px;min-height:520px}
+.phone.pc{width:min(960px,100%);border-radius:12px;min-height:480px;padding:18px 28px}
+.phone.tb .planets{grid-template-columns:repeat(3,1fr)}
+.phone.pc .planets{grid-template-columns:repeat(5,1fr)}
+.phone.tb .planet:last-child,.phone.pc .planet:last-child{grid-column:auto}
+.phone.pc .rules,.phone.tb .rules{border-radius:12px}
+
+.planet b{font-size:14px}.planet span{font-size:12px;color:var(--muted)}
+.planet[aria-pressed="true"]{border:2px solid var(--ink);background:var(--sunk)}
+.planet[disabled]{opacity:.4}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;font-weight:500}
+.field textarea,.field select{border:1.5px solid var(--wire);border-radius:8px;padding:8px;background:var(--surface);width:100%}
+.field textarea{min-height:84px;resize:none}
+.count{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.count.bad{color:var(--warn);font-weight:700}
+.err{font-size:12.5px;color:var(--warn);min-height:1.2em}
+.ex{border:1px solid var(--line);border-radius:999px;padding:7px 11px;min-height:34px;font-size:12.5px;background:var(--surface)}
+.preview{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sunk)}
+.fine{font-size:11.5px;color:var(--muted)}
+.cta{border:2px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:999px;padding:10px;font-weight:700;width:100%}
+.cta[disabled]{background:var(--surface);color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.cta.ghost{background:var(--surface);color:var(--ink);font-weight:500;border-width:1.5px}
+.grow{flex:1}
+.code{font:700 26px/1 var(--mono);letter-spacing:.04em;text-align:center}
+.track{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.track li{display:flex;gap:8px;align-items:center;list-style:none;color:var(--muted)}
+.track ol{margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--wire);flex:none}
+.track li.done{color:var(--ink)}.track li.done .dot{background:var(--ink);border-color:var(--ink)}
+.track li.now{color:var(--ink);font-weight:700}.track li.now .dot{border-color:var(--accent);background:var(--accent)}
+.card916{border:1.5px dashed var(--wire);border-radius:10px;aspect-ratio:9/12;max-width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px;text-align:center;font-size:13px;color:var(--muted)}
+.card916 b{color:var(--ink);font-size:15px}
+.toast{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:var(--surface);border-radius:10px;padding:10px 12px;font-size:13px}
+.notes{display:flex;flex-direction:column;gap:8px;max-width:420px;min-width:0;flex:1}
+.note{border-left:3px solid var(--line);padding-left:10px;font-size:13.5px}
+.note b{display:block}
+
+/* 討論面板 */
+.qlist{display:flex;flex-direction:column;gap:14px}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.q.answered{border-color:var(--accent)}
+.qhead{display:flex;gap:8px;align-items:flex-start}
+.qid{font:600 12px/1.8 var(--mono);color:var(--muted);flex:none}
+.qtext{font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input{margin-top:4px;accent-color:var(--accent)}
+.opt .rec{margin-left:auto;flex:none}
+.q textarea,.q input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);width:100%;min-height:40px;resize:vertical}
+.qfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.saved{font-size:12.5px;color:var(--muted)}
+.latest{font-size:13px;background:var(--sunk);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.latest b{font-weight:700}
+.status{font-size:13px;padding:10px 12px;border-radius:8px;background:var(--sunk)}
+.status.ok{background:var(--accent-soft);color:var(--ink)}
+.status.warn{background:var(--warn-soft)}
+
+/* 訊號牆原型 */
+.walls{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.wallbox{display:flex;flex-direction:column;gap:6px;min-width:0}
+.screen{border:3px solid var(--ink);background:var(--sunk);position:relative;overflow:hidden}
+.s768{width:min(360px,100%);aspect-ratio:1/1}
+.s768:fullscreen{width:100vmin;height:100vmin;margin:auto}
+.s1792{width:min(640px,100%);aspect-ratio:1792/768}
+.block{position:absolute;border:2px dashed var(--warn);background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--warn) 14%,transparent) 6px 12px);color:var(--warn);font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding:2px;pointer-events:none}
+.row3{position:absolute;left:4%;right:4%;top:20%;display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.row3 .bubble{position:static;max-width:none}
+.slogan{position:absolute;top:8%;left:0;right:0;text-align:center;font-weight:700;font-size:13px}
+.screen .hd{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.bubble{position:absolute;background:var(--surface);border:1.5px solid var(--ink);border-radius:12px;padding:6px 9px;font-size:12px;max-width:62%;transition:opacity .4s}
+.bubble small{display:block;color:var(--muted);font-size:10.5px}
+.orb{position:absolute;width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--wire);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);background:var(--surface)}
+.stats{position:absolute;left:10px;bottom:10px;font-size:11px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.qr{position:absolute;right:10px;bottom:10px;width:54px;height:54px;border:1.5px dashed var(--wire);background:var(--surface);font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.one{position:absolute;inset:24px 12px 30px 12px;display:flex;align-items:center;gap:10px}
+.one .txt{font-weight:700;line-height:1.35}
+.one small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.badge{position:absolute;top:28px;left:10px;font-size:10.5px;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:1px 6px}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);text-align:center;padding:16px}
+.meter{font-size:13px;font-variant-numeric:tabular-nums}
+.site{margin-top:12px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);overflow:hidden;margin-inline:auto;width:100%;transition:width .2s}
+.site.mb{width:375px;max-width:100%;border-radius:28px}
+.site .sbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.site .shero{padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;background:var(--sunk)}
+.site .shero h2{font-size:22px}
+.site .sstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.site .sstats div{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--surface);font-size:13px;font-variant-numeric:tabular-nums}
+.site .sstats b{display:block;font-size:18px}
+.site .ssec{padding:16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.site .splanets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.site.mb .splanets{grid-template-columns:1fr 1fr}
+.site .sp{border:1px dashed var(--wire);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-size:13px}
+.site .sp .ball{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--sunk)}
+.site .sp .msg{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface);font-size:12.5px;width:100%}
+.site .slist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.site.mb .slist{grid-template-columns:1fr}
+.site .sfoot{padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.site{transition:none}}
+
+.howto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.howto div{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;background:var(--surface)}
+.howto b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.howto i{color:var(--muted);font-style:normal}
+nav.tabs a .cnt{margin-left:6px;font-size:11px;font-variant-numeric:tabular-nums;opacity:.75}
+nav.tabs a.done .cnt::before{content:"✓ "}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.sumrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bar{height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent)}
+@media (max-width:520px){.sumrow{grid-template-columns:1fr auto}.sumrow .bar{grid-column:1/-1;order:3}}
+
+.admin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;min-height:380px}
+.anav{display:flex;flex-direction:column;gap:4px}
+.anavi{text-align:left;border:1px solid transparent;background:none;padding:7px 10px;border-radius:8px;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}
+.anavi:hover{border-color:var(--line)}
+.anavi[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.amain{display:flex;flex-direction:column;gap:8px;min-width:0}
+.alogin{grid-column:1/-1;width:100%;max-width:320px;margin:24px auto;display:flex;flex-direction:column;gap:10px}
+.fakefield{border:1.5px solid var(--wire);border-radius:8px;padding:9px 10px;color:var(--muted)}
+.tgl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;background:var(--surface);font-size:13px;cursor:pointer}
+.tgl .knob{width:32px;height:18px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.tgl .knob::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
+.tgl[aria-checked="true"] .knob{background:var(--accent)}
+.tgl[aria-checked="true"] .knob::after{left:16px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:inherit;cursor:pointer}
+.rules{position:absolute;inset:0;background:var(--surface);border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.rules ol{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.admin{grid-template-columns:1fr}.anav{flex-direction:row;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.tgl .knob::after{transition:none}}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.vopt{position:relative;display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;font-size:13.5px;line-height:1.4;background:var(--surface)}
+.vopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.vopt:has(input:focus-visible),.sopt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.vopt input,.sopt input{position:absolute;opacity:0;width:1px;height:1px}
+.vopt .rec{align-self:flex-start}
+.viz{display:block;width:100%;height:auto;stroke:var(--ink);fill:none;stroke-width:1.5}
+.viz text{fill:var(--ink);stroke:none;font-size:8.5px;text-anchor:middle;font-family:var(--font)}
+.viz .f{fill:var(--sunk)} .viz .a{fill:var(--accent);stroke:var(--accent)} .viz text.at{fill:var(--accent-ink)} .viz .m{stroke:var(--muted);stroke-dasharray:3 2}
+.q.compact{padding:10px 12px;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sopt{position:relative;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13.5px;cursor:pointer;background:var(--surface)}
+.sopt:has(input:checked){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.q.compact .latest{font-size:12px}
+.q.compact .qfoot .btn{padding:2px 10px;min-height:0;font-size:12px}
+
+.wfbox{border:1.5px dashed var(--wire);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px;background:var(--surface)}
+.wfrow{display:flex;gap:6px;flex-wrap:wrap}
+.wfrow span{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--sunk)}
+.wfbtn{align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700}
+
+/* 牆面以實際像素繪製再等比縮小：下列尺寸都是 LED 上的真實像素 */
+.cv{position:absolute;left:0;top:0;transform-origin:0 0}
+.cv .hd{top:18px;left:24px;right:24px;font-size:22px}
+.cv .bubble{border-width:3px;border-radius:26px;padding:14px 20px;font-size:28px;line-height:1.35}
+.cv .bubble small{font-size:18px;margin-top:4px}
+.cv .orb{width:96px;height:96px;border-width:3px;font-size:20px}
+.cv .stats{font-size:22px;padding:8px 14px;border-radius:10px;border-width:2px}
+.cv .qr{width:120px;height:120px;border-width:3px;font-size:20px}
+.cv .slogan{font-size:44px;top:6%;color:var(--muted)}
+.visual{position:absolute;border:3px dashed var(--wire);border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px;background:
+  linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px)),
+  linear-gradient(to top left,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px))}
+.cv .badge{font-size:20px;padding:4px 12px;top:60px;left:24px}
+.cv .block{font-size:22px;border-width:3px;padding:6px}
+.cv .idle{font-size:30px;gap:12px}
+.cv .row3 .bubble{font-size:34px}
+.kvbg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,color-mix(in srgb,var(--wire) 12%,transparent) 22px 23px)}
+.kvbg span{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:20px;color:var(--muted);background:var(--sunk);padding:2px 12px;border-radius:999px}
+.logo{position:absolute;left:24px;top:20px;width:150px;height:56px;border:3px dashed var(--wire);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);background:var(--surface)}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.pl .ball{position:relative;border-radius:50%;border:3px solid var(--ink);background:var(--sunk);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pl .ball::after{content:"";position:absolute;left:-28%;right:-28%;top:38%;height:24%;border:3px solid var(--wire);border-radius:50%;transform:rotate(-14deg)}
+.pl .pname{font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px}
+.cv .pl .bubble{position:relative;max-width:none;text-align:center;transition:outline-color .3s}
+.cv .pl .bubble::before{content:"";position:absolute;top:-14px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom:14px solid var(--ink)}
+.cv .pl .bubble.wait{color:var(--muted);border-style:dashed}
+.cv .pl.fresh .bubble{outline:6px solid var(--accent);outline-offset:4px}
+.pl.s .ball{width:72px;height:72px;font-size:14px}.pl.s .pname{font-size:18px;padding:2px 12px}
+.cv .pl.s .bubble{width:200px;font-size:19px;padding:8px 12px}.cv .pl.s .bubble small{font-size:14px}
+.pl.l .ball{width:112px;height:112px;font-size:18px}.pl.l .pname{font-size:26px;padding:3px 16px}
+.cv .pl.l .bubble{width:290px;font-size:28px;padding:12px 16px}.cv .pl.l .bubble small{font-size:18px}
+@media (prefers-reduced-motion:reduce){.cv .pl .bubble{transition:none}}
+@media (prefers-reduced-motion:reduce){.bubble{transition:none}}
+
+/* 控制台與後台 */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);font-weight:500}
+.tbl tr.sel{background:var(--accent-soft)}
+.tbl tr.late td:first-child{box-shadow:inset 3px 0 var(--warn)}
+.scroll{overflow-x:auto}
+.kbd{font:600 12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface)}
+.qitem{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.qitem .t{flex:1;min-width:0}
+.undo{display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--surface);border-radius:8px;padding:8px 12px;font-size:13.5px}
+.undo button{background:none;border:1px solid var(--surface);color:var(--surface);border-radius:6px;padding:2px 10px}
+.tree{font:13px/1.7 var(--mono);background:var(--sunk);border-radius:8px;padding:12px 14px;white-space:pre;overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.flowline span{border:1.5px solid var(--ink);border-radius:6px;padding:4px 9px;background:var(--surface)}
+.flowline i{color:var(--muted);font-style:normal}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topin">
+      <div class="brand">藝文星際通訊站｜UI/UX 討論室<small>亞巨多媒體 × 台北市電腦商業同業公會　2026/12/01 第 1 版</small></div>
+      <label class="prog" for="who">您的稱呼 <input id="who" type="text" maxlength="40" placeholder="例：蘇先生" style="width:8.5em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface)"></label>
+      <div class="prog" id="prog" role="status">已回覆 <b>0</b>／0 題</div>
+      <button class="btn sm pri" id="sendAll" type="button">送出回覆</button>
+      <button class="btn sm" id="copyAll" type="button">複製我的回覆</button>
+    </div>
+    <nav class="tabs" aria-label="討論分頁">
+      <a href="#overview">開始</a>
+      <a href="#flow">手機留言</a>
+      <a href="#online">全國線上網站</a>
+      <a href="#explore">大家的訊號</a>
+      <a href="#wall">LED 訊號牆</a>
+      <a href="#ops">控制台與審核</a>
+      <a href="#pages">後台原型</a>
+      <a href="#req">需求總表</a>
+      <a href="#copy">文字確認</a>
+      <a href="#all">全部題目</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 怎麼看 -->
+<section class="view" id="v-overview" data-view="overview">
+  <h1>藝文星際通訊站：一起確認需求</h1>
+  <div class="howto">
+    <div><b>1</b>點點看原型</div><i>→</i><div><b>2</b>點旁邊的答案（自動儲存）</div><i>→</i><div><b>3</b>最後到「回覆總覽」按「送出回覆」</div>
+  </div>
+  <p class="status warn"><b>請注意：</b>這裡的畫面只是原型，用來確認功能、流程和按鈕；顏色、字體、插圖等畫面，之後會依貴方主視覺，由我們延伸設計。</p>
+  <div class="status" id="dbStatus" role="status">正在連線回覆系統…</div>
+  <p class="hint">完整流程可以一路走：在第 1 步送出一則留言 → 第 5 步核可 → 第 4 步看它上牆，手機也會跳通知。</p>
+  <p><a class="btn pri" href="#flow" id="startBtn">開始：第 1 步 手機留言 →</a>　<span class="hint">請先在右上角填稱呼；可以分次填、隨時改。</span></p>
+  <div class="panel">
+    <h3>參加者流程（一）：從掃碼到送出</h3>
+<pre class="mermaid">
+flowchart TD
+  A["掃廊道訊號牆上的 QR Code"] --> B{"現在開放收件？"}
+  B -- 否 --> B1["顯示「通訊站目前暫停收件」"]
+  B -- 是 --> C["① 選一顆星球"]
+  C --> D["② 寫留言（40 字內）＋選縣市"]
+  D --> E{"內容檢查"}
+  E -- "太長／有網址／有電話或地址" --> E1["欄位下方立刻提示"]
+  E1 --> D
+  E -- 通過 --> F["送出訊號"]
+  F --> G{"網路正常？"}
+  G -- 否 --> G1["內容保留，按「再試一次」"]
+  G1 --> F
+  G -- 是 --> H["③ 結果頁：拿到代號，例如 #A12"]
+  C -.-> R["隨時可以打開「活動規則與隱私」"]
+</pre>
+  </div>
+  <div class="panel">
+    <h3>參加者流程（二）：送出之後</h3>
+<pre class="mermaid">
+flowchart TD
+  H["結果頁：審核中"] --> I{"審核結果"}
+  H --> S["再寫一則（保留星球和縣市）"]
+  I -- 通過 --> J["已核可，排隊上牆"]
+  J --> K{"現在是哪個階段？"}
+  K -- 記者會 --> L["廊道訊號牆播出；記者會段落內舞台背板也播"]
+  L --> L2["手機跳出「你的訊號正在牆上播出！」"]
+  K -- 全國線上 --> M["結果頁出現「到大家的訊號看看」"]
+  I -- 不予展示 --> N["顯示「這次沒有進入展示，可以調整後再發射」"]
+  I -- 需要關心 --> O["顯示 1925 安心專線；不公開"]
+</pre>
+  </div>
+  <div class="qlist" data-sec="uflow"></div>
+  <div class="panel">
+    <h3>網站架構</h3>
+<div class="tree">藝文星際通訊站
+├─ /            手機留言（選星球 → 寫留言 → 結果）
+├─ /explore/    大家的訊號（篩選：星球、縣市）
+├─ /wall/       LED 訊號牆（?size=768 廊道，或 ?size=1792 記者會舞台）
+└─ /admin/      登入後：待審核留言、舞台控制台、星球設定、活動設定、匯出</div>
+  </div>
+</section>
+
+<!-- 手機留言 -->
+<section class="view" id="v-flow" data-view="flow" hidden>
+  <h1>留言流程（以手機為主，也可以看平板、電腦）</h1>
+  <p class="lead">試著點完一次。可以故意輸入網址或電話，看錯誤提示；送出後用下方「模擬」按鈕切換審核結果。</p>
+  <div class="split">
+    <div class="panel">
+      <div class="chips devbar" role="group" aria-label="裝置寬度" data-target="phone" data-split="v-flow"><button class="btn sm" type="button" data-w="mb" aria-pressed="true">手機</button><button class="btn sm" type="button" data-w="tb" aria-pressed="false">平板</button><button class="btn sm" type="button" data-w="pc" aria-pressed="false">電腦</button><span class="hint">切換寬度看看版面怎麼變</span></div>
+      <div class="stage">
+        <div class="phone mb" id="phone"></div>
+        <div class="notes">
+          <div class="note"><b>只有 2 個填寫畫面</b>拿掉確認頁，改成送出鈕上方預覽。現場人多、時間短，少一步就少一些人中途放棄。</div>
+          <div class="note"><b>返回不清空</b>回上一步換星球，寫好的字還在。</div>
+          <div class="note"><b>訊號代號＋即時進度</b>送出後拿到 #代號，牆上播出時也顯示，現場找得到自己那則。</div>
+        </div>
+      </div>
+      <div class="sim" id="sendSim" hidden>
+        <span class="label">模擬下一次送出：</span>
+        <button class="btn sm" type="button" data-send="net" aria-pressed="false">網路斷線</button>
+        <button class="btn sm" type="button" data-send="rate" aria-pressed="false">送出太頻繁</button>
+        <span class="hint">選好後按手機上的「送出訊號」</span>
+      </div>
+      <div class="sim" id="flowSim" hidden>
+        <span class="label">模擬審核結果：</span>
+        <button class="btn sm" type="button" data-sim="approved">審核通過</button>
+        <button class="btn sm" type="button" data-sim="onair">正在牆上播出</button>
+        <button class="btn sm" type="button" data-sim="rejected">不予展示</button>
+        <button class="btn sm" type="button" data-sim="crisis">需要關心的訊息</button>
+        <button class="btn sm" type="button" data-sim="paused">通訊站暫停收件</button>
+        <span class="hint" style="width:100%">完整流程：送出後到第 5 步按「核可」，這則就會上牆、出現在「大家的訊號」，手機也會收到通知。上面按鈕可以直接模擬各種結果。</span>
+      </div>
+    </div>
+    <div class="qlist" data-sec="flow"></div>
+  </div>
+</section>
+
+<!-- 大家的訊號 -->
+<section class="view" id="v-explore" data-view="explore" hidden>
+  <h1>大家的訊號</h1>
+  <p class="lead">只顯示審核通過的留言。線上階段沒有 LED 牆，留言審核通過後，結果頁會有連結到這裡。</p>
+  <div class="split" style="grid-template-columns:1fr">
+    <div class="panel">
+      <div class="chips devbar" role="group" aria-label="裝置寬度" data-target="exFrame" data-split="v-explore"><button class="btn sm" type="button" data-w="mb" aria-pressed="false">手機</button><button class="btn sm" type="button" data-w="tb" aria-pressed="false">平板</button><button class="btn sm" type="button" data-w="pc" aria-pressed="true">電腦</button><span class="hint">切換寬度看看版面怎麼變</span></div>
+      <div class="site pc" id="exFrame" style="padding:14px">
+        <div class="chips" id="exFilter" role="group" aria-label="依星球篩選"></div>
+        <p class="hint" style="margin:10px 0" id="exCount"></p>
+        <div class="grid3" id="exList"></div>
+      </div>
+      <p class="hint" style="margin-top:10px">以上為範例留言。</p>
+    </div>
+    <div class="qlist" data-sec="explore"></div>
+  </div>
+</section>
+
+
+<!-- 全國線上網站 -->
+<section class="view" id="v-online" data-view="online" hidden>
+  <h1>全國線上網站</h1>
+  <p class="lead">沒有 LED 牆的時候（例如記者會之前或之後開放留言），大家打開網站看到的就是這一頁。可以切換電腦和手機看看；在第 5 步核可的留言，也會出現在這裡。</p>
+  <div class="split" style="grid-template-columns:1fr">
+    <div class="panel">
+      <div class="chips" role="group" aria-label="裝置">
+        <button class="btn sm" type="button" data-dev="pc" aria-pressed="true">電腦</button>
+        <button class="btn sm" type="button" data-dev="tb" aria-pressed="false">平板</button>
+        <button class="btn sm" type="button" data-dev="mb" aria-pressed="false">手機</button>
+      </div>
+      <div class="site" id="site"></div>
+    </div>
+    <div class="qlist" data-sec="online"></div>
+  </div>
+</section>
+
+<!-- LED 訊號牆 -->
+<section class="view" id="v-wall" data-view="wall" hidden>
+  <h1>LED 訊號牆</h1>
+  <p class="lead">兩種牆面並排給您預覽：廊道訊號牆全程播出，記者會舞台背板只在記者會指定段落播出。按「湧入 10 則投稿」看播放速度怎麼自動加快；切換「斷線」「暫停」看各種狀況。版面參考「星際訊號留言牆」示意：5 顆星球各帶軌道環與名稱，每顆只掛自己最新的 1 則留言；新留言進來時，那顆星球的泡泡會換掉並亮框提示。</p>
+  <div class="split">
+    <div class="panel">
+      <div class="walls">
+        <div class="wallbox"><b>古蹟大樓・文化探索區廊道留言牆 768×768（主要訊號牆）</b><div class="screen s768" id="w768"></div><span class="hint">5 顆星球排成 2－1－2。照實際像素等比縮小，留言字 19px。</span></div>
+        <div class="wallbox" style="flex-basis:100%"><b>白盒子・記者會舞台背板 1792×768（只在記者會短時間播出）</b><div class="screen s1792" id="w1792"></div><span class="hint">5 顆星球排成上 3、下 2，下方正中間留給主持人。照實際像素等比縮小，留言字 28px。</span></div>
+      </div>
+      <div class="sim">
+        <span class="label">模擬：</span>
+        <button class="btn sm" type="button" id="surge">湧入 10 則投稿</button>
+        <button class="btn sm" type="button" id="fullWall">廊道牆全螢幕</button>
+        <span class="chips" role="group" aria-label="牆面狀態">
+          <button class="btn sm" type="button" data-mode="live" aria-pressed="true">留言</button>
+          <button class="btn sm" type="button" data-mode="offline" aria-pressed="false">斷線</button>
+          <button class="btn sm" type="button" data-mode="paused" aria-pressed="false">暫停</button>
+          <button class="btn sm" type="button" data-mode="pre" aria-pressed="false">開場前</button>
+        </span>
+      </div>
+      <p class="meter" id="meter" style="margin-top:8px"></p>
+      <div class="notes" style="max-width:none;margin-top:10px">
+        <div class="note"><b>速度依排隊長度調整</b>排隊 0–5 則每則 8 秒、6–20 則 6 秒、21 則以上 4 秒，尖峰時大家才等得到。</div>
+        <div class="note"><b>斷線只播斷線前已核可的</b>重新連上時，先撤掉斷線期間被撤下的留言，再繼續播。</div>
+        <div class="note"><b>沒有新留言時</b>各星球維持顯示最新一則，畫面不會空白。</div>
+        <div class="note"><b>星球平均分布</b>5 顆星球與留言平均分布在整面牆上（版面為示意）。</div>
+      </div>
+    </div>
+    <div class="qlist" data-sec="wall"></div>
+  </div>
+</section>
+
+<!-- 控制台與審核 -->
+<section class="view" id="v-ops" data-view="ops" hidden>
+  <h1>舞台控制台與審核後台</h1>
+  <p class="lead">兩個都要登入。控制台給現場技術人員；審核後台給主辦單位。這裡的資料都是範例。</p>
+  <div class="split">
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div class="panel">
+        <h3>舞台控制台</h3>
+        <p class="hint" style="margin-bottom:10px">三個動作分開：「這次不播」只是這次跳過；「撤下」會讓兩面牆 1 秒內移除這則；「從公開頁隱藏」由審核人員在後台操作。撤下後 10 秒內可以復原。</p>
+        <div class="chips" style="margin-bottom:8px"><button class="btn sm" type="button" data-opsmode="paused">暫停播放</button><button class="btn sm" type="button" data-opsmode="offline">切換備援（維持最後畫面）</button><button class="btn sm" type="button" data-opsmode="live">恢復正常</button><a class="btn sm" href="#wall">看牆面變化 →</a><span class="hint">再按一次暫停或備援就恢復正常。全螢幕在「LED 訊號牆」分頁。</span></div>
+        <div id="opsQueue" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div id="undoBar" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <h3>待審核留言</h3>
+        <p class="hint" style="margin-bottom:8px">先點一下表格，再用鍵盤：<span class="kbd">J</span>／<span class="kbd">K</span> 上下、<span class="kbd">A</span> 核可、<span class="kbd">R</span> 不予展示。等超過 2 分鐘的標紅並排到最上面。</p>
+        <div class="scroll" tabindex="0" id="revWrap" role="region" aria-label="待審核留言，可用 J K A R 操作">
+          <table class="tbl" id="revTbl" role="grid"><thead><tr><th>選</th><th>等待</th><th>原文</th><th>展示文字（可修改）</th><th>星球／縣市</th><th>結果</th><th>操作</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" id="revBatch">批次核可勾選的留言</button><span class="hint" id="revBatchMsg" role="status"></span></div>
+        <p class="hint" style="margin-top:4px">展示文字可以直接改；核可後可以「隱藏」。危機訊息單獨標示，不能核可。</p>
+        <p class="hint" style="margin-top:4px">權限分三種：舞台操作、審核、匯出。匯出的 CSV 不含 IP 或裝置資料。</p>
+      </div>
+    </div>
+    <div class="qlist" data-sec="ops"></div>
+  </div>
+</section>
+
+<!-- 全部題目 -->
+
+<section class="view" id="v-pages" data-view="pages" hidden>
+  <h1>後台原型</h1>
+  <p class="lead">主辦單位後台可以直接點點看。在「星球設定」關掉星球、在「活動設定」暫停收件，「手機留言」原型會跟著變。</p>
+  <div class="split" style="grid-template-columns:1fr">
+    <div class="panel"><div id="admin" class="admin"></div></div>
+    <div class="qlist" data-sec="pages"></div>
+  </div>
+</section>
+
+<section class="view" id="v-req" data-view="req" hidden>
+  <h1>需求總表</h1>
+  <p class="lead">專案概述、每一條功能需求、內容由誰提供、時程與規模，都列在這裡，請逐條回覆。要修改的請寫在補充欄。</p>
+  <div class="qlist" data-sec="req" style="max-width:820px"></div>
+</section>
+
+<section class="view" id="v-copy" data-view="copy" hidden>
+  <h1>頁面文字確認</h1>
+  <p class="lead">以下是參加者會看到的所有文字，請逐條確認。要改的請選「要修改」，把想要的寫法寫在補充欄。</p>
+  <div class="qlist" data-sec="copy" style="max-width:760px"></div>
+</section>
+
+<section class="view" id="v-all" data-view="all" hidden>
+  <h1>回覆總覽</h1>
+  <div class="panel" id="allSummary"></div>
+  <h3>還沒回覆的題目</h3>
+  <div class="chips" role="group" aria-label="篩選題目">
+    <button class="btn sm" type="button" data-allf="todo" aria-pressed="true">只看我還沒回覆的</button>
+    <button class="btn sm" type="button" data-allf="all" aria-pressed="false">全部</button>
+  </div>
+  <div class="qlist" id="allList"></div>
+</section>
+
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids) if (c != null) n.append(c);
+  return n;
+};
+let LS_OK = true;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); LS_OK = true; return true; } catch { LS_OK = false; return false; } }
+};
+const chars = t => [...t].length;
+
+/* ---------- 題庫 ---------- */
+const S = "single", M = "multi", T = "text";
+const QUESTIONS = [
+  { id:"G1", sec:"uflow", q:"時程｜請先填記者會：①日期 ②開始與預計結束時間 ③主要流程；以及 ④希望看到測試版的日期 ⑤正式交付（我方完成、可驗收）的日期", type:T, rec:-1 },
+  { id:"N1", sec:"uflow", q:"網站什麼時候上線、讓民眾可以瀏覽？（請在補充寫日期與時間）", type:S, opts:["記者會之前就上線", "記者會當天上線", "其他（寫在補充）"], rec:-1 },
+  { id:"N2", sec:"uflow", q:"民眾什麼時候可以開始留言？（請在補充寫日期與時間；最早和網站上線同時）", type:S, opts:["記者會開始之前就開放（含當天上午）", "記者會開始時才開放", "其他（寫在補充）"], rec:-1 },
+  { id:"N3", sec:"uflow", q:"記者會結束後，還要繼續開放留言嗎？（要的話請在補充寫截止日期）", type:S, opts:["要，繼續開放", "不用，記者會結束就關閉"], rec:-1 },
+  { id:"G2", sec:"uflow", q:"規模｜記者會現場約多少人掃碼？全國線上最多約多少人同時瀏覽？（寫估計範圍即可）", type:T, rec:-1 },
+  { id:"F1", sec:"flow", q:"星球有幾顆、正式名稱用哪一組？（後面的教室對照、副標、牆面排法都依這題）", type:S, opts:["書籍・文創工藝・表演藝術・電影・文化記憶", "書籍・博物・表演藝術・電影・文化記憶", "書籍・文創工藝・表演藝術・電影・音樂", "7 顆（前 5 顆用哪一組、另外 2 顆名稱請寫在補充；牆面排法另行確認）"], rec:-1 },
+  { id:"G3", sec:"flow", q:"現場教室與星球對照（學生在現場各教室輪流體驗；星球依 F1）：501 書籍、502 文創工藝、503 表演藝術、504 電影、505 文化記憶，正確嗎？（F1 選其他組或 7 顆時，請在補充逐顆寫）", type:S, opts:["正確", "要修改"], rec:-1 },
+  { id:"F2", sec:"flow", q:"留言要收縣市嗎？（選項：22 縣市＋「海外／其他」＋「不願透露」，不取得定位）", type:S, opts:["要，和留言放同一頁", "要，填留言前先選", "不收縣市（牆上也不顯示縣市統計）"], rec:0 },
+  { id:"F3", sec:"flow", q:"填完留言後，參加者在哪裡確認內容？（縣市欄位依上一題）", type:S, opts:["在填寫頁的送出按鈕上方預覽", "另開一頁確認後再送出"], rec:0 },
+  { id:"F4", sec:"flow", q:"靈感範例（依星球顯示，點了會填入輸入框）由誰寫？", type:S, opts:["我方先擬，貴方確認", "貴方提供", "不需要範例"], rec:0 },
+  { id:"P1", sec:"flow", q:"活動規則與隱私說明（手機留言頁和首頁都有入口，點了打開）這樣可以嗎？（審核方式第 5 步會選，這裡先確認其他內容）", type:S, opts:["可以", "要修改"], rec:-1 },
+  { id:"F5", sec:"flow", q:"送出後，手機要顯示一組代號和審核進度嗎？", type:S, opts:["要", "不要：只顯示已收到和最後審核結果"], rec:0 },
+  { id:"F6", sec:"flow", q:"記者會播出這則留言時，如果手機還停在結果頁，要跳出「正在播出」提示嗎？（關掉頁面就收不到）", type:S, opts:["要", "不要"], rec:0 },
+  { id:"F7", sec:"flow", q:"手機頁面與訊號牆露出哪些標誌？（可複選）", type:M, opts:["文化幣標誌", "主辦單位標誌", "小字：Powered by 亞巨多媒體有限公司", "都不放"], none:3, rec:-1 },
+  { id:"F8", sec:"flow", q:"無障礙要做到哪個程度？", type:S, opts:["符合政府網站無障礙規範（WCAG 2.1 AA）", "基本：不用滑鼠也能操作、螢幕閱讀器念得出錯誤提示", "不確定，請我方建議"], rec:1 },
+  { id:"N4", sec:"online", q:"首頁除了活動介紹和「活動規則與隱私」入口，還要放哪些區塊？（可複選；累積統計怎麼算在第 4 步決定）", type:M, opts:["發射訊號按鈕", "累積統計", "訊號宇宙（每顆星球最新訊號）", "最新訊號列表"], rec:-1 },
+  { id:"N5", sec:"online", q:"記者會當天，網站首頁要跟著變嗎？", type:S, opts:["不變，和平常一樣", "加上「記者會直播中」等提示（寫在補充）"], rec:-1 },
+  { id:"N6", sec:"online", q:"首頁還需要哪些沒列出的內容？（例如主辦單位連結、文化幣官網連結）", type:T, rec:-1 },
+  { id:"G4", sec:"online", q:"網站要做「文化探索者」認證畫面嗎？", type:S, opts:["不用", "要（請在補充寫怎麼取得）"], rec:-1 },
+  { id:"X1", sec:"explore", q:"「大家的訊號」頁開放到什麼時候？", type:S, opts:["只在開放留言期間", "留言截止後也保留（只能看，請在補充寫保留到哪天）", "不需要這一頁"], rec:0 },
+  { id:"X2", sec:"explore", q:"「大家的訊號」要哪些篩選？", type:S, opts:["星球＋縣市（有收縣市才能選）", "只有星球", "不篩選"], rec:1 },
+  { id:"X3", sec:"explore", q:"「大家的訊號」每則留言還需要顯示哪些資訊？哪些內容希望最先看到？", type:T, rec:-1 },
+  { id:"W1", sec:"wall", q:"每顆星球同時顯示幾則？", type:S, opts:["1 則（最新）", "2 則（最新兩則）"], rec:0 },
+  { id:"W2", sec:"wall", q:"QR Code 放在哪裡？", type:S, opts:["只放廊道訊號牆", "廊道和舞台背板都放", "廊道訊號牆＋現場立牌（請在補充寫立牌位置）", "廊道、舞台背板＋現場立牌（請在補充寫立牌位置）"], rec:0 },
+  { id:"W3", sec:"wall", q:"有留言排隊時，隔多久播下一則？（每顆星球會保留目前的留言，直到輪到它的新留言）", type:S, opts:["依排隊則數調整：8／6／4 秒", "固定 6 秒"], rec:0 },
+  { id:"W4", sec:"wall", q:"記者會開始前，廊道訊號牆播什麼？（舞台大螢幕何時播在下一題）", type:S, opts:["廊道：活動畫面＋QR Code", "廊道：倒數計時", "廊道：兩者輪流（各 10 秒）"], rec:2 },
+  { id:"W5", sec:"wall", q:"記者會舞台大螢幕在哪個段落播留言？播幾分鐘？播完要顯示什麼？（誰下指令，第 5 步 O1 會問）", type:T, rec:-1 },
+  { id:"W6", sec:"wall", q:"牆面網路斷線時，要怎麼顯示？（原型的「斷線」按鈕示範第三種）", type:S, opts:["先維持斷線前的留言，5 分鐘後切到活動畫面", "先維持斷線前的留言，10 分鐘後切到活動畫面", "一直維持斷線前的留言"], rec:0 },
+  { id:"W7", sec:"wall", q:"「累積訊號數」怎麼算？", type:S, opts:["送出就算", "審核通過才算", "第一次在網站公開或上牆時才算"], rec:1 },
+  { id:"W8", sec:"wall", q:"選「海外／其他」或「不願透露」的留言不算進 22 縣市，要另外顯示哪些則數？", type:S, opts:["只顯示「海外／其他 n 則」", "「海外／其他」和「不願透露」各自顯示", "兩類都不顯示"], rec:0 },
+  { id:"W9", sec:"wall", q:"廊道訊號牆還有什麼想補充的？星球、留言、動態效果的想法都可以寫。", type:T, rec:-1 },
+  { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰負責新增或停用後台帳號？", type:T, rec:-1 },
+  { id:"A1", sec:"ops", q:"哪些留言不能上牆？（審核原則，例如廣告、攻擊他人、政治宣傳）", type:T, rec:-1 },
+  { id:"A2", sec:"ops", q:"明確違規的留言會被擋下、請參加者修改；判斷不了的交給人工。其餘通過檢查的留言，還要人工看嗎？", type:S, opts:["每則都由工作人員看過才公開", "關鍵字檢查通過的直接公開，有疑慮的工作人員再看"], rec:0 },
+  { id:"A3", sec:"ops", q:"「待審核留言」這樣可以嗎？（通過／不公開、勾選多則一起通過、修改公開文字的錯字）", type:S, opts:["可以", "要修改"], rec:-1 },
+  { id:"A4", sec:"ops", q:"收到需要關心的留言時，要另外通知貴方指定人員嗎？要的話請寫窗口職稱與聯絡方式（沒有就寫不用）", type:T, rec:-1 },
+  { id:"O2", sec:"ops", q:"要插播功能嗎？", type:S, opts:["不要", "要：排在下一則", "要：立刻換掉正在播的"], rec:1 },
+  { id:"O3", sec:"ops", q:"舞台和廊道都在播留言時，插播的留言要出現在哪面牆？（舞台不在播放段落時只插播廊道；原型示範兩面一起）", type:S, opts:["兩面牆一起", "每次插播時再選哪一面"], rec:0 },
+  { id:"O4", sec:"ops", q:"記者會開始前就收到並通過的留言，要加入記者會播放嗎？", type:S, opts:["要，一起排播，開場就有內容", "不用，只播記者會開始後送出並通過的留言"], rec:-1 },
+  { id:"A5", sec:"ops", q:"後台帳號怎麼給？", type:S, opts:["每人用自己的 Google 帳號，權限可複選（舞台／審核／匯出）", "大家共用一組"], rec:0 },
+  { id:"O5", sec:"ops", q:"記者會現場操作控制台或審核時，哪個步驟希望調整？（想加新的頁面或功能，請寫在第 6 步「後台」最後一題）", type:T, rec:-1 },
+  { id:"P2", sec:"pages", q:"後台「全部留言」這樣可以嗎？（搜尋、依狀態或星球篩選、隱藏與恢復；通過與改錯字在第 5 步「待審核」）", type:S, opts:["可以", "要修改"], rec:-1 },
+  { id:"P3", sec:"pages", q:"後台「星球設定」這樣可以嗎？（調整順序、暫時關閉）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
+  { id:"P4", sec:"pages", q:"星球設定還要確認：①星球暫停時，正在填寫的人可以送完這一則嗎？②活動中，貴方要自行修改星球名稱嗎？", type:T, rec:-1 },
+  { id:"P5", sec:"pages", q:"後台「活動設定」這樣可以嗎？（切換「網站留言／記者會」、開放或暫停收件）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
+  { id:"P6", sec:"pages", q:"後台「帳號與權限」這樣可以嗎？", type:S, opts:["可以","要修改","不需要"], rec:-1 },
+  { id:"P7", sec:"pages", q:"後台「匯出資料」這樣可以嗎？（CSV 可用 Excel 開啟，含代號、原文、公開文字、星球、狀態、送出時間；有收縣市時含縣市）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
+  { id:"P8", sec:"pages", q:"還有哪些頁面或功能是您需要、但這裡沒有列出的？", type:T, rec:-1 },
+  { id:"RA1", sec:"req", q:"手機留言頁｜不用註冊：手機掃碼就能留言，不收姓名、電話、Email", type:S, opts:["正確","要修改"], rec:-1 },
+  { id:"RA2", sec:"req", q:"手機留言頁｜寫留言：40 字以內，有字數顯示，超過時提示並不能送出", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA3", sec:"req", q:"手機留言頁｜自動檢查：擋網址、電話、Email、地址、只打標點或無意義文字；不當用語由後台詞庫擋下，判斷不了的交給人工（不會自動改寫留言）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA4", sec:"req", q:"手機留言頁｜需要關心的留言：顯示 1925 安心專線，且不公開", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA5", sec:"req", q:"手機留言頁｜防止洗版：同一支手機 1 分鐘超過 3 則時，請他稍後再試（次數可調）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA6", sec:"req", q:"手機留言頁｜減少動態：提供關閉動畫的開關", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RB1", sec:"req", q:"大家的訊號頁｜留言列表：只顯示可公開的留言（審核方式依 A2），新的在上", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC1", sec:"req", q:"LED 訊號牆｜古蹟大樓廊道 768×768（主要訊號牆）：星球每顆掛最新留言與代號，5 顆時排成 2－1－2（數量依 F1，不同會重排）；幾則依 W1，標誌依 F7，QR Code 依 W2，統計依 RC4", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC2", sec:"req", q:"LED 訊號牆｜白盒子記者會舞台 1792×768（只在記者會短時間播出）：5 顆時排成上 3、下 2（數量依 F1，不同會重排），每顆掛最新留言（幾則依 W1）；下方正中間留給主持人", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC3", sec:"req", q:"LED 訊號牆｜即時播出：審核通過即排入播放；沒有新留言時，各星球維持顯示最近的留言（則數依 W1）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC4", sec:"req", q:"統計｜LED 訊號牆（有「大家的訊號」頁時，該頁也顯示同一組）：累積訊號數、已發射縣市數（／22）；怎麼算依 W7、W8（不收縣市時只顯示累積數）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC5", sec:"req", q:"LED 訊號牆｜全螢幕：一鍵全螢幕", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RD1", sec:"req", q:"舞台控制台｜暫停／恢復播放：一鍵操作，只停牆面，不影響收件", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RD2", sec:"req", q:"舞台控制台｜播放順序：查看、移除等候播出的留言", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RK1", sec:"req", q:"內容分工｜活動名稱與標語（例：藝文星際通訊站／下一次，你想用文化幣展開什麼冒險？）：貴方", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK2", sec:"req", q:"內容分工｜標誌檔案（文化幣、主辦單位）：貴方提供", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK3", sec:"req", q:"內容分工｜主視覺：貴方提供，我方依此設計網站畫面", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK4", sec:"req", q:"內容分工｜星球圖（依主視覺延伸設計）：我方設計，貴方確認", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK5", sec:"req", q:"內容分工｜活動規則說明：貴方提供", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK6", sec:"req", q:"內容分工｜牆面標題（例：文化探索訊號牆）：貴方", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"T01", sec:"copy", q:"選星球頁標題：「選一顆你想探索的星球」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T02", sec:"copy", q:"星球副標（名稱依 F1）：「書籍星球：故事創作／博物星球：考古體驗／表演藝術星球：音效師體驗／電影星球：分鏡敘事／文化記憶星球：文化記憶策展人」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T03", sec:"copy", q:"留言題目：「下一次，你想用文化幣做什麼？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T04", sec:"copy", q:"輸入框提示：「例：想和朋友去看一場舞台劇」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T05", sec:"copy", q:"縣市題目：「你從哪個縣市發射？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T06", sec:"copy", q:"送出前提醒：人工審核版「請不要寫姓名、電話、Email 或地址。留言經審核後才會公開，審核人員可能修正錯字。」；直接公開版（A2）「請不要寫姓名、電話、Email 或地址。通過自動檢查的留言會以原文公開。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T07", sec:"copy", q:"送出按鈕：「送出訊號」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T08", sec:"copy", q:"錯誤：太長：「訊號有點長，請控制在 40 個字以內」（字數依 RA2）", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T09", sec:"copy", q:"錯誤：有網址：「請改用文字描述，不要放網址」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T10", sec:"copy", q:"錯誤：有電話或地址：「好像含有個人資料（電話、Email 或地址），請移除」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T11", sec:"copy", q:"錯誤：沒有文字：「請至少輸入一個字或數字後再送出」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T12", sec:"copy", q:"結果頁標題：「訊號已發射！」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T13", sec:"copy", q:"代號說明：「記住這組代號，牆上播出時會顯示」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T14", sec:"copy", q:"審核進度：線上期間「已收到／審核中／已在網站公開」；記者會期間「已收到／審核中／已核可，排隊上牆／正在牆上播出」（F5 選不要時只顯示「已收到」和最後結果）", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T15", sec:"copy", q:"上牆提示：「你的訊號 #代號 正在牆上播出！抬頭看看」（F5 不顯示代號時，拿掉「#代號」）", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T16", sec:"copy", q:"沒有展示：「這次沒有進入展示，可以調整後再發射」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T17", sec:"copy", q:"需要關心的訊息：「我們收到你的訊號，也很在意你的狀況。如果需要有人聊聊，可以撥打 1925 安心專線（24 小時）。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T18", sec:"copy", q:"暫停收件：「通訊站目前暫停收件」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T19", sec:"copy", q:"結果頁按鈕：「再寫一則／到大家的訊號看看」（沒有「大家的訊號」頁時只留「再寫一則」）", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T20", sec:"copy", q:"「大家的訊號」沒有留言時：開放中「這裡還沒有訊號。當第一個發射的人！」；篩選找不到「目前沒有符合條件的訊號，試試其他篩選」；收件結束後「目前沒有公開的訊號」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T21", sec:"copy", q:"訊號牆：星球還沒有留言：「等待訊號…」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T22", sec:"copy", q:"訊號牆統計：「累積 n 則・n／22 縣市」（不收縣市時只顯示「累積 n 則」；W8 選另外顯示時加在後面）", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T23", sec:"copy", q:"QR Code 引導：「用手機掃描，加入星際通訊站」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+];
+/* ---------- 選項示意圖（灰階小圖，讓題目少字好懂） ---------- */
+function vS(b) { return '<svg viewBox="0 0 120 70" class="viz" aria-hidden="true">' + b + '</svg>'; }
+function vR(x, y, w, h, c, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 3 : r) + '"' + (c ? ' class="' + c + '"' : '') + '/>'; }
+function vT(x, y, t, c, sz) { return '<text x="' + x + '" y="' + y + '"' + (c ? ' class="' + c + '"' : '') + (sz ? ' style="font-size:' + sz + 'px"' : '') + '>' + t + '</text>'; }
+function vL(x1, y1, x2, y2, c) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (c ? ' class="' + c + '"' : '') + '/>'; }
+function vC(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + (c ? ' class="' + c + '"' : '') + '/>'; }
+function vChain(labels) {
+  const n = labels.length, w = (116 - (n - 1) * 6) / n; let o = '';
+  labels.forEach(function (t, i) { const x = 2 + i * (w + 6); o += vR(x, 22, w, 26, 'f') + vT(x + w / 2, 38, t, '', Math.min(n > 3 ? 7 : 8.5, (w - 4) / Math.max(1, t.length))); if (i < n - 1) o += vL(x + w, 35, x + w + 6, 35); });
+  return vS(o);
+}
+function vPhone(inner) { return vS(vR(40, 2, 40, 66, 'f', 6) + inner); }
+function vLine(items, cap) {
+  const n = items.length, w = (108 - (n - 1) * 6) / n; let o = '';
+  items.forEach(function (t, i) { const x = 6 + i * (w + 6), star = t.indexOf('★') === 0; o += vR(x, 18, w, 22, star ? 'a' : 'f') + vT(x + w / 2, 32, t, star ? 'at' : '', 7.5); });
+  return vS(o + vT(60, 60, cap, '', 7.5));
+}
+const VIZ = {
+  F3: [vChain(['星球', '留言＋預覽', '結果']), vChain(['星球', '留言', '確認頁', '結果'])],
+  F2: [vChain(['星球', '留言＋縣市', '結果']), vChain(['縣市', '星球', '留言', '結果']), vChain(['星球', '留言', '結果'])],
+  F5: [vPhone(vT(60, 24, '#A12', '', 12) + vC(50, 42, 3, 'a') + vC(57, 42, 3, 'a') + vC(64, 42, 3) + vC(71, 42, 3) + vT(60, 57, '審核中', '', 7)), vPhone(vT(60, 32, '已收到', '', 9) + vT(60, 48, '最後結果', '', 7))],
+  F6: [vPhone(vT(60, 26, '#A12', '', 10) + vR(43, 46, 34, 15, 'a', 3) + vT(60, 56, '上牆了！', 'at', 7)), vPhone(vT(60, 26, '#A12', '', 10))],
+  W1: [vS(vC(28, 35, 14, 'f') + vR(50, 23, 62, 24, '', 8) + vT(81, 38, '最新 1 則', '', 8)), vS(vC(22, 35, 14, 'f') + vR(42, 9, 72, 22, '', 8) + vT(78, 23, '最新', '', 8) + vR(42, 39, 72, 22, '', 8) + vT(78, 53, '前一則', '', 8))],
+  W2: [vS(vR(6, 8, 44, 44, 'f') + vR(36, 38, 10, 10, 'a', 1) + vT(28, 64, '廊道', '', 7) + vR(58, 18, 58, 25, 'f') + vT(87, 64, '舞台', '', 7)), vS(vR(6, 8, 44, 44, 'f') + vR(36, 38, 10, 10, 'a', 1) + vT(28, 64, '廊道', '', 7) + vR(58, 18, 58, 25, 'f') + vR(102, 29, 10, 10, 'a', 1) + vT(87, 64, '舞台', '', 7)), vS(vR(6, 14, 32, 32, 'f') + vR(26, 34, 9, 9, 'a', 1) + vT(22, 64, '廊道', '', 7) + vR(42, 22, 44, 19, 'f') + vT(64, 64, '舞台', '', 7) + vR(96, 12, 16, 34, 'f') + vR(99, 16, 10, 10, 'a', 1) + vT(104, 64, '立牌', '', 7)), vS(vR(6, 14, 32, 32, 'f') + vR(26, 34, 9, 9, 'a', 1) + vT(22, 64, '廊道', '', 7) + vR(42, 22, 44, 19, 'f') + vT(64, 64, '舞台', '', 7) + vR(96, 12, 16, 34, 'f') + vR(99, 16, 10, 10, 'a', 1) + vT(104, 64, '立牌', '', 7) + vR(74, 29, 9, 9, 'a', 1))],
+  W3: [vS(vR(14, 20, 22, 36, 'a', 2) + vT(25, 15, '8 秒', '', 8) + vT(25, 66, '排隊少', '', 7) + vR(49, 29, 22, 27, 'a', 2) + vT(60, 24, '6 秒', '', 8) + vT(60, 66, '中', '', 7) + vR(84, 38, 22, 18, 'a', 2) + vT(95, 33, '4 秒', '', 8) + vT(95, 66, '排隊多', '', 7)), vS(vR(14, 29, 22, 27, 'a', 2) + vR(49, 29, 22, 27, 'a', 2) + vR(84, 29, 22, 27, 'a', 2) + vT(60, 20, '一律 6 秒', '', 8))],
+  W4: [vS(vR(20, 6, 80, 58, 'f') + vT(54, 38, '活動畫面', '', 8) + vR(80, 44, 14, 14, 'a', 1)), vS(vR(20, 6, 80, 58, 'f') + vT(60, 42, '00:10', '', 16)), vS(vR(4, 14, 48, 38, 'f') + vT(28, 36, '活動畫面', '', 7) + vT(60, 37, '⇄', '', 12) + vR(68, 14, 48, 38, 'f') + vT(92, 37, '00:10', '', 9))],
+  W7: [vChain(['送出', '＋1']), vChain(['送出', '審核通過', '＋1']), vChain(['審核通過', '上牆／公開', '＋1'])],
+  X2: [vS(vR(10, 26, 42, 18, '', 9) + vT(31, 38, '星球 ▾', '', 8) + vR(62, 26, 46, 18, '', 9) + vT(85, 38, '縣市 ▾', '', 8)), vS(vR(36, 26, 48, 18, '', 9) + vT(60, 38, '星球 ▾', '', 8)), vS(vT(60, 38, '不篩選', '', 9))],
+  O2: [vLine(['正在播', '下一則', '…'], '不插播'), vLine(['正在播', '★插播', '下一則'], '★ 排在下一則'), vLine(['★插播', '下一則', '…'], '★ 立刻換掉正在播的')],
+  O4: [vS(vR(4, 14, 34, 40, 'f') + vT(21, 30, '記者會前', '', 7) + vT(21, 42, '累積留言', '', 7) + vL(38, 34, 50, 34) + vR(50, 8, 66, 52, 'f') + vT(83, 26, '牆面', '', 8) + vT(83, 40, '之前＋當天', '', 7)),
+       vS(vR(4, 14, 34, 40, 'm') + vT(21, 34, '記者會前', '', 7) + vR(50, 8, 66, 52, 'f') + vT(83, 26, '牆面', '', 8) + vT(83, 40, '只有當天', '', 7))],
+  O3: [vS(vR(6, 12, 44, 40, 'f') + vT(28, 37, '★', '', 12) + vR(58, 20, 58, 25, 'f') + vT(87, 37, '★', '', 12) + vT(60, 64, '兩面一起', '', 7)), vS(vR(6, 12, 44, 40, 'f') + vT(28, 37, '★', '', 12) + vR(58, 20, 58, 25, 'm') + vT(60, 64, '每次再選', '', 7))],
+  A2: [vChain(['關鍵字', '人工看', '上牆']), vS(vR(4, 6, 34, 22, 'f') + vT(21, 20, '關鍵字', '', 7) + vL(38, 17, 48, 17) + vR(48, 6, 68, 22, 'f') + vT(82, 20, '全部通過→上牆', '', 7) + vR(4, 40, 34, 22, 'f') + vT(21, 54, '關鍵字', '', 7) + vL(38, 51, 48, 51) + vR(48, 40, 68, 22, 'f') + vT(82, 54, '其他→人工看', '', 7))],
+  A5: [vS(vC(25, 26, 10, 'f') + vC(60, 26, 10, 'f') + vC(95, 26, 10, 'f') + vT(60, 56, '每人一個帳號', '', 8)), vS(vC(60, 26, 13, 'f') + vT(60, 56, '共用一組', '', 8))],
+};
+const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const SECNAME = { uflow: "參加者流程", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
+
+/* ---------- 回覆：每人每題一筆，選了就自動存 ---------- */
+let db = null, canWrite = true, me = store.get("cs-cid", null);
+if (!me) { me = "c" + Math.random().toString(36).slice(2, 12); store.set("cs-cid", me); }
+const localCid = me;
+let drafts = store.get("cs-drafts2", {});          // {qid:{choice,note,savedAt}}
+let others = {};                                    // {qid:[answer]}（不含自己）
+const who = $("#who");
+who.value = store.get("cs-name", "");
+who.addEventListener("change", () => { store.set("cs-name", who.value.trim()); for (const id of Object.keys(drafts)) if (hasAnswer(drafts[id])) queueSave(id); });
+
+const setStatus = (msg, cls) => { const s = $("#dbStatus"); s.textContent = msg; s.className = "status " + (cls || ""); };
+const fmt = ts => { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const answerText = a => [(a.choice || []).map(i => QMAP[a.qid]?.opts?.[i]).filter(Boolean).join("、"), (a.note || "").trim()].filter(Boolean).join("｜");
+const hasAnswer = d => d && ((d.choice || []).length || (d.note || "").trim());
+const DEPS = { X2: ["X1", 2], X3: ["X1", 2], RB1: ["X1", 2], T20: ["X1", 2], O3: ["O2", 0], O4: ["N2", 1], T13: ["F5", 1], T15: ["F6", 1], T05: ["F2", 2], W8: ["F2", 2], T08: ["RA2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
+const SHOWIF = {};   // 前題選了這個選項才需要回答
+const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
+  && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
+const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => /要修改|要調整/.test(q.opts[i] || "")) && !(d.note || "").trim();
+const isDone = q => !!hasAnswer(drafts[q.id]) && !needsNote(q, drafts[q.id]);
+const isSaved = id => { const d = drafts[id]; return !!d && !!d.savedAt && d.savedAt >= (d.editedAt || 0); };
+function copyText() {
+  const name = (who.value || "").trim();
+  const lines = ["【藝文星際通訊站 需求討論回覆】" + (name ? "　回覆人：" + name : "")];
+  for (const q of QUESTIONS) { const d = drafts[q.id]; if (active(q) && hasAnswer(d)) lines.push(q.id + " " + q.q + "\n→ " + answerText({ qid: q.id, ...d })); }
+  return lines.length > 1 ? lines.join("\n\n") : "（還沒有填寫任何題目）";
+}
+
+
+/* ---------- 步驟導覽：編號、每步進度、上一步／下一步、回覆總覽 ---------- */
+const STEPS = [["overview", "開始", ["uflow"]], ["flow", "手機留言", ["flow"]], ["online", "全國線上網站", ["online"]], ["explore", "大家的訊號", ["explore"]], ["wall", "LED 訊號牆", ["wall"]],
+  ["ops", "控制台與審核", ["ops"]], ["pages", "後台", ["pages"]], ["req", "需求總表", ["req"]], ["copy", "文字確認", ["copy"]], ["all", "回覆總覽", []]];
+const stepCount = st => { const qs = QUESTIONS.filter(q => st[2].includes(q.sec) && active(q)); return [qs.filter(isDone).length, qs.length]; };
+function renderNav() {
+  const nav = $("nav.tabs"); const cur = location.hash.slice(1) || "overview";
+  nav.replaceChildren(...STEPS.map((st, i) => {
+    const [d, t] = stepCount(st);
+    const a = el("a", { href: "#" + st[0], class: t && d === t ? "done" : "", "aria-current": st[0] === cur ? "page" : false },
+      (i && i < STEPS.length - 1 ? i + " " : "") + st[1], t ? el("span", { class: "cnt", text: d + "/" + t }) : null);
+    return a;
+  }));
+}
+function renderStepNav() {
+  STEPS.forEach((st, i) => {
+    const v = $("#v-" + st[0]); if (!v) return;
+    v.querySelector(".stepnav")?.remove();
+    if (!["overview", "all", "req", "copy"].includes(st[0]) && !v.querySelector(".protonote"))   // 每個原型頁都提醒：只確認功能，不代表畫面設計
+      v.querySelector("h1").after(el("p", { class: "hint protonote", text: "原型只用來確認功能和按鈕，不代表最後的畫面設計。" }));
+    const prev = STEPS[i - 1], next = STEPS[i + 1];
+    v.append(el("div", { class: "stepnav" },
+      prev ? el("a", { class: "btn", href: "#" + prev[0], text: "← 上一步：" + prev[1] }) : el("span"),
+      next ? el("a", { class: "btn pri", href: "#" + next[0], text: "下一步：" + next[1] + " →" }) : el("span", { class: "hint", text: "全部看完了，謝謝您！" })));
+  });
+}
+function renderSummary() {
+  const host = $("#allSummary"); if (!host) return;
+  if (host.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA") return;   // 正在選取複製時不重畫
+  const rows = STEPS.filter(st => st[2].length).map((st, i) => {
+    const [d, t] = stepCount(st), pct = t ? Math.round(d / t * 100) : 0;
+    return el("div", { class: "sumrow" }, el("b", { text: st[1] }), el("div", { class: "bar", role: "img", "aria-label": d + " / " + t }, el("span", { style: "width:" + pct + "%" })),
+      el("span", { class: "hint", text: d + "／" + t }), el("a", { class: "btn sm", href: "#" + st[0], text: d === t ? "看看" : "去回答" }));
+  });
+  const qs = QUESTIONS.filter(active), all = qs.length, done = qs.filter(isDone).length;
+  const filled = qs.filter(q => hasAnswer(drafts[q.id])), pending = filled.filter(q => !isSaved(q.id)), noteless = qs.filter(q => needsNote(q, drafts[q.id]));
+  let msg, warn = false;
+  if (db && canWrite) { msg = pending.length ? "已存到雲端 " + (filled.length - pending.length) + " 題，還有 " + pending.length + " 題等待補傳。" : "已填的 " + filled.length + " 題都已存到雲端，我們看得到。"; warn = pending.length > 0; }
+  else { msg = "目前沒有連上回覆系統，答案沒有傳給我們：請用下方「複製回覆」，貼到 LINE 或 Email 傳回。"; warn = true; }
+  if (!LS_OK) { msg += " 這台裝置也無法暫存答案，離開或重新整理前請一定要複製。"; warn = true; }
+  const retry = db && canWrite && pending.length ? el("button", { class: "btn sm", type: "button", text: "重新補傳", onclick: () => pending.forEach(q => queueSave(q.id)) }) : null;
+  const pre = el("textarea", { readonly: true, rows: 6, "aria-label": "回覆內容預覽，可以全選複製", style: "width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sunk);font-size:12.5px" });
+  pre.value = copyText();
+  const cbtn = el("button", { class: "btn sm", type: "button", text: "複製回覆", onclick: async () => {
+    try { await navigator.clipboard.writeText(pre.value); cbtn.textContent = "已複製，請貼到 LINE 或 Email 傳回"; }
+    catch { pre.focus(); pre.select(); cbtn.textContent = "已幫您選取，請按 Ctrl+C（手機長按）複製"; }
+  } });
+  let armed = false;
+  const reset = el("button", { class: "btn sm", type: "button", text: "換人填：開始一份新回覆", onclick: () => {
+    if (!armed) { armed = true; reset.textContent = "會清空這台裝置上的答案（已存到雲端的不受影響），再按一次確定"; return; }
+    drafts = {}; store.set("cs-drafts2", drafts); store.set("cs-name", ""); who.value = "";
+    me = "c" + Math.random().toString(36).slice(2, 12); store.set("cs-cid", me);
+    mountQuestions(); renderProgress(); renderAll();
+  } });
+  const sendBtn = el("button", { class: "btn pri", type: "button", text: "送出回覆", onclick: () => sendAnswers(sendBtn) });
+  host.replaceChildren(el("h3", { text: done === all ? "全部回覆完成，謝謝您！" : "已完成 " + done + "／" + all + " 題" }), ...rows,
+    el("p", { style: "margin-top:10px" }, sendBtn, " ", el("span", { class: "hint", text: "填完按這裡送給我們；之後改了可以再送一次，以最新一次為準。" })),
+    noteless.length ? el("p", { class: "hint", style: "margin-top:8px", text: "有 " + noteless.length + " 題選了「要修改」但還沒寫要怎麼改，下方清單標示為「待補說明」。" }) : null,
+    el("p", { class: "status " + (warn ? "warn" : "ok"), style: "margin-top:10px" }, msg, retry ? " " : null, retry),
+    el("details", { style: "margin-top:10px" }, el("summary", { text: "回覆內容預覽與複製" }), pre, el("div", { class: "chips", style: "margin-top:6px" }, cbtn)),
+    el("p", { style: "margin-top:10px" }, reset));
+}
+function renderProgress() {
+  const qs = QUESTIONS.filter(active), done = qs.filter(isDone).length;
+  $("#prog").replaceChildren("我已完成 ", el("b", { text: String(done) }), `／${qs.length} 題`);
+  renderNav(); renderSummary();
+}
+
+const timers = {}, inflight = {};
+function queueSave(id) {
+  clearTimeout(timers[id]);
+  setSaved(id, db && canWrite ? "儲存中…" : "");
+  timers[id] = setTimeout(() => save(id), 700);
+}
+async function save(id) {
+  if (!db || !canWrite) { setSaved(id, LS_OK ? (CAN_SEND ? "已記在這台裝置；填完按右上角「送出回覆」傳給我們" : "已記在這台裝置，還沒傳給我們（請到「回覆總覽」複製回覆）") : "只留在目前畫面，離開前請按「送出回覆」或「複製我的回覆」"); renderSummary(); return; }
+  timers[id] = null;
+  if (inflight[id]) { timers[id] = setTimeout(() => save(id), 500); return; }   // 同一份文件一次只寫一筆
+  const d = drafts[id] || {}, ver = d.editedAt || 0;
+  inflight[id] = true;
+  try {
+    const ref = db.collection("answers").doc(`${id}__${me}`);
+    if (hasAnswer(d)) await ref.set({ qid: id, choice: d.choice || [], note: (d.note || "").slice(0, 2000), by: (who.value || "").trim().slice(0, 40), cid: me, ts: Date.now() });
+    else await ref.delete();
+    drafts[id] = { ...drafts[id], savedAt: ver || Date.now() }; store.set("cs-drafts2", drafts);   // 只確認寫入的那一版；寫入期間又改的會被視為未存
+    setSaved(id, hasAnswer(d) ? `已自動儲存 ${fmt(Date.now())}` : "已清除"); renderSummary();
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "invalid_argument" || code === "not_granted" || code === "revoked") {
+      canWrite = false;
+      setStatus("您目前的權限不能直接儲存。答案仍記在這台裝置，答完請按上方「複製我的回覆」，用 LINE 或 Email 傳給我們。", "warn");
+      setSaved(id, "無法儲存到雲端，請用「複製我的回覆」");
+    } else { setSaved(id, "暫時存不進去，5 秒後自動再試"); timers[id] = setTimeout(() => save(id), 5000); }
+  } finally { inflight[id] = false; }
+}
+function setSaved(id, t) { const n = $(`#q-${id} .saved`); if (n) n.textContent = t; }
+
+function setDraft(id, patch) {
+  drafts[id] = { choice: [], note: "", ...drafts[id], ...patch, editedAt: Date.now() };
+  store.set("cs-drafts2", drafts);
+  queueSave(id);
+  renderProgress(); renderCardState(id); renderAll();
+  for (const k in DEPS) if (DEPS[k][0] === id) renderCardState(k);
+  for (const k in SHOWIF) if (SHOWIF[k][0] === id) renderCardState(k);
+}
+
+function qCard(q) {
+  const d = drafts[q.id] || { choice: [], note: "" };
+  const compact = ["req", "copy", "pages"].includes(q.sec);   // 清單型：一行一條、按鈕式選項
+  const pics = VIZ[q.id];
+  const card = el("div", { class: "q" + (compact ? " compact" : ""), id: "q-" + q.id });
+  card.append(el("div", { class: "qhead" }, el("span", { class: "qid", text: q.id }), el("span", { class: "qtext", text: q.q })));
+  const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.type === T ? "請直接寫" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
+  ta.value = d.note || "";
+  // 清單型只有選了「要修改／不需要」或已有補充時才顯示補充欄
+  const syncNote = () => { if (compact && q.type !== T) ta.hidden = !(((drafts[q.id] || {}).choice || []).some(i => i > 0) || ta.value.trim()); };
+  if (q.opts) {
+    const box = el("div", { class: pics ? "vgrid" : compact ? "seg" : "opts", role: q.type === S ? "radiogroup" : "group", "aria-label": q.q });
+    q.opts.forEach((o, i) => {
+      const inp = el("input", { type: q.type === S ? "radio" : "checkbox", name: "o-" + q.id, value: String(i) });
+      inp.checked = (d.choice || []).includes(i);
+      inp.addEventListener("change", () => {
+        let boxes = $$(`input[name="o-${q.id}"]`, card);
+        if (q.none != null && inp.checked) {               // 「都不放」與其他選項互斥
+          for (const b of boxes) if ((i === q.none) !== (+b.value === q.none)) b.checked = false;
+        }
+        setDraft(q.id, { choice: boxes.filter(x => x.checked).map(x => +x.value) });
+        syncNote();
+      });
+      const pic = pics && pics[i] ? el("span", { class: "vimg" }) : null;
+      if (pic) pic.innerHTML = pics[i];                   // 固定的示意圖字串，不含使用者資料
+      box.append(el("label", { class: pics ? "vopt" : compact ? "sopt" : "opt" }, inp, pic, el("span", { text: o })));
+    });
+    card.append(box);
+  }
+  ta.addEventListener("input", () => setDraft(q.id, { note: ta.value }));
+  card.append(ta); syncNote();
+  const clear = el("button", { class: "btn sm", type: "button", text: "清除這題", onclick: () => {
+    $$("input", card).forEach(x => x.checked = false); ta.value = ""; setDraft(q.id, { choice: [], note: "" });
+  } });
+  card.append(el("div", { class: "qfoot" }, el("span", { class: "saved", role: "status" }), el("span", { class: "grow" }), clear));
+  card.append(el("div", { class: "latest", hidden: true }));
+  return card;
+}
+
+function renderCardState(id) {
+  const card = $("#q-" + id); if (!card) return;
+  const q0 = QMAP[id]; card.hidden = !active(q0);
+  card.classList.toggle("answered", isDone(q0));
+  const box = card.querySelector(".latest");
+  const list = others[id] || [];
+  if (!list.length) { box.hidden = true; return; }
+  box.replaceChildren(el("b", { text: `其他人的回覆（${list.length} 人）` }),
+    ...list.slice(0, 3).map(a => el("span", { text: `${a.by || "未署名"}：${answerText(a) || "（空白）"}　${fmt(a.ts)}` })));
+  box.hidden = false;
+}
+
+function mountQuestions() {
+  for (const q of QUESTIONS) { const d = drafts[q.id]; if (d && q.opts && d.choice) d.choice = d.choice.filter(i => i < q.opts.length); }
+  for (const host of $$(".qlist[data-sec]")) {
+    const sec = host.dataset.sec;
+    host.replaceChildren(el("h3", { text: "要和您討論" }));
+    if (["req", "copy", "pages"].includes(sec)) host.append(el("div", { class: "status" },
+      "沒意見的可以一次同意，再改有意見的那幾條。 ",
+      el("button", { class: "btn sm pri", type: "button", text: "這一區還沒回覆的全部同意", onclick: () => {
+        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !hasAnswer(drafts[q.id]))) {
+          drafts[q.id] = { choice: [0], note: "", ...drafts[q.id], choice: [0], editedAt: Date.now() }; queueSave(q.id);
+        }
+        store.set("cs-drafts2", drafts); mountQuestions(); renderProgress(); renderAll();
+      } })));
+    for (const q of QUESTIONS.filter(q => q.sec === sec)) host.append(qCard(q));
+  }
+  for (const q of QUESTIONS) {
+    if (drafts[q.id]?.savedAt && hasAnswer(drafts[q.id])) setSaved(q.id, `上次儲存 ${fmt(drafts[q.id].savedAt)}`);
+    renderCardState(q.id);
+  }
+}
+
+/* 「回覆總覽」只列清單，按了跳到該題（避免同一題出現兩次） */
+let allFilter = "todo";
+function renderAll() {
+  const host = $("#allList"); host.replaceChildren();
+  const list = QUESTIONS.filter(q => active(q) && (allFilter === "all" || !isDone(q)));
+  if (!list.length) host.append(el("p", { class: "status ok", text: "全部題目都回覆了，謝謝您！之後想改，回到各分頁直接改就好。" }));
+  for (const q of list) {
+    const d = drafts[q.id];
+    host.append(el("div", { class: "qitem" },
+      el("span", { class: "qid", text: q.id }),
+      el("span", { class: "t" }, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請寫要怎麼改" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
+      el("button", { class: "btn sm", type: "button", text: hasAnswer(d) ? "去修改" : "去回答", onclick: () => jumpTo(q) })));
+  }
+}
+function jumpTo(q) {
+  location.hash = "#" + (q.sec === "uflow" ? "overview" : q.sec);
+  setTimeout(() => { const c = $("#q-" + q.id); if (c) { c.scrollIntoView({ block: "center" }); const t = c.querySelector(".qtext"); t.tabIndex = -1; t.focus({ preventScroll: true }); } }, 80);
+}
+$$("[data-allf]").forEach(b => b.addEventListener("click", () => {
+  allFilter = b.dataset.allf;
+  $$("[data-allf]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderAll();
+}));
+
+
+/* 送出回覆：寄到我方的 Google 試算表 */
+const IS_GAS = !!(window.google && google.script && google.script.run);   // 放在 Google Apps Script
+const CAN_SEND = IS_GAS || !/claudeusercontent|claude\.ai/.test(location.hostname);   // Claude 預覽網址會擋外部連線，其他地方都能送
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxdFTTgCGNBhZ7k969w9E19l_nlnn0PJN72m_R9AopO6q1Ge309m3PNPP-RcK1aGeG81w/exec";   // 正式填寫網址（Google Apps Script）   // 部署 Google Apps Script 後，把網頁應用程式網址貼在這裡
+async function sendAnswers(btn) {
+  const b = btn || $("#sendAll"), label = b.textContent;
+  const say = (t, ms) => { b.textContent = t; if (ms) setTimeout(() => b.textContent = label, ms); };
+  const name = (who.value || "").trim();
+  if (!name) { who.focus(); say("請先在右上角填稱呼", 4000); return; }
+  const answers = QUESTIONS.filter(q => active(q) && hasAnswer(drafts[q.id])).map(q => ({ qid: q.id, q: q.q, answer: answerText({ qid: q.id, choice: drafts[q.id].choice }), note: (drafts[q.id].note || "").trim() }));
+  if (!answers.length) { say("還沒有填寫任何題目", 4000); return; }
+  if (!CAN_SEND) { say("這個預覽網址不能送出，請按「複製我的回覆」傳給我們", 8000); return; }
+  b.disabled = true; say("送出中…");
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const payload = { name, cid: me, answers };
+    const gs = window.google && google.script && google.script.run;   // 放在 Google Apps Script 時直接呼叫，不經外部連線
+    const j = gs ? await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).submit(payload))
+      : await (await fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), signal: ctl.signal })).json();
+    if (!j.ok) throw new Error(j.error || "fail");
+    store.set("cs-sent", { ts: Date.now(), n: answers.length });
+    say("已送出 " + answers.length + " 題（" + fmt(Date.now()) + "），改了可以再送一次", 8000);
+  } catch { say("送出失敗，請改按「複製我的回覆」傳給我們", 8000); }
+  finally { clearTimeout(t); b.disabled = false; }
+}
+$("#sendAll").addEventListener("click", () => sendAnswers());
+
+
+/* 不在 Claude 網站時，自己載入流程圖（樣式和 Claude 網站一致） */
+if (!/claudeusercontent|claude\.ai/.test(location.hostname) && document.querySelector("pre.mermaid")) {
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js";
+  sc.onload = () => { mermaid.initialize({ startOnLoad: false, theme: "base", fontFamily: '"Noto Sans TC","Microsoft JhengHei",sans-serif',
+    themeVariables: { primaryColor: "#f3efe4", primaryBorderColor: "#7a6e5a", primaryTextColor: "#3b3a35", lineColor: "#8c8577", edgeLabelBackground: "#f4f4f0", fontSize: "14px" },
+    flowchart: { curve: "basis" } }); mermaid.run({ querySelector: "pre.mermaid" }); };
+  document.head.append(sc);
+}
+
+/* 複製全部回覆 */
+$("#copyAll").addEventListener("click", async () => {
+  const text = copyText();
+  const b = $("#copyAll");
+  try { await navigator.clipboard.writeText(text); b.textContent = "已複製，請貼到 LINE 或 Email 傳回"; }
+  catch {
+    const ta = el("textarea", { style: "position:fixed;left:16px;right:16px;top:20%;height:50%;z-index:20", "aria-label": "回覆內容，請全選複製" });
+    ta.value = text; document.body.append(ta); ta.select();
+    ta.addEventListener("blur", () => ta.remove());
+    b.textContent = "請按 Ctrl+C 複製（也可以到「回覆總覽」複製）";
+  }
+  setTimeout(() => b.textContent = "複製我的回覆", 4000);
+});
+
+async function connectDb() {
+  const fallback = msg => setStatus(msg + (SUBMIT_URL ? "答案會記在這台裝置，答完請到「回覆總覽」按「送出回覆」。" : "答案會記在這台裝置，答完請按上方「複製我的回覆」傳給我們。"), "warn");
+  if (CAN_SEND && !(window.claude && window.claude.use)) { setStatus("答案會先記在這台裝置；填完按右上角「送出回覆」就會傳給我們，之後改了可以再送一次。", "ok"); return; }
+  if (!(window.claude && window.claude.use)) { fallback("這個畫面無法連線回覆系統。"); return; }
+  const timer = setTimeout(() => fallback("回覆系統連線較慢。"), 10000);
+  try {
+    db = await window.claude.use("db");
+    if (!db) { clearTimeout(timer); fallback("請登入 Claude 才能自動儲存。"); return; }
+    const u = await window.claude.use("user");
+    let uid = null; try { uid = u ? await u.id() : null; } catch {}
+    // 回覆身分用本機回覆人代號（同一個 Claude 帳號換人填時，才不會載回前一人的答案）
+    let w = null; try { w = u ? await u.can("data.write") : null; } catch {}
+    if (w === false) { canWrite = false; fallback("您可以瀏覽與作答，但目前權限不能直接儲存。"); }
+    // 連線前已作答但還沒存上雲端的，連上後補送
+    if (canWrite) for (const id of Object.keys(drafts)) { const d = drafts[id]; if (!d.savedAt || (d.editedAt || 0) > d.savedAt) queueSave(id); }   // 沒存過或之後又改過（含清除）都補送
+    db.collection("answers").orderBy("ts", "desc").limit(1000).onSnapshot(snap => {
+      if (!snap.metadata?.fromCache) clearTimeout(timer);
+      others = {}; let changedOwn = false;
+      for (const doc of snap.docs) {
+        const a = doc.data(); if (!a || !QMAP[a.qid]) continue;
+        if (a.cid === me || a.cid === localCid) {                  // 自己在別台裝置的回覆：補回本機
+          const d = drafts[a.qid];
+          const busy = timers[a.qid] || inflight[a.qid];
+          if (!busy && (!d || Math.max(d.savedAt || 0, d.editedAt || 0) < a.ts - 1500)) { drafts[a.qid] = { choice: a.choice || [], note: a.note || "", savedAt: a.ts }; store.set("cs-drafts2", drafts); changedOwn = true; }
+          continue;
+        }
+        (others[a.qid] ||= []).push(a);
+      }
+      if (changedOwn && !document.activeElement?.closest(".qlist")) mountQuestions();
+      if (canWrite) setStatus("已連線：選了就自動儲存，我們會即時看到。", "ok");
+      QUESTIONS.forEach(q => renderCardState(q.id)); renderProgress(); renderAll();
+    }, () => { clearTimeout(timer); fallback("回覆系統暫時中斷。"); });
+  } catch { clearTimeout(timer); db = null; fallback("回覆系統暫時無法使用。"); }
+}
+
+/* ---------- 分頁 ---------- */
+const VIEWS = ["overview", "flow", "online", "explore", "wall", "ops", "pages", "req", "copy", "all"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+  for (const s of $$(".view")) s.hidden = s.dataset.view !== v;
+  for (const a of $$("nav.tabs a")) { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { route(); renderNav(); renderOnline(); });
+
+/* ---------- 手機留言原型 ---------- */
+const PLANETS = [
+  { id: "books", name: "書籍星球", sub: "故事創作", ex: ["想逛獨立書店", "想買喜歡的漫畫", "想去書展"] },
+  { id: "museum", name: "博物星球", sub: "考古體驗", ex: ["想去博物館看特展", "想體驗考古", "想學做陶藝"] },
+  { id: "stage", name: "表演藝術星球", sub: "音效師體驗", ex: ["想看一場舞台劇", "想看音樂劇", "想看舞蹈表演"] },
+  { id: "film", name: "電影星球", sub: "分鏡敘事", ex: ["想支持國片", "想去影展看紀錄片", "想和朋友看電影"] },
+  { id: "memory", name: "文化記憶星球", sub: "文化記憶策展人", ex: ["想逛老街找故事", "想去地方文化館", "想聽長輩說故事"] },
+];
+const CITIES = ["臺北市","新北市","桃園市","臺中市","臺南市","高雄市","基隆市","新竹市","嘉義市","新竹縣","苗栗縣","彰化縣","南投縣","雲林縣","嘉義縣","屏東縣","宜蘭縣","花蓮縣","臺東縣","澎湖縣","金門縣","連江縣","海外／其他","不願透露"];
+const P = { step: 1, planet: null, text: "", city: "", status: "review", code: "", paused: false, toast: "" };
+let toastTimer = null;
+
+function check(t) {
+  if (chars(t) > 40) return "訊號有點長，請控制在 40 個字以內";
+  if (t.trim() && !/[\p{L}\p{N}]/u.test(t)) return "請至少輸入一個字或數字後再送出";
+  if (/09\d{2}[- ]?\d{3}[- ]?\d{3}|[\w.+-]+@[\w-]+\.[\w.]+|\d+\s*(號|巷|弄|樓)|[路街段]\s*\d+/.test(t)) return "好像含有個人資料（電話、Email 或地址），請移除";
+  if (/https?:\/\/|www\.|\.com\b|\.tw\b/i.test(t)) return "請改用文字描述，不要放網址";
+  return "";
+}
+const planetOf = id => PLANETS.find(p => p.id === id);
+const showToast = t => { P.toast = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => { P.toast = ""; const n = document.querySelector("#phone .toast"); if (n) n.hidden = true; }, 8000); };
+
+function renderPhone() {
+  const ph = $("#phone");
+  const fk = document.activeElement && ph.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  ph.replaceChildren();
+  ph.append(el("div", { class: "pbar" },
+    P.step === 2 ? el("button", { class: "btn sm", type: "button", "data-k": "back", text: "← 返回", onclick: () => { P.step = 1; renderPhone(); } }) : el("span", { text: "藝文星際通訊站" }),
+    el("span", { class: "steps", role: "img", "aria-label": `第 ${P.step} 步，共 3 步` }, ...[1,2,3].map(i => el("i", { class: i <= P.step ? "on" : "" })))));
+  $("#flowSim").hidden = P.step !== 3;
+  $("#sendSim").hidden = P.step !== 2 || P.paused;
+  $$("[data-send]").forEach(b => b.setAttribute("aria-pressed", String(P.nextSend === b.dataset.send)));
+
+  if (P.paused) {
+    ph.append(el("div", { class: "grow", style: "display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center" },
+      el("b", { text: "通訊站目前暫停收件" }), el("span", { class: "hint", text: "一打開就告訴參加者，不會讓人寫完才被擋。" }),
+      el("button", { class: "btn sm", type: "button", "data-k": "resume", text: "（模擬）恢復收件", onclick: () => { P.paused = false; SETTINGS.open = true; P.step = 1; renderPhone(); renderAdmin(); } })));
+  } else if (P.step === 1) {
+    ph.append(el("div", { class: "ph-title", text: "選一顆你想探索的星球" }));
+    const grid = el("div", { class: "planets", role: "group", "aria-label": "星球" });
+    if (P.planet && planetOf(P.planet).on === false) P.planet = null;
+    for (const p of PLANETS) grid.append(el("button", { class: "planet", type: "button", "data-k": "p-" + p.id, disabled: p.on === false, "aria-pressed": String(P.planet === p.id), onclick: () => { P.planet = p.id; renderPhone(); } }, el("b", { text: p.name }), el("span", { text: p.on === false ? "暫停開放" : p.sub })));
+    ph.append(grid, el("div", { class: "grow" }));
+    ph.append(el("button", { class: "cta", type: "button", "data-k": "next", disabled: !P.planet, text: P.planet ? "下一步" : "先選一顆星球", onclick: () => { P.step = 2; renderPhone(); $("#msg")?.focus(); } }));
+    ph.append(el("p", { class: "fine", style: "text-align:center" }, el("a", { href: "#explore", text: "看看大家的訊號" }), "・", el("button", { type: "button", class: "linkbtn", "data-k": "rules", text: "活動規則與隱私", onclick: () => { P.rules = true; renderPhone(); $('#phone [data-k="rulesok"]')?.focus(); } })));
+  } else if (P.step === 2) {
+    const pl = planetOf(P.planet);
+    ph.append(el("div", { class: "preview" }, `已選：${pl.name}　`, el("button", { class: "btn sm", type: "button", "data-k": "change", text: "更換", onclick: () => { P.step = 1; renderPhone(); } })));
+    const ta = el("textarea", { id: "msg", "data-k": "msg", placeholder: "例：想和朋友去看一場舞台劇", "aria-describedby": "msgErr msgCount" });
+    ta.value = P.text;
+    const cnt = el("div", { class: "count", id: "msgCount" });
+    const err = el("div", { class: "err", id: "msgErr", role: "alert" });
+    const prev = el("div", { class: "preview" });
+    const sel = el("select", { id: "city", "data-k": "city" }, el("option", { value: "", text: "請選縣市" }), ...CITIES.map(c => el("option", { value: c, text: c })));
+    sel.value = P.city;
+    const why = el("p", { class: "fine", style: "text-align:center;min-height:1.2em" });
+    const send = el("button", { class: "cta", type: "button", "data-k": "send", text: "送出訊號" });
+    const sync = () => {
+      P.text = ta.value; P.city = sel.value;
+      const t = P.text.trim(), e = check(t);
+      cnt.textContent = `${chars(t)}／40`; cnt.classList.toggle("bad", chars(t) > 40);
+      err.textContent = e;
+      prev.textContent = t ? `預覽：「${t}」— ${P.city && P.city !== "不願透露" ? P.city + "・" : ""}${pl.name}` : "預覽會出現在這裡";
+      send.disabled = !t || !!e || !P.city || waitS > 0;
+      if (waitS > 0) send.textContent = "請稍候 " + waitS + " 秒";
+      why.textContent = !t ? "還沒寫留言" : e ? "請先修正上面的提示" : !P.city ? "還沒選縣市" : "";
+    };
+    ta.addEventListener("input", sync); sel.addEventListener("change", sync);
+    if (P.retry) send.textContent = "再試一次";
+    const waitS = Math.ceil(((P.rateUntil || 0) - Date.now()) / 1000);
+    send.addEventListener("click", () => {
+      const newCode = () => "#" + "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)] + String(Math.floor(Math.random() * 90) + 10);
+      if (P.nextSend === "rate") { P.nextSend = null; P.rateUntil = Date.now() + 5000; P.sendErr = "送出太頻繁了，請稍候再試。內容已保留。（示意倒數 5 秒，正式版為 1 分鐘）"; renderPhone(); setTimeout(() => { P.sendErr = ""; renderPhone(); }, 5100); return; }
+      if (P.nextSend === "net") { P.nextSend = null; P.pendingCode = P.pendingCode || newCode(); P.retry = true; P.sendErr = "訊號還沒送出，內容已保留。請檢查網路後按「再試一次」。"; renderPhone(); return; }
+      const wasRetry = P.retry;
+      P.code = P.pendingCode || newCode(); P.pendingCode = null; P.retry = false; P.sendErr = "";
+      linkNew();
+      P.status = "review"; P.step = 3; P.toast = "";
+      if (wasRetry) showToast("重送成功：系統只收到 1 則，代號不變");
+      renderPhone();
+      $('#phone [data-k="again"]')?.focus();
+    });
+    ph.append(
+      el("div", { class: "field" }, el("label", { for: "msg", text: "下一次，你想用文化幣做什麼？" }), ta, cnt, err),
+      el("div", { class: "chips", role: "group", "aria-label": "靈感範例，點了會填入" }, ...pl.ex.map((x, i) => el("button", { class: "ex", type: "button", "data-k": "ex" + i, text: "＋" + x, onclick: () => { ta.value = x; sync(); ta.focus(); } }))),
+      el("div", { class: "field" }, el("label", { for: "city", text: "你從哪個縣市發射？" }), sel),
+      el("div", { class: "grow" }), prev,
+      el("p", { class: "fine" }, "請不要寫姓名、電話。公開的文字可能經過精簡，並經審核後才顯示。", el("button", { type: "button", class: "linkbtn", "data-k": "rules2", text: "活動規則與隱私", onclick: () => { P.rules = true; renderPhone(); $('#phone [data-k="rulesok"]')?.focus(); } })),
+      P.sendErr ? el("p", { class: "err", role: "alert", text: P.sendErr }) : null, send, why);
+    sync();
+  } else if (P.status === "crisis") {
+    ph.append(el("div", { class: "grow", style: "display:flex;flex-direction:column;gap:10px;justify-content:center" },
+      el("b", { text: "我們收到你的訊號，也很在意你的狀況" }),
+      el("p", { text: "如果需要有人聊聊，可以撥打 1925 安心專線（24 小時）。" }),
+      el("p", { class: "hint", text: "這則訊號不會公開，也沒有代號。" })),
+      el("button", { class: "cta ghost", type: "button", "data-k": "home", text: "回到首頁", onclick: resetPhone }));
+  } else {
+    const pl = planetOf(P.planet);
+    const steps = SETTINGS.phase === "記者會" ? ["已收到", "審核中", "已核可，排隊上牆", "正在牆上播出"] : ["已收到", "審核中", "已在網站公開"];
+    const cur = { review: 1, approved: 2, onair: 3, rejected: 1 }[P.status];
+    ph.append(el("div", { style: "text-align:center" }, el("b", { text: "訊號已發射！" })),
+      el("div", { class: "code", text: P.code, "aria-label": "你的訊號代號 " + P.code }),
+      el("p", { class: "fine", style: "text-align:center", text: "記住這組代號，牆上播出時會顯示" }));
+    const track = el("ol");
+    steps.forEach((label, i) => track.append(el("li", { class: i < cur ? "done" : i === cur ? "now" : "" }, el("span", { class: "dot" }), el("span", { text: i === 1 && P.status === "rejected" ? "這次沒有進入展示，可以調整後再發射" : label }))));
+    ph.append(el("div", { class: "track", role: "status" }, track));
+    const approved = P.status === "approved" || P.status === "onair";
+    ph.append(el("div", { class: "grow" }));
+    ph.append(el("button", { class: "cta", type: "button", "data-k": "again", text: "再寫一則", onclick: () => { P.text = ""; P.step = 2; renderPhone(); $("#msg")?.focus(); } }));
+    ph.append(el("p", { class: "fine", style: "text-align:center", text: "「再寫一則」會保留星球和縣市" }));
+    if (approved) ph.append(el("a", { href: "#explore", class: "btn sm", style: "align-self:center", text: "到「大家的訊號」看看" }));
+    if (P.status === "review") ph.append(el("a", { href: "#ops", class: "btn sm", style: "align-self:center", text: "示範：到第 5 步核可這則 →" }));
+  }
+  if (P.rules) ph.append(el("div", { class: "rules", role: "dialog", "aria-modal": "true", "aria-label": "活動規則與隱私說明" },
+    el("b", { text: "活動規則與隱私說明" }),
+    el("ol", {}, ...["留言會先經過檢查與審核，通過後才公開", "公開時只顯示縣市，不顯示姓名或學校", "請不要寫電話、Email、地址或網址", "不會取得你的定位"].map(t => el("li", { text: t }))),
+    el("div", { class: "grow" }),
+    el("button", { class: "cta", type: "button", "data-k": "rulesok", text: "我知道了", onclick: () => { P.rules = false; renderPhone(); $('#phone [data-k="rules"]')?.focus(); } })));
+  if (P.toast) ph.append(el("div", { class: "toast", role: "status", text: P.toast }));
+  if (fk) $(`#phone [data-k="${fk}"]`)?.focus();
+}
+function resetPhone() { Object.assign(P, { step: 1, planet: null, text: "", city: "", status: "review", toast: "" }); renderPhone(); }
+$$("[data-send]").forEach(b => b.addEventListener("click", () => { P.nextSend = P.nextSend === b.dataset.send ? null : b.dataset.send; renderPhone(); }));
+$$("#flowSim [data-sim]").forEach(b => b.addEventListener("click", () => {
+  const s = b.dataset.sim;
+  if (s === "paused") P.paused = true;
+  else { P.status = s; if (s === "onair") showToast(`你的訊號 ${P.code} 正在牆上播出！抬頭看看`); else if (s === "approved") showToast("審核通過，排隊上牆中"); else P.toast = ""; }
+  renderPhone();
+}));
+
+/* ---------- 大家的訊號 ---------- */
+const SAMPLE = [
+  ["books","臺北市","想探索更多獨立書店！"],["film","高雄市","想用文化幣支持國片！"],["stage","臺中市","想和朋友一起看音樂劇！"],
+  ["museum","臺南市","想去博物館看特展！"],["memory","宜蘭縣","想聽長輩說老街的故事！"],["books","新北市","想和家人一起逛書展！"],
+  ["film","海外／其他","想去影展看紀錄片！"],["stage","花蓮縣","想看一場舞蹈表演！"],
+  ["memory","金門縣","下次想和阿嬤一起去逛金門的地方文化館，聽她說以前在老街上開雜貨店和小戲院的故事！"]
+];
+let exPlanet = "all", exCity = "全部縣市";
+function renderExplore() {
+  if (typeof renderOnline === "function") setTimeout(renderOnline, 0);
+  const f = $("#exFilter");
+  const fk = document.activeElement && f.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  f.replaceChildren();
+  for (const [id, label] of [["all", "全部"], ...PLANETS.map(p => [p.id, p.name])])
+    f.append(el("button", { class: "btn sm", type: "button", "data-k": id, "aria-pressed": String(exPlanet === id), text: label, onclick: () => { exPlanet = id; renderExplore(); } }));
+  const cs = el("select", { "data-k": "city", "aria-label": "依縣市篩選" }, ...["全部縣市", ...CITIES.filter(c => c !== "不願透露")].map(c => el("option", { value: c, text: c })));
+  cs.value = exCity; cs.addEventListener("change", () => { exCity = cs.value; renderExplore(); });
+  f.append(cs);
+  if (fk) $(`#exFilter [data-k="${fk}"]`)?.focus();
+  const rows = SAMPLE.filter(r => (exPlanet === "all" || r[0] === exPlanet) && (exCity === "全部縣市" || r[1] === exCity));
+  $("#exCount").textContent = `共 ${rows.length} 則・新的在上面`;
+  $("#exList").replaceChildren(...(rows.length ? rows.map(([p, c, t]) => el("div", { class: "panel" }, el("b", { text: t }), el("p", { class: "hint", text: `${planetOf(p).name}・${c}` })))
+    : [el("p", { class: "hint", text: SAMPLE.length ? "目前沒有符合條件的訊號，試試其他篩選" : "這裡還沒有訊號。當第一個發射的人！" })]));
+}
+
+/* ---------- 訊號牆 ---------- */
+const SPEED = 4;   // 原型加速倍率
+const W = { mode: "live", queue: [], shown: 0, onScreen: [], timer: null, idx: 0, cities: new Set(), backup: [], bIdx: 0, removed: new Set(), skipped: new Set() };
+const pool = SAMPLE.map(([p, c, t], i) => ({ code: "#" + "ABCDEFGH"[i % 8] + (12 + i), p, c, t }));
+SAMPLE.forEach((r, i) => { r[3] = pool[i].code; });
+const secsFor = n => n <= 5 ? 8 : n <= 20 ? 6 : 4;
+W.latest = {}; W.fresh = null;
+for (const it of pool) if (!W.latest[it.p]) W.latest[it.p] = it;   // 開場每顆星球先有一則
+function nextItem() {
+  if (W.mode === "offline") { const list = W.backup.filter(x => !W.removed.has(x.code)); return list.length ? list[(W.bIdx++) % list.length] : null; }
+  while (W.queue.length) { const it = W.queue.shift(); if (!W.removed.has(it.code)) return it; }
+  for (let n = 0; n < pool.length; n++) { const it = pool[(W.idx++) % pool.length]; if (W.skipped.delete(it.code)) continue; if (!W.removed.has(it.code)) return it; }
+  return null;
+}
+function tick() {
+  clearTimeout(W.timer);
+  const playing = W.mode === "live" || W.mode === "offline";
+  if (playing && W.mode === "live" && W.queue.length) {
+    // 只有新核可的留言才換掉該星球的泡泡並計入累積數；沒有新留言時各星球維持最新一則
+    const it = nextItem();
+    if (it) { onAir(it); W.latest[it.p] = it; W.fresh = it.code; W.shown++; if (!["海外／其他", "不願透露"].includes(it.c)) W.cities.add(it.c); W.onScreen = [it, ...W.onScreen.filter(x => x !== it)].slice(0, 5); }
+  }
+  renderWalls(); if (!$("#v-ops").hidden) renderOps(); if (!$("#v-online").hidden) renderOnline();
+  if (playing) W.timer = setTimeout(tick, secsFor(W.queue.length) * 1000 / SPEED);
+}
+function setMode(m) {
+  if (m === W.mode) { if (m === "live") return; m = "live"; }   // 再按一次暫停或備援＝恢復正常
+  if (m === "offline") { W.backup = W.onScreen.slice(); W.bIdx = 0; }   // 斷線：只播斷線前已在牆上的
+  if (m === "live" && W.mode === "offline") W.onScreen = W.onScreen.filter(x => !W.removed.has(x.code));
+  W.mode = m;
+  $$("[data-mode]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.mode === m)));
+  $$("[data-opsmode]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.opsmode === m)));
+  tick();
+}
+function fitWalls() {
+  for (const [id, w] of [["w768", 768], ["w1792", 1792]]) { const s = $("#" + id), c = s.firstChild; if (c) c.style.transform = `scale(${s.clientWidth / w})`; }
+}
+function renderWalls() {
+  let s768 = $("#w768"), sw = $("#w1792");
+  s768.replaceChildren(); sw.replaceChildren();
+  const c1 = el("div", { class: "cv", style: "width:768px;height:768px" }), c2 = el("div", { class: "cv", style: "width:1792px;height:768px" });
+  s768.append(c1); sw.append(c2); s768 = c1; sw = c2;
+  // 5 顆星球與留言平均分布在整面牆上（位置為示意）
+  const bg = () => el("div", { class: "kvbg" });
+  const logo = () => el("div", { class: "logo", text: "標誌" });
+  s768.append(bg(), logo()); sw.append(bg(), logo());
+  if (W.mode === "pre") {   // 記者會開始前（W4 讓客戶選要播什麼）
+    s768.append(el("div", { class: "idle" }, el("b", { text: "活動畫面" }), el("span", { text: "記者會即將開始・掃碼加入" }), el("div", { class: "qr", style: "position:static;width:120px;height:120px", text: "QR" })));
+    sw.append(el("div", { class: "idle" }, el("b", { text: "活動畫面" }), el("span", { text: "記者會即將開始" })));
+  } else {
+    const count = `累積 ${128 + W.shown} 則・${Math.min(22, 9 + W.cities.size)}／22 縣市`;
+    // 參考「星際訊號留言牆」示意：5 顆星球各掛自己最新的 1 則留言
+    const planetNode = (p, x, y, cls) => {
+      const it = W.latest[p.id] && !W.removed.has(W.latest[p.id].code) ? W.latest[p.id] : null;
+      return el("div", { class: "pl " + cls + (it && it.code === W.fresh ? " fresh" : ""), style: `left:${x}%;top:${y}%` },
+        el("div", { class: "ball", text: "圖示" }), el("div", { class: "pname", text: p.name }),
+        it ? el("div", { class: "bubble" }, el("span", { text: it.t }), el("small", { text: `${it.code}・${it.c !== "不願透露" ? it.c : ""}` }))
+           : el("div", { class: "bubble wait", text: "等待訊號…" }));
+    };
+    const L768 = [[28, 26], [72, 26], [50, 51], [28, 75], [72, 75]];
+    const L1792 = [[18, 31], [50, 31], [82, 31], [34, 70], [66, 70]];
+    PLANETS.forEach((p, i) => { s768.append(planetNode(p, ...L768[i], "s")); sw.append(planetNode(p, ...L1792[i], "l")); });
+    s768.append(el("div", { class: "stats", style: "left:20px;bottom:20px", text: count }), el("div", { class: "qr", style: "right:20px;top:20px;bottom:auto;width:96px;height:96px", text: "QR" }));
+    sw.append(el("div", { class: "stats", style: "left:24px;bottom:24px", text: count }));   // QR Code 只放在廊道訊號牆
+    const badge = W.mode === "offline" ? "備援播放（只播斷線前已核可的）" : W.mode === "paused" ? "已暫停" : null;
+    if (badge) { s768.append(el("div", { class: "badge", text: badge })); sw.append(el("div", { class: "badge", text: badge })); }
+  }
+  fitWalls();
+  const n = W.queue.length;
+  $("#meter").textContent = W.mode === "live" ? (n ? `等候播出 ${n} 則 → 每則停留 ${secsFor(n)} 秒（原型以 ${SPEED} 倍速播放）` : "沒有新留言：各星球維持顯示最新一則")
+    : W.mode === "offline" ? "斷線中：畫面維持斷線前已核可的留言；新留言等重新連線後再播" : W.mode === "pre" ? "開場前：播活動畫面與 QR Code，等記者會開始" : "已暫停：畫面停在目前這則";
+}
+$("#surge").addEventListener("click", () => {
+  for (let i = 0; i < 10; i++) { const b = pool[(i + W.idx) % pool.length]; W.seq = (W.seq || 100) + 1; W.queue.push({ ...b, code: "#N" + W.seq }); }   // 每則唯一代號
+  renderWalls(); renderOps();
+});
+$$("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+$("#fullWall").addEventListener("click", () => { const w = $("#w768"); const r = w.requestFullscreen ? w.requestFullscreen() : null; if (r && r.catch) r.catch(() => { $("#meter").textContent = "這個瀏覽器不能全螢幕；正式版在現場電腦上一鍵全螢幕"; }); else if (!r) $("#meter").textContent = "這個瀏覽器不能全螢幕；正式版在現場電腦上一鍵全螢幕"; });
+document.addEventListener("fullscreenchange", () => setTimeout(fitWalls, 50));
+if (window.ResizeObserver) { const ro = new ResizeObserver(fitWalls); ro.observe($("#w768")); ro.observe($("#w1792")); }
+$$("[data-opsmode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.opsmode)));
+
+/* ---------- 後台原型（登入＋6 頁；設定會影響手機原型） ---------- */
+const ADM = { logged: false, page: "msgs", fStatus: "全部", fPlanet: "全部", q: "" };
+const STATUSES = ["已展示", "已核可", "待人工確認", "不予展示", "已隱藏"];
+const MSGS = SAMPLE.map(function (r, i) { return { code: pool[i].code, p: r[0], c: r[1], t: r[2], st: STATUSES[i % STATUSES.length], tm: "12/29 14:" + String(2 + i * 3).padStart(2, "0") }; });
+const SETTINGS = { phase: "記者會", open: true, max: 40, rate: 3 };
+const ACCOUNTS = [
+  { name: "主辦窗口", stage: true, review: true, exp: true, on: true },
+  { name: "現場技術人員", stage: true, review: false, exp: false, on: true },
+  { name: "審核人員", stage: false, review: true, exp: false, on: true },
+];
+PLANETS.forEach(function (p) { p.on = true; });
+const ADM_PAGES = [["msgs", "全部留言"], ["planets", "星球設定"], ["settings", "活動設定"], ["accounts", "帳號與權限"], ["export", "匯出資料"], ["#ops", "待審核留言"], ["#ops", "舞台控制台"]];
+function admToast(t) { const n = $("#admToast"); if (!n) return; n.textContent = t; n.hidden = false; clearTimeout(admToast.t); admToast.t = setTimeout(function () { n.hidden = true; }, 2500); }
+function toggle(label, on, fn, k) {
+  return el("button", { class: "tgl", type: "button", role: "switch", "aria-checked": String(on), "data-k": k, onclick: fn }, el("span", { class: "knob" }), el("span", { text: label }));
+}
+function renderAdmin() {
+  const host = $("#admin"); if (!host) return;
+  const fk = document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  host.replaceChildren();
+  if (!ADM.logged) {
+    host.append(el("div", { class: "alogin" },
+      el("b", { text: "主辦單位後台登入" }),
+      el("button", { class: "btn pri", type: "button", "data-k": "login", text: "使用 Google 帳號登入（示意）", onclick: function () { ADM.logged = true; ADM.denied = false; renderAdmin(); } }),
+      el("button", { class: "btn sm", type: "button", "data-k": "denied", text: "用不在名單的 Google 帳號（示意）", onclick: function () { ADM.denied = true; renderAdmin(); } }),
+      ADM.denied ? el("p", { class: "err", role: "alert", text: "您沒有後台權限。請聯絡主辦單位把您的 Google 帳號加入名單。" }) : null,
+      el("p", { class: "hint", text: "正式版用 Google 帳號登入，不另設密碼。只有加入後台名單的 Google 帳號能進入，而且只看得到有權限的功能；不在名單內的帳號會看到「您沒有後台權限」。原型按下去直接進入。" })));
+    if (fk) { const f = host.querySelector('[data-k="' + fk + '"]'); if (f) f.focus(); }
+    return;
+  }
+  const nav = el("nav", { class: "anav", "aria-label": "後台選單" });
+  ADM_PAGES.forEach(function (pg) {
+    if (pg[0][0] === "#") nav.append(el("a", { href: pg[0], class: "anavi", text: pg[1] + " ↗" }));
+    else nav.append(el("button", { type: "button", class: "anavi", "data-k": "n-" + pg[0], "aria-current": ADM.page === pg[0] ? "page" : false, text: pg[1], onclick: function () { ADM.page = pg[0]; renderAdmin(); } }));
+  });
+  nav.append(el("button", { type: "button", class: "anavi", "data-k": "logout", text: "登出", onclick: function () { ADM.logged = false; renderAdmin(); } }));
+  const main = el("div", { class: "amain" });
+  host.append(nav, main);
+
+  if (ADM.page === "msgs") {
+    const sel = function (k, vals, cur, fn) { const s = el("select", { "data-k": k, "aria-label": k }, ...vals.map(function (v) { return el("option", { value: v, text: v }); })); s.value = cur; s.addEventListener("change", function () { fn(s.value); renderAdmin(); }); return s; };
+    const search = el("input", { type: "text", "data-k": "q", placeholder: "搜尋留言或代號", value: ADM.q });
+    search.addEventListener("input", function () { ADM.q = search.value; renderAdmin(); });
+    main.append(el("h3", { text: "全部留言" }), el("div", { class: "chips" }, search,
+      sel("狀態", ["全部"].concat(STATUSES), ADM.fStatus, function (v) { ADM.fStatus = v; }),
+      sel("星球", ["全部"].concat(PLANETS.map(function (p) { return p.name; })), ADM.fPlanet, function (v) { ADM.fPlanet = v; })));
+    const rows = MSGS.filter(function (m) { return (ADM.fStatus === "全部" || m.st === ADM.fStatus) && (ADM.fPlanet === "全部" || planetOf(m.p).name === ADM.fPlanet) && (!ADM.q || (m.t + m.code).indexOf(ADM.q) >= 0); });
+    const tb = el("tbody");
+    rows.forEach(function (m) {
+      const canHide = m.st === "已展示" || m.st === "已核可", hidden = m.st === "已隱藏";
+      tb.append(el("tr", {}, el("td", { text: m.code }), el("td", { text: m.t }), el("td", { text: planetOf(m.p).name + "／" + m.c }), el("td", {}, el("span", { class: "tag", text: m.st })), el("td", { text: m.tm }),
+        el("td", {}, canHide || hidden ? el("button", { class: "btn sm", type: "button", "data-k": "h" + m.code, text: hidden ? "恢復" : "隱藏", onclick: function () { m.st = hidden ? "已展示" : "已隱藏"; syncHide(m.code, m.t, m.p, m.c, !hidden); renderAdmin(); admToast(m.code + (hidden ? " 已恢復" : " 已隱藏，牆面與公開頁都不再顯示")); } }) : null)));
+    });
+    main.append(el("div", { class: "scroll" }, el("table", { class: "tbl" }, el("thead", {}, el("tr", {}, ...["代號", "展示文字", "星球／縣市", "狀態", "時間", ""].map(function (h) { return el("th", { text: h }); }))), tb)),
+      rows.length ? null : el("p", { class: "hint", text: "沒有符合的留言。" }));
+  }
+  if (ADM.page === "planets") {
+    main.append(el("h3", { text: "星球設定" }), el("p", { class: "hint", text: "關掉的星球，手機上會變灰、不能選。可以用 ↑↓ 調整順序。" }));
+    PLANETS.forEach(function (p, i) {
+      main.append(el("div", { class: "qitem" },
+        el("button", { class: "btn sm", type: "button", "data-k": "up" + p.id, "aria-label": p.name + " 往上", disabled: i === 0, text: "↑", onclick: function () { PLANETS.splice(i - 1, 0, PLANETS.splice(i, 1)[0]); renderAdmin(); renderPhone(); } }),
+        el("button", { class: "btn sm", type: "button", "data-k": "dn" + p.id, "aria-label": p.name + " 往下", disabled: i === PLANETS.length - 1, text: "↓", onclick: function () { PLANETS.splice(i + 1, 0, PLANETS.splice(i, 1)[0]); renderAdmin(); renderPhone(); } }),
+        el("span", { class: "t" }, el("b", { text: p.name }), el("span", { class: "hint", text: "　" + p.sub })),
+        toggle(p.on ? "開放" : "關閉", p.on, function () { p.on = !p.on; renderAdmin(); renderPhone(); admToast(p.name + (p.on ? " 已開放" : " 已關閉，到「手機留言」看看")); }, "on" + p.id)));
+    });
+  }
+  if (ADM.page === "settings") {
+    main.append(el("h3", { text: "活動設定" }),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "活動階段" }),
+        ...["網站留言（沒有 LED 牆）", "記者會"].map(function (v) { return el("button", { class: "btn sm", type: "button", "data-k": "ph" + v, "aria-pressed": String(SETTINGS.phase === v), text: v, onclick: function () { SETTINGS.phase = v; renderAdmin(); } }); })),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "收件" }), toggle(SETTINGS.open ? "開放中" : "暫停中", SETTINGS.open, function () { SETTINGS.open = !SETTINGS.open; P.paused = !SETTINGS.open; renderAdmin(); renderPhone(); admToast(SETTINGS.open ? "已恢復收件" : "已暫停收件，到「手機留言」看看"); }, "open")),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "留言字數上限" }), el("b", { text: SETTINGS.max + " 字" })),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "同一支手機送出限制" }), el("b", { text: "1 分鐘 " + SETTINGS.rate + " 則" })));
+  }
+  if (ADM.page === "accounts") {
+    const tb = el("tbody");
+    ACCOUNTS.forEach(function (a, i) {
+      const cb = function (k, label) { const c = el("input", { type: "checkbox", "aria-label": a.name + " " + label, "data-k": k + i }); c.checked = a[k]; c.addEventListener("change", function () { a[k] = c.checked; }); return el("td", {}, c); };
+      tb.append(el("tr", {}, el("td", { text: a.name }), cb("stage", "舞台操作"), cb("review", "審核"), cb("exp", "匯出"),
+        el("td", {}, toggle(a.on ? "啟用" : "停用", a.on, function () { a.on = !a.on; renderAdmin(); }, "acc" + i))));
+    });
+    main.append(el("h3", { text: "帳號與權限" }), el("p", { class: "hint", text: "加入名單的 Google 帳號才能登入後台。每人權限可以複選；活動結束可以停用。" }),
+      el("div", { class: "scroll" }, el("table", { class: "tbl" }, el("thead", {}, el("tr", {}, ...["Google 帳號", "舞台操作", "審核", "匯出", "狀態"].map(function (h) { return el("th", { text: h }); }))), tb)),
+      el("button", { class: "btn sm", type: "button", "data-k": "addacc", text: "＋ 加入 Google 帳號", onclick: function () { ACCOUNTS.push({ name: "新成員（Google 帳號）" + (ACCOUNTS.length + 1), stage: false, review: false, exp: false, on: true }); renderAdmin(); } }));
+  }
+  if (ADM.page === "export") {
+    main.append(el("h3", { text: "匯出資料" }),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "期間" }), el("b", { text: "12/01 ～ 12/29" })),
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "星球／狀態" }), el("b", { text: "全部" })),
+      el("p", { class: "hint", text: "匯出欄位：代號、原文、展示文字、星球、縣市、狀態、時間。不含 IP 或裝置資料。" }),
+      el("button", { class: "btn pri", type: "button", "data-k": "csv", text: "下載 CSV（示意）", onclick: function () { admToast("正式版會下載 CSV 檔（共 " + MSGS.length + " 則）"); } }));
+  }
+  host.append(el("div", { id: "admToast", class: "undo", role: "status", hidden: true }));
+  if (fk) { const f = host.querySelector('[data-k="' + fk + '"]'); if (f) f.focus(); }
+}
+
+/* ---------- 控制台：待播移除只影響這次；撤下同步兩面牆 ---------- */
+let undo = null;   // 一次保留最近一筆可復原；再做新動作時，前一筆就確定
+function renderOps() {
+  const host = $("#opsQueue"); if (!host) return;
+  const fk = document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  host.replaceChildren();
+  // 牆上：5 顆星球目前掛著的留言（只能撤下）；等候播出：還沒上牆的（可移除或撤下）
+  const onWall = PLANETS.map(p => W.latest[p.id]).filter(it => it && !W.removed.has(it.code));
+  const waiting = W.queue.filter(it => !W.removed.has(it.code));
+  host.append(el("b", { text: "牆上顯示中" }));
+  onWall.forEach(it => host.append(el("div", { class: "qitem" },
+    el("span", { class: "qid", text: it.code }), el("span", { class: "t", text: `${planetOf(it.p).name}：${it.t}` }),
+    el("button", { class: "btn sm", type: "button", "data-k": "w" + it.code, text: "從牆上撤下", onclick: () => act(it, "pull") }))));
+  host.append(el("b", { text: `等候播出的留言（${waiting.length}）` }));
+  if (!waiting.length) host.append(el("p", { class: "hint", text: "目前沒有等候播出的留言。到「LED 訊號牆」按「湧入 10 則投稿」可以看到這裡的變化。" }));
+  waiting.slice(0, 6).forEach(it => host.append(el("div", { class: "qitem" },
+    el("span", { class: "qid", text: it.code }), el("span", { class: "t", text: `${planetOf(it.p).name}：${it.t}` }),
+    el("button", { class: "btn sm", type: "button", "data-k": "i" + it.code, text: "插播", onclick: () => {
+      W.queue.splice(W.queue.indexOf(it), 1); W.queue.unshift(it); if (W.mode !== "live") setMode("live"); else tick();
+      $("#undoBar").replaceChildren(el("div", { class: "undo", role: "status" }, el("span", { class: "grow", text: `已插播 ${it.code}：立刻換到「${planetOf(it.p).name}」上播出` })));
+    } }),
+    el("button", { class: "btn sm", type: "button", "data-k": "q" + it.code, text: "這次不播", onclick: () => act(it, "skip") }),
+    el("button", { class: "btn sm", type: "button", "data-k": "w" + it.code, text: "撤下", onclick: () => act(it, "pull") }))));
+  if (fk) $(`#opsQueue [data-k="${fk}"]`)?.focus();
+}
+function act(it, kind) {
+  if (undo) clearInterval(undo.t);
+  const qi = W.queue.indexOf(it);
+  if (qi >= 0) W.queue.splice(qi, 1);
+  if (kind === "pull") W.removed.add(it.code); else if (qi < 0) W.skipped.add(it.code);
+  if (kind === "pull") renderWalls();
+  const label = kind === "pull" ? "從牆上撤下（兩面牆已移除）" : "從待播移除（這次不播）";
+  let left = 10;
+  const msg = el("span", { class: "grow" });
+  const upd = () => msg.textContent = `已${label}：${it.code}，${left} 秒內可以復原`;
+  upd();
+  const bar = $("#undoBar");
+  const restore = () => { clearInterval(undo.t); W.removed.delete(it.code); W.skipped.delete(it.code); if (qi >= 0 && !W.queue.includes(it)) W.queue.splice(Math.min(qi, W.queue.length), 0, it); undo = null; bar.replaceChildren(); renderOps(); renderWalls(); };
+  bar.replaceChildren(el("div", { class: "undo", role: "status" }, msg, el("button", { type: "button", text: "復原", onclick: restore })));
+  undo = { t: setInterval(() => { left--; if (left <= 0) { clearInterval(undo.t); undo = null; bar.replaceChildren(); } else upd(); }, 1000) };
+  renderOps();
+}
+
+/* ---------- 審核佇列 ---------- */
+const REV = [
+  { w: 150, raw: "我想和朋友一起去看一場超感人的音樂劇", ai: "想和朋友一起欣賞音樂劇！", p: "stage", c: "臺中市" },
+  { w: 95, raw: "（範例）需要關心的訊息", ai: "—", p: "books", c: "不願透露", crisis: true },
+  { w: 40, raw: "想用文化幣去買漫畫跟看電影", ai: "想用文化幣看漫畫和電影！", p: "books", c: "新北市" },
+  { w: 25, raw: "想去看看書店，找一個舒服的地方閱讀", ai: "想找間舒服的書店閱讀！", p: "books", c: "臺北市" },
+  { w: 10, raw: "想跟同學一起看國片", ai: "想和同學一起看國片！", p: "film", c: "高雄市" },
+];
+REV.sort((a, b) => (b.w > 120) - (a.w > 120) || b.w - a.w);
+let revSel = 0;
+function renderRev() {
+  const tb = $("#revTbl tbody");
+  const fk = document.activeElement && tb.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  tb.replaceChildren();
+  REV.forEach((r, i) => {
+    const late = r.w > 120 && !r.res;
+    const cb = el("input", { type: "checkbox", "aria-label": "選取這則", "data-k": "c" + i, disabled: !!r.crisis || !!r.res });
+    cb.checked = !!r.sel; cb.addEventListener("change", () => { r.sel = cb.checked; });
+    const txt = el("input", { type: "text", "aria-label": "展示文字（可修改）", "data-k": "t" + i, value: r.ai, disabled: !!r.crisis, style: "width:100%;min-width:9em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface)" });
+    txt.addEventListener("change", () => { r.ai = txt.value; r.edited = true; });
+    const act2 = r.crisis ? el("span", { class: "hint", text: "不能核可" })
+      : r.res === "已核可" ? el("button", { class: "btn sm", type: "button", "data-k": "h" + i, text: "隱藏", onclick: () => { r.res = "已隱藏"; if (r.mine) { syncHide(r.mine.code, r.mine.t, r.mine.p, r.mine.c, true); const m = MSGS.find(x => x.code === r.mine.code); if (m) m.st = "已隱藏"; renderAdmin(); } renderRev(); } })
+      : r.res ? el("button", { class: "btn sm", type: "button", "data-k": "u" + i, text: "改回待確認", onclick: () => { r.res = null; renderRev(); } })
+      : el("span", { style: "display:flex;gap:4px" }, el("button", { class: "btn sm", type: "button", "data-k": "a" + i, text: "核可", onclick: () => { if (!(r.ai || "").trim()) { $("#revBatchMsg").textContent = "展示文字是空白的，請先填寫再核可"; return; } r.res = "已核可"; onReview(r); renderRev(); } }), el("button", { class: "btn sm", type: "button", "data-k": "r" + i, text: "不予展示", onclick: () => { r.res = "不予展示"; onReview(r); renderRev(); } }));
+    tb.append(el("tr", { class: (i === revSel ? "sel " : "") + (late ? "late" : ""), "aria-selected": String(i === revSel), onclick: () => { revSel = i; } },
+      el("td", {}, cb),
+      el("td", { text: `${Math.floor(r.w / 60)}:${String(r.w % 60).padStart(2, "0")}${late ? "　逾 2 分鐘" : ""}` }),
+      el("td", {}, r.mine ? el("span", { class: "tag", style: "margin-right:4px", text: "你剛送出的" }) : null, r.raw), el("td", {}, txt, r.edited ? el("span", { class: "hint", text: "已修改" }) : null), el("td", { text: `${planetOf(r.p).name}／${r.c}` }),
+      el("td", { text: r.crisis ? (r.res || "危機訊息：已轉關懷") : (r.res || "待確認") }), el("td", {}, act2)));
+  });
+  if (fk) { const f = tb.querySelector('[data-k="' + fk + '"]'); if (f) f.focus(); }
+}
+$("#revBatch").addEventListener("click", () => {
+  let n = 0; REV.forEach(r => { if (r.sel && !r.crisis && !r.res && (r.ai || "").trim()) { r.res = "已核可"; r.sel = false; onReview(r); n++; } });
+  $("#revBatchMsg").textContent = n ? `已批次核可 ${n} 則` : "請先勾選要核可的留言";
+  renderRev();
+});
+$("#revWrap").addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("input[type=text]")) return;   // 在改展示文字時不觸發快捷鍵
+  const k = e.key.toLowerCase();
+  if (!["a", "r", "j", "k"].includes(k)) return;
+  e.preventDefault();
+  const r = REV[revSel];
+  if (k === "j") revSel = Math.min(REV.length - 1, revSel + 1);
+  if (k === "k") revSel = Math.max(0, revSel - 1);
+  if ((k === "a" || k === "r") && r.crisis) r.res = "危機訊息不能核可，已轉關懷流程";
+  if (k === "a" && !r.crisis && !r.res && (r.ai || "").trim()) { r.res = "已核可"; onReview(r); revSel = Math.min(REV.length - 1, revSel + 1); }
+  if (k === "r" && !r.crisis && !r.res) { r.res = "不予展示"; onReview(r); revSel = Math.min(REV.length - 1, revSel + 1); }
+  renderRev();
+  $("#revTbl tbody tr.sel")?.scrollIntoView({ block: "nearest" });
+});
+$("#revTbl").addEventListener("click", e => { if (!e.target.closest("input,button,textarea,select")) $("#revWrap").focus(); });
+
+
+/* ---------- 完整流程連動：手機送出 → 審核 → 牆面與大家的訊號 → 手機通知 ---------- */
+function linkNew() {
+  const it = { code: P.code, p: P.planet, c: P.city, t: P.text.trim() };
+  REV.unshift({ w: 0, raw: P.text.trim(), ai: it.t, p: it.p, c: it.c, mine: it });
+  revSel = 0; renderRev();
+  MSGS.unshift({ code: it.code, p: it.p, c: it.c, t: it.t, st: "待人工確認", tm: "剛剛" }); renderAdmin();
+}
+function onReview(r) {
+  if (!r.mine) return;
+  const it = r.mine, m = MSGS.find(x => x.code === it.code), ok = r.res === "已核可";
+  it.t = (r.ai || "").trim();
+  if (m) { m.st = ok ? "已核可" : "不予展示"; m.t = it.t; }
+  if (ok) { SAMPLE.unshift([it.p, it.c === "不願透露" ? "" : it.c, it.t, it.code]); if (SETTINGS.phase === "記者會") W.queue.push(it); else { W.latest[it.p] = it; W.shown++; if (m) m.st = "已展示"; } renderExplore(); renderOnline(); }
+  renderAdmin(); renderOps();
+  if (P.code === it.code && P.step === 3) { P.status = ok ? "approved" : "rejected"; if (ok) showToast(SETTINGS.phase === "記者會" ? (W.mode === "live" ? "審核通過，排隊上牆中" : "審核通過；牆面目前暫停，恢復後播出") : "審核通過，已出現在網站「大家的訊號」"); renderPhone(); }
+}
+function onAir(it) {
+  const m = MSGS.find(x => x.code === it.code); if (m) m.st = "已展示";
+  if (P.code === it.code && P.step === 3 && P.status !== "onair") { P.status = "onair"; showToast("你的訊號 " + it.code + " 正在牆上播出！抬頭看看"); renderPhone(); }
+}
+
+
+function syncHide(code, t, p, c, hidden) {   // 依唯一代號隱藏／恢復，不會誤動同字的其他留言
+  if (hidden) { W.removed.add(code); const i = SAMPLE.findIndex(r => r[3] === code); if (i >= 0) SAMPLE.splice(i, 1); }
+  else { W.removed.delete(code); if (!SAMPLE.some(r => r[3] === code)) SAMPLE.unshift([p, c, t, code]); }
+  renderWalls(); renderExplore(); renderOps();
+}
+
+/* ---------- 全國線上網站（電腦／手機） ---------- */
+let siteDev = "pc";
+function renderOnline() {
+  const host = $("#site"); if (!host) return;
+  host.className = "site " + siteDev;
+  const latest = PLANETS.map(p => [p, W.latest[p.id] && !W.removed.has(W.latest[p.id].code) ? W.latest[p.id] : null]);
+  host.replaceChildren(
+    el("div", { class: "sbar" }, el("b", { text: "標誌　藝文星際通訊站" }), el("a", { href: "#flow", class: "btn sm", text: "發射我的訊號" })),
+    el("div", { class: "shero" }, el("h2", { text: "下一次，你想用文化幣展開什麼冒險？" }),
+      el("p", { class: "hint", text: "選一顆星球，留下 40 字內的探索訊號。審核通過後會出現在這裡。" }),
+      el("a", { href: "#flow", class: "btn pri", text: "發射我的訊號 →" }),
+      el("div", { class: "sstats" }, el("div", {}, el("b", { text: String(128 + W.shown) }), "累積訊號"), el("div", {}, el("b", { text: Math.min(22, 9 + W.cities.size) + "／22" }), "縣市已發射"))),
+    el("div", { class: "ssec" }, el("b", { text: "訊號宇宙：每顆星球最新的訊號" }),
+      el("div", { class: "splanets" }, ...latest.map(([p, it]) => el("div", { class: "sp" }, el("div", { class: "ball" }), el("b", { text: p.name }),
+        el("div", { class: "msg", text: it ? it.t : "等待訊號…" }))))),
+    el("div", { class: "ssec" }, el("div", { style: "display:flex;justify-content:space-between;align-items:center" }, el("b", { text: "最新訊號" }), el("a", { href: "#explore", text: "看全部 →" })),
+      el("div", { class: "slist" }, ...SAMPLE.slice(0, siteDev === "pc" ? 6 : 4).map(([pid, c, t]) => el("div", { class: "panel", style: "padding:10px" }, el("b", { text: t }), el("p", { class: "hint", text: planetOf(pid).name + (c ? "・" + c : "") }))))),
+    el("div", { class: "sfoot" }, el("button", { type: "button", class: "linkbtn", text: "活動規則與隱私", onclick: () => { location.hash = "#flow"; P.rules = true; renderPhone(); } }), el("span", { text: "Powered by 亞巨多媒體有限公司" })));
+}
+$$("[data-dev]").forEach(b => b.addEventListener("click", () => { siteDev = b.dataset.dev; $$("[data-dev]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderOnline(); }));
+
+
+/* ---------- 響應式切換：手機／平板／電腦 ---------- */
+$$(".devbar").forEach(bar => bar.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+  const t = $("#" + bar.dataset.target); ["mb", "tb", "pc"].forEach(c => t.classList.remove(c)); t.classList.add(b.dataset.w);
+  bar.querySelectorAll("[data-w]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const sp = $("#" + bar.dataset.split + " .split"); if (sp && bar.dataset.split === "v-flow") sp.style.gridTemplateColumns = b.dataset.w === "mb" ? "" : "1fr";
+})));
+/* ---------- 啟動 ---------- */
+mountQuestions(); renderStepNav(); renderProgress(); renderAll(); route(); renderAdmin(); renderPhone(); renderExplore(); renderOps(); renderRev(); tick(); renderOnline();
+connectDb();
+})();
+</script>
