@@ -1,4 +1,4 @@
-<title>藝文星際通訊站討論室</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"></head><body><title>藝文星際通訊站討論室</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +42,20 @@ nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width
 nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:999px;font-size:14px;border:1px solid transparent}
 nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
 nav.tabs a:hover{border-color:var(--line)}
+/* 手機：頂部列縮成兩行，留更多畫面給內容 */
+@media (max-width:640px){
+  .topin{gap:6px 8px;padding-block:8px}
+  .brand{flex-basis:100%;font-size:15px;margin-right:0}
+  .brand small{display:none}
+  .topin .prog{font-size:12px}
+  #who{width:6.5em!important}
+  #copyAll{display:none}
+  nav.tabs{padding-bottom:6px}
+  nav.tabs a{padding:6px 10px;font-size:13px}
+  .howto{flex-direction:column;align-items:stretch}
+  .howto i{display:none}
+}
+
 main{padding-block:24px 80px}
 .view{display:flex;flex-direction:column;gap:20px}
 .lead{color:var(--muted);max-width:68ch}
@@ -1008,6 +1022,8 @@ function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
   for (const s of $$(".view")) s.hidden = s.dataset.view !== v;
   for (const a of $$("nav.tabs a")) { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  const nv = $("nav.tabs"), cur = nv.querySelector("[aria-current]");   // 手機上分頁列會橫向捲動，把目前這一頁捲到看得到的地方
+  if (cur) nv.scrollLeft = cur.offsetLeft - (nv.clientWidth - cur.offsetWidth) / 2;
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { route(); renderNav(); renderOnline(); });
@@ -1503,3 +1519,4 @@ mountQuestions(); renderStepNav(); renderProgress(); renderAll(); route(); rende
 connectDb();
 })();
 </script>
+</body></html>
