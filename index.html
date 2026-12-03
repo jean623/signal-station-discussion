@@ -568,10 +568,10 @@ const chars = t => [...t].length;
 /* ---------- 題庫 ---------- */
 const S = "single", M = "multi", T = "text";
 const QUESTIONS = [
-  { id:"G1", sec:"uflow", q:"時程｜請先填記者會：①日期 ②開始與預計結束時間 ③主要流程；以及 ④希望看到測試版的日期 ⑤正式交付（我方完成、可驗收）的日期", type:T, rec:-1 },
-  { id:"N1", sec:"uflow", q:"網站什麼時候上線、讓民眾可以瀏覽？（請在補充寫日期與時間）", type:S, opts:["記者會之前就上線", "記者會當天上線", "其他（寫在補充）"], rec:-1 },
-  { id:"N2", sec:"uflow", q:"民眾什麼時候可以開始留言？（請在補充寫日期與時間；最早和網站上線同時）", type:S, opts:["記者會開始之前就開放（含當天上午）", "記者會開始時才開放", "其他（寫在補充）"], rec:-1 },
-  { id:"N3", sec:"uflow", q:"記者會結束後，還要繼續開放留言嗎？（要的話請在補充寫截止日期）", type:S, opts:["要，繼續開放", "不用，記者會結束就關閉"], rec:-1 },
+  { id:"G1", sec:"uflow", q:"時程｜請先填記者會：①日期 ②開始與預計結束時間 ③主要流程；以及 ④希望看到測試版的日期 ⑤正式交付（我方完成、可驗收）的日期 ⑥驗收由誰確認", type:T, rec:-1 },
+  { id:"N1", sec:"uflow", q:"網站什麼時候上線、讓民眾可以瀏覽？（請在補充寫日期與時間）", type:S, opts:["記者會之前就上線", "記者會當天上線", "其他（寫在補充）"], rec:-1, need:"all" },
+  { id:"N2", sec:"uflow", q:"民眾什麼時候可以開始留言？（請在補充寫日期與時間；最早和網站上線同時）", type:S, opts:["記者會開始之前就開放（含當天上午）", "記者會開始時才開放", "其他（寫在補充）"], rec:-1, need:"all" },
+  { id:"N3", sec:"uflow", q:"記者會結束後，還要繼續開放留言嗎？（要的話請在補充寫截止日期）", type:S, opts:["要，繼續開放", "不用，記者會結束就關閉"], rec:-1, need:[0] },
   { id:"G2", sec:"uflow", q:"規模｜記者會現場約多少人掃碼？全國線上最多約多少人同時瀏覽？（寫估計範圍即可）", type:T, rec:-1 },
   { id:"F1", sec:"flow", q:"星球有幾顆、正式名稱用哪一組？（後面的教室對照、副標、牆面排法都依這題）", type:S, opts:["書籍・文創工藝・表演藝術・電影・文化記憶", "書籍・博物・表演藝術・電影・文化記憶", "書籍・文創工藝・表演藝術・電影・音樂", "7 顆（前 5 顆用哪一組、另外 2 顆名稱請寫在補充；牆面排法另行確認）"], rec:-1 },
   { id:"G3", sec:"flow", q:"現場教室與星球對照（學生在現場各教室輪流體驗；星球依 F1）：501 書籍、502 文創工藝、503 表演藝術、504 電影、505 文化記憶，正確嗎？（F1 選其他組或 7 顆時，請在補充逐顆寫）", type:S, opts:["正確", "要修改"], rec:-1 },
@@ -585,10 +585,10 @@ const QUESTIONS = [
   { id:"F8", sec:"flow", q:"無障礙要做到哪個程度？", type:S, opts:["符合政府網站無障礙規範（WCAG 2.1 AA）", "基本：不用滑鼠也能操作、螢幕閱讀器念得出錯誤提示", "不確定，請我方建議"], rec:1 },
   { id:"N4", sec:"online", q:"首頁除了活動介紹和「活動規則與隱私」入口，還要放哪些區塊？（可複選；累積統計怎麼算在第 4 步決定）", type:M, opts:["發射訊號按鈕", "累積統計", "訊號宇宙（每顆星球最新訊號）", "最新訊號列表"], rec:-1 },
   { id:"N5", sec:"online", q:"記者會當天，網站首頁要跟著變嗎？", type:S, opts:["不變，和平常一樣", "加上「記者會直播中」等提示（寫在補充）"], rec:-1 },
-  { id:"N6", sec:"online", q:"首頁還需要哪些沒列出的內容？（例如主辦單位連結、文化幣官網連結）", type:T, rec:-1 },
+  { id:"N6", sec:"online", q:"首頁還需要哪些沒列出的內容？（例如主辦單位連結、文化幣官網連結）", type:S, opts:["沒有", "有（寫在補充）"], rec:-1 },
   { id:"G4", sec:"online", q:"網站要做「文化探索者」認證畫面嗎？", type:S, opts:["不用", "要（請在補充寫怎麼取得）"], rec:-1 },
   { id:"X1", sec:"explore", q:"「大家的訊號」頁開放到什麼時候？", type:S, opts:["只在開放留言期間", "留言截止後也保留（只能看，請在補充寫保留到哪天）", "不需要這一頁"], rec:0 },
-  { id:"X2", sec:"explore", q:"「大家的訊號」要哪些篩選？", type:S, opts:["星球＋縣市（有收縣市才能選）", "只有星球", "不篩選"], rec:1 },
+  { id:"X2", sec:"explore", q:"「大家的訊號」要哪些篩選？", type:S, opts:["星球；有收縣市時加縣市", "只有星球", "不篩選"], rec:1 },
   { id:"X3", sec:"explore", q:"「大家的訊號」每則留言還需要顯示哪些資訊？哪些內容希望最先看到？", type:T, rec:-1 },
   { id:"W1", sec:"wall", q:"每顆星球同時顯示幾則？", type:S, opts:["1 則（最新）", "2 則（最新兩則）"], rec:0 },
   { id:"W2", sec:"wall", q:"QR Code 放在哪裡？", type:S, opts:["只放廊道訊號牆", "廊道和舞台背板都放"], rec:0 },
@@ -598,8 +598,8 @@ const QUESTIONS = [
   { id:"W6", sec:"wall", q:"牆面網路斷線時，要怎麼顯示？（原型的「斷線」按鈕示範第三種）", type:S, opts:["先維持斷線前的留言，5 分鐘後切到活動畫面", "先維持斷線前的留言，10 分鐘後切到活動畫面", "一直維持斷線前的留言"], rec:0 },
   { id:"W7", sec:"wall", q:"「累積訊號數」怎麼算？", type:S, opts:["送出就算", "審核通過才算", "第一次在網站公開或上牆時才算"], rec:1 },
   { id:"W8", sec:"wall", q:"選「海外／其他」或「不願透露」的留言不算進 22 縣市，要另外顯示哪些則數？", type:S, opts:["只顯示「海外／其他 n 則」", "「海外／其他」和「不願透露」各自顯示", "兩類都不顯示"], rec:0 },
-  { id:"W9", sec:"wall", q:"廊道訊號牆還有什麼想補充的？星球、留言、動態效果的想法都可以寫。", type:T, rec:-1 },
-  { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰負責新增或停用後台帳號？", type:T, rec:-1 },
+  { id:"W9", sec:"wall", q:"廊道訊號牆還有什麼想補充的？星球、留言、動態效果的想法都可以寫。", type:S, opts:["沒有", "有（寫在補充）"], rec:-1 },
+  { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰負責新增或停用後台帳號？⑥記者會後還開放留言時，誰負責審核？", type:T, rec:-1 },
   { id:"A1", sec:"ops", q:"哪些留言不能上牆？（審核原則，例如廣告、攻擊他人、政治宣傳）", type:T, rec:-1 },
   { id:"A2", sec:"ops", q:"明確違規的留言會被擋下、請參加者修改；判斷不了的交給人工。其餘通過檢查的留言，還要人工看嗎？", type:S, opts:["每則都由工作人員看過才公開", "關鍵字檢查通過的直接公開，有疑慮的工作人員再看"], rec:0 },
   { id:"A3", sec:"ops", q:"「待審核留言」這樣可以嗎？（通過／不公開、勾選多則一起通過、修改公開文字的錯字）", type:S, opts:["可以", "要修改"], rec:-1 },
@@ -607,16 +607,15 @@ const QUESTIONS = [
   { id:"O2", sec:"ops", q:"要插播功能嗎？", type:S, opts:["不要", "要：排在下一則", "要：立刻換掉正在播的"], rec:1 },
   { id:"O3", sec:"ops", q:"舞台和廊道都在播留言時，插播的留言要出現在哪面牆？（舞台不在播放段落時只插播廊道；原型示範兩面一起）", type:S, opts:["兩面牆一起", "每次插播時再選哪一面"], rec:0 },
   { id:"O4", sec:"ops", q:"記者會開始前就收到並通過的留言，要加入記者會播放嗎？", type:S, opts:["要，一起排播，開場就有內容", "不用，只播記者會開始後送出並通過的留言"], rec:-1 },
-  { id:"A5", sec:"ops", q:"後台帳號怎麼給？", type:S, opts:["每人用自己的 Google 帳號，權限可複選（舞台／審核／匯出）", "大家共用一組"], rec:0 },
-  { id:"O5", sec:"ops", q:"記者會現場操作控制台或審核時，哪個步驟希望調整？（想加新的頁面或功能，請寫在第 6 步「後台」最後一題）", type:T, rec:-1 },
+  { id:"O5", sec:"ops", q:"記者會現場操作控制台或審核時，哪個步驟希望調整？（想加新的頁面或功能，請寫在第 6 步「後台」最後一題）", type:S, opts:["沒有", "有（寫在補充）"], rec:-1 },
   { id:"P2", sec:"pages", q:"後台「全部留言」這樣可以嗎？（搜尋、依狀態或星球篩選、隱藏與恢復；通過與改錯字在第 5 步「待審核」）", type:S, opts:["可以", "要修改"], rec:-1 },
   { id:"P3", sec:"pages", q:"後台「星球設定」這樣可以嗎？（調整順序、暫時關閉）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
   { id:"P4", sec:"pages", q:"星球設定還要確認：①星球暫停時，正在填寫的人可以送完這一則嗎？②活動中，貴方要自行修改星球名稱嗎？", type:T, rec:-1 },
   { id:"P5", sec:"pages", q:"後台「活動設定」這樣可以嗎？（切換「網站留言／記者會」、開放或暫停收件）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
   { id:"P6", sec:"pages", q:"後台「帳號與權限」這樣可以嗎？", type:S, opts:["可以","要修改","不需要"], rec:-1 },
   { id:"P7", sec:"pages", q:"後台「匯出資料」這樣可以嗎？（CSV 可用 Excel 開啟，含代號、原文、公開文字、星球、狀態、送出時間；有收縣市時含縣市）", type:S, opts:["可以","要修改","不需要"], rec:-1 },
-  { id:"P8", sec:"pages", q:"還有哪些頁面或功能是您需要、但這裡沒有列出的？", type:T, rec:-1 },
-  { id:"RA1", sec:"req", q:"手機留言頁｜不用註冊：手機掃碼就能留言，不收姓名、電話、Email", type:S, opts:["正確","要修改"], rec:-1 },
+  { id:"P8", sec:"pages", q:"還有哪些頁面或功能是您需要、但這裡沒有列出的？", type:S, opts:["沒有", "有（寫在補充）"], rec:-1 },
+  { id:"RA1", sec:"req", q:"手機留言頁｜不用註冊：手機掃碼就能留言，不收姓名、電話、Email", type:S, opts:["了解"], rec:-1 },
   { id:"RA2", sec:"req", q:"手機留言頁｜寫留言：40 字以內，有字數顯示，超過時提示並不能送出", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA3", sec:"req", q:"手機留言頁｜自動檢查：擋網址、電話、Email、地址、只打標點或無意義文字；不當用語由後台詞庫擋下，判斷不了的交給人工（不會自動改寫留言）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA4", sec:"req", q:"手機留言頁｜需要關心的留言：顯示 1925 安心專線，且不公開", type:S, opts:["同意","要修改","不需要"], rec:-1 },
@@ -626,18 +625,18 @@ const QUESTIONS = [
   { id:"RC1", sec:"req", q:"LED 訊號牆｜古蹟大樓廊道 768×768（主要訊號牆）：星球每顆掛最新留言與代號，5 顆時排成 2－1－2（數量依 F1，不同會重排）；幾則依 W1，標誌依 F7，QR Code 依 W2，統計依 RC4", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC2", sec:"req", q:"LED 訊號牆｜白盒子記者會舞台 1792×768（只在記者會短時間播出）：5 顆時排成上 3、下 2（數量依 F1，不同會重排），每顆掛最新留言（幾則依 W1）；下方正中間留給主持人", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC3", sec:"req", q:"LED 訊號牆｜即時播出：審核通過即排入播放；沒有新留言時，各星球維持顯示最近的留言（則數依 W1）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
-  { id:"RC4", sec:"req", q:"統計｜LED 訊號牆（有「大家的訊號」頁時，該頁也顯示同一組）：累積訊號數、已發射縣市數（／22）；怎麼算依 W7、W8（不收縣市時只顯示累積數）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC4", sec:"req", q:"統計｜LED 訊號牆（網站有放統計時也顯示同一組）：累積訊號數、已發射縣市數（／22）；怎麼算依 W7、W8（不收縣市時只顯示累積數）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC5", sec:"req", q:"LED 訊號牆｜全螢幕：一鍵全螢幕", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RD1", sec:"req", q:"舞台控制台｜暫停／恢復播放：一鍵操作，只停牆面，不影響收件", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RD2", sec:"req", q:"舞台控制台｜播放順序：查看、移除等候播出的留言", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RK1", sec:"req", q:"內容分工｜活動名稱與標語（例：藝文星際通訊站／下一次，你想用文化幣展開什麼冒險？）：貴方", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
-  { id:"RK2", sec:"req", q:"內容分工｜標誌檔案（文化幣、主辦單位）：貴方提供", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
-  { id:"RK3", sec:"req", q:"內容分工｜主視覺：貴方提供，我方依此設計網站畫面", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK2", sec:"req", q:"內容分工｜標誌檔案（文化幣、主辦單位）：貴方提供（請在補充寫預計交件日期）", type:S, opts:["同意這樣分工","要調整"], rec:-1, need:[0] },
+  { id:"RK3", sec:"req", q:"內容分工｜主視覺：貴方提供，我方依此設計網站畫面（請在補充寫預計交件日期）", type:S, opts:["同意這樣分工","要調整"], rec:-1, need:[0] },
   { id:"RK4", sec:"req", q:"內容分工｜星球圖（依主視覺延伸設計）：我方設計，貴方確認", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
-  { id:"RK5", sec:"req", q:"內容分工｜活動規則說明：貴方提供", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
+  { id:"RK5", sec:"req", q:"內容分工｜活動規則說明：貴方提供（請在補充寫預計交件日期）", type:S, opts:["同意這樣分工","要調整"], rec:-1, need:[0] },
   { id:"RK6", sec:"req", q:"內容分工｜牆面標題（例：文化探索訊號牆）：貴方", type:S, opts:["同意這樣分工","要調整"], rec:-1 },
   { id:"T01", sec:"copy", q:"選星球頁標題：「選一顆你想探索的星球」", type:S, opts:["照這樣用","要修改"], rec:-1 },
-  { id:"T02", sec:"copy", q:"星球副標（名稱依 F1）：「書籍星球：故事創作／博物星球：考古體驗／表演藝術星球：音效師體驗／電影星球：分鏡敘事／文化記憶星球：文化記憶策展人」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T02", sec:"copy", q:"星球副標（名稱依 F1）：「書籍星球：故事創作／博物星球：考古體驗／表演藝術星球：音效師體驗／電影星球：分鏡敘事／文化記憶星球：文化記憶策展人」（F1 有文創工藝、音樂或第 6、7 顆時，請選「要修改」並寫它們的副標）", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T03", sec:"copy", q:"留言題目：「下一次，你想用文化幣做什麼？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T04", sec:"copy", q:"輸入框提示：「例：想和朋友去看一場舞台劇」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T05", sec:"copy", q:"縣市題目：「你從哪個縣市發射？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
@@ -693,7 +692,6 @@ const VIZ = {
        vS(vR(4, 14, 34, 40, 'm') + vT(21, 34, '記者會前', '', 7) + vR(50, 8, 66, 52, 'f') + vT(83, 26, '牆面', '', 8) + vT(83, 40, '只有當天', '', 7))],
   O3: [vS(vR(6, 12, 44, 40, 'f') + vT(28, 37, '★', '', 12) + vR(58, 20, 58, 25, 'f') + vT(87, 37, '★', '', 12) + vT(60, 64, '兩面一起', '', 7)), vS(vR(6, 12, 44, 40, 'f') + vT(28, 37, '★', '', 12) + vR(58, 20, 58, 25, 'm') + vT(60, 64, '每次再選', '', 7))],
   A2: [vChain(['關鍵字', '人工看', '上牆']), vS(vR(4, 6, 34, 22, 'f') + vT(21, 20, '關鍵字', '', 7) + vL(38, 17, 48, 17) + vR(48, 6, 68, 22, 'f') + vT(82, 20, '全部通過→上牆', '', 7) + vR(4, 40, 34, 22, 'f') + vT(21, 54, '關鍵字', '', 7) + vL(38, 51, 48, 51) + vR(48, 40, 68, 22, 'f') + vT(82, 54, '其他→人工看', '', 7))],
-  A5: [vS(vC(25, 26, 10, 'f') + vC(60, 26, 10, 'f') + vC(95, 26, 10, 'f') + vT(60, 56, '每人一個帳號', '', 8)), vS(vC(60, 26, 13, 'f') + vT(60, 56, '共用一組', '', 8))],
 };
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 const SECNAME = { uflow: "參加者流程", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
@@ -712,11 +710,11 @@ const setStatus = (msg, cls) => { const s = $("#dbStatus"); s.textContent = msg;
 const fmt = ts => { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const answerText = a => [(a.choice || []).map(i => QMAP[a.qid]?.opts?.[i]).filter(Boolean).join("、"), (a.note || "").trim()].filter(Boolean).join("｜");
 const hasAnswer = d => d && ((d.choice || []).length || (d.note || "").trim());
-const DEPS = { X2: ["X1", 2], X3: ["X1", 2], RB1: ["X1", 2], T20: ["X1", 2], O3: ["O2", 0], O4: ["N2", 1], T13: ["F5", 1], T15: ["F6", 1], T05: ["F2", 2], W8: ["F2", 2], T08: ["RA2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
+const DEPS = { X2: ["X1", 2], X3: ["X1", 2], RB1: ["X1", 2], T20: ["X1", 2], O3: ["O2", 0], O4: ["N2", 1], T13: ["F5", 1], T15: ["F6", 1], T05: ["F2", 2], W8: ["F2", 2], T08: ["RA2", 2], T17: ["RA4", 2], P4: ["P3", 2], T22: ["RC4", 2], RK2: ["F7", 3] };   // 前題選了這個選項，後題就不用答
 const SHOWIF = {};   // 前題選了這個選項才需要回答
 const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
   && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
-const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => /要修改|要調整/.test(q.opts[i] || "")) && !(d.note || "").trim();
+const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => q.need === "all" || (q.need || []).includes(i) || /要修改|要調整|寫在補充|在補充寫/.test(q.opts[i] || "")) && !(d.note || "").trim();
 const isDone = q => !!hasAnswer(drafts[q.id]) && !needsNote(q, drafts[q.id]);
 const isSaved = id => { const d = drafts[id]; return !!d && !!d.savedAt && d.savedAt >= (d.editedAt || 0); };
 function copyText() {
@@ -783,7 +781,7 @@ function renderSummary() {
   const sendBtn = el("button", { class: "btn pri", type: "button", text: "送出回覆", onclick: () => sendAnswers(sendBtn) });
   host.replaceChildren(el("h3", { text: done === all ? "全部回覆完成，謝謝您！" : "已完成 " + done + "／" + all + " 題" }), ...rows,
     el("p", { style: "margin-top:10px" }, sendBtn, " ", el("span", { class: "hint", text: "填完按這裡送給我們；之後改了可以再送一次，以最新一次為準。" })),
-    noteless.length ? el("p", { class: "hint", style: "margin-top:8px", text: "有 " + noteless.length + " 題選了「要修改」但還沒寫要怎麼改，下方清單標示為「待補說明」。" }) : null,
+    noteless.length ? el("p", { class: "hint", style: "margin-top:8px", text: "有 " + noteless.length + " 題還要在補充欄寫說明，下方清單標示為「待補說明」。" }) : null,
     el("p", { class: "status " + (warn ? "warn" : "ok"), style: "margin-top:10px" }, msg, retry ? " " : null, retry),
     el("details", { style: "margin-top:10px" }, el("summary", { text: "回覆內容預覽與複製" }), pre, el("div", { class: "chips", style: "margin-top:6px" }, cbtn)),
     el("p", { style: "margin-top:10px" }, reset));
@@ -838,10 +836,10 @@ function qCard(q) {
   const pics = VIZ[q.id];
   const card = el("div", { class: "q" + (compact ? " compact" : ""), id: "q-" + q.id });
   card.append(el("div", { class: "qhead" }, el("span", { class: "qid", text: q.id }), el("span", { class: "qtext", text: q.q })));
-  const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.type === T ? "請直接寫" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
+  const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.type === T ? "請直接寫" : q.need ? "請寫日期或說明" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
   ta.value = d.note || "";
   // 清單型只有選了「要修改／不需要」或已有補充時才顯示補充欄
-  const syncNote = () => { if (compact && q.type !== T) ta.hidden = !(((drafts[q.id] || {}).choice || []).some(i => i > 0) || ta.value.trim()); };
+  const syncNote = () => { if (compact && q.type !== T) ta.hidden = !(((drafts[q.id] || {}).choice || []).some(i => i > 0) || ta.value.trim() || needsNote(q, drafts[q.id])); };
   if (q.opts) {
     const box = el("div", { class: pics ? "vgrid" : compact ? "seg" : "opts", role: q.type === S ? "radiogroup" : "group", "aria-label": q.q });
     q.opts.forEach((o, i) => {
@@ -914,7 +912,7 @@ function renderAll() {
     const d = drafts[q.id];
     host.append(el("div", { class: "qitem" },
       el("span", { class: "qid", text: q.id }),
-      el("span", { class: "t" }, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請寫要怎麼改" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
+      el("span", { class: "t" }, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請在補充欄寫" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
       el("button", { class: "btn sm", type: "button", text: hasAnswer(d) ? "去修改" : "去回答", onclick: () => jumpTo(q) })));
   }
 }
