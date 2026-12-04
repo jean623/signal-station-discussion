@@ -603,7 +603,7 @@ const QUESTIONS = [
   { id:"RA2", sec:"req", q:"留言 40 字以內，有字數顯示，超過不能送出", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA3", sec:"req", q:"自動擋下網址、電話、Email、地址、無意義文字；不當用語用後台詞庫擋，判斷不了的交給人工", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA4", sec:"req", q:"需要關心的留言：不公開，手機顯示 1925 安心專線", type:S, opts:["同意","要修改","不需要"], rec:-1 },
-  { id:"RA5", sec:"req", q:"防洗版：同一支手機 1 分鐘最多 3 則（次數可調）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA5", sec:"req", q:"防洗版：同一個瀏覽器 1 分鐘最多 3 則（次數可調）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC1", sec:"req", q:"廊道訊號牆 768×768：5 顆星球排成 2－1－2，每顆掛最新留言與代號（星球數不同會重排）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC2", sec:"req", q:"舞台背板 1792×768（記者會短時間播出）：5 顆星球排成上 3 下 2，下方正中間留給主持人", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RK1", sec:"req", q:"活動名稱、標語、牆面標題：由貴方決定（例：藝文星際通訊站／下一次，你想用文化幣展開什麼冒險？）", type:S, opts:["可以","要調整"], rec:-1 },
@@ -1294,7 +1294,7 @@ function renderAdmin() {
         ...["網站留言（沒有 LED 牆）", "記者會"].map(function (v) { return el("button", { class: "btn sm", type: "button", "data-k": "ph" + v, "aria-pressed": String(SETTINGS.phase === v), text: v, onclick: function () { SETTINGS.phase = v; renderAdmin(); } }); })),
       el("div", { class: "qitem" }, el("span", { class: "t", text: "收件" }), toggle(SETTINGS.open ? "開放中" : "暫停中", SETTINGS.open, function () { SETTINGS.open = !SETTINGS.open; P.paused = !SETTINGS.open; renderAdmin(); renderPhone(); admToast(SETTINGS.open ? "已恢復收件" : "已暫停收件，到「手機留言」看看"); }, "open")),
       el("div", { class: "qitem" }, el("span", { class: "t", text: "留言字數上限" }), el("b", { text: SETTINGS.max + " 字" })),
-      el("div", { class: "qitem" }, el("span", { class: "t", text: "同一支手機送出限制" }), el("b", { text: "1 分鐘 " + SETTINGS.rate + " 則" })));
+      el("div", { class: "qitem" }, el("span", { class: "t", text: "同一個瀏覽器送出限制" }), el("b", { text: "1 分鐘 " + SETTINGS.rate + " 則" })));
   }
   if (ADM.page === "accounts") {
     const tb = el("tbody");
