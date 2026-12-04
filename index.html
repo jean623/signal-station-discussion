@@ -607,7 +607,6 @@ const QUESTIONS = [
   { id:"RC1", sec:"req", q:"廊道訊號牆 768×768：5 顆星球排成 2－1－2，每顆掛最新留言與代號（星球數不同會重排）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC2", sec:"req", q:"舞台背板 1792×768（記者會短時間播出）：5 顆星球排成上 3 下 2，下方正中間留給主持人", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RK1", sec:"req", q:"活動名稱、標語、牆面標題：由貴方決定（例：藝文星際通訊站／下一次，你想用文化幣展開什麼冒險？）", type:S, opts:["可以","要調整"], rec:-1 },
-  { id:"RK2", sec:"req", q:"標誌檔案（文化幣、主辦單位）：貴方提供（請在補充寫預計交件日期）", type:S, opts:["可以","要調整"], rec:-1, need:[0] },
   { id:"RK3", sec:"req", q:"主視覺：貴方提供，我方依此設計網站畫面（請在補充寫預計交件日期）", type:S, opts:["可以","要調整"], rec:-1, need:[0] },
   { id:"RK5", sec:"req", q:"活動規則與隱私說明：貴方提供（請在補充寫預計交件日期）", type:S, opts:["可以","要調整"], rec:-1, need:[0] },
   { id:"T01", sec:"copy", q:"選星球頁標題：「選一顆你想探索的星球」", type:S, opts:["照這樣用","要修改"], rec:-1 },
@@ -670,7 +669,7 @@ const setStatus = (msg, cls) => { const s = $("#dbStatus"); s.textContent = msg;
 const fmt = ts => { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const answerText = a => [(a.choice || []).map(i => QMAP[a.qid]?.opts?.[i]).filter(Boolean).join("、"), (a.note || "").trim()].filter(Boolean).join("｜");
 const hasAnswer = d => d && ((d.choice || []).length || (d.note || "").trim());
-const DEPS = { X2: ["X1", 2], O4: ["N2", 1], T05: ["F2", 2], T17: ["RA4", 2], RK2: ["F7", 3] };   // 前題選了這個選項，後題就不用答
+const DEPS = { X2: ["X1", 2], O4: ["N2", 1], T05: ["F2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
 const SHOWIF = {};   // 前題選了這個選項才需要回答
 const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
   && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
