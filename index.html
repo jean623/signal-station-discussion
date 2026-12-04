@@ -8,7 +8,7 @@
 :root{
   --bg:#f5f6f4; --surface:#ffffff; --sunk:#eceeea; --ink:#1d2320; --muted:#5d6661;
   --line:#cfd4cf; --wire:#9aa39e; --accent:#2c6a5c; --accent-ink:#ffffff; --accent-soft:#e2efeb;
-  --warn:#a3541a; --warn-soft:#f7e9dd; --ok:#2c6a5c;
+  --warn:#a3541a; --warn-soft:#f7e9dd; --must:#b42318; --ok:#2c6a5c;
   --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
   --r:10px;
@@ -16,11 +16,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141816; --surface:#1c211f; --sunk:#232926; --ink:#e7ebe8; --muted:#a2aca6;
   --line:#38403c; --wire:#6d7772; --accent:#6fc1ac; --accent-ink:#0f1a17; --accent-soft:#1f3530;
-  --warn:#e3a06c; --warn-soft:#3a2a1e; --ok:#6fc1ac; color-scheme:dark}}
+  --warn:#e3a06c; --warn-soft:#3a2a1e; --must:#ff8a7a; --ok:#6fc1ac; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141816; --surface:#1c211f; --sunk:#232926; --ink:#e7ebe8; --muted:#a2aca6;
   --line:#38403c; --wire:#6d7772; --accent:#6fc1ac; --accent-ink:#0f1a17; --accent-soft:#1f3530;
-  --warn:#e3a06c; --warn-soft:#3a2a1e; --ok:#6fc1ac; color-scheme:dark}
+  --warn:#e3a06c; --warn-soft:#3a2a1e; --must:#ff8a7a; --ok:#6fc1ac; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);margin:0}
@@ -142,6 +142,13 @@ main{padding-block:24px 80px}
 .q textarea,.q input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);width:100%;min-height:40px;resize:vertical}
 .qfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .saved{font-size:12.5px;color:var(--muted)}
+.q.must{border-left:4px solid var(--must)}
+.mustnote{color:var(--must);font-weight:700;font-size:13px;margin:6px 0 0;display:block}
+.prev{font-size:13px;background:var(--sunk);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.q.must.answered{border-left-color:var(--line)}
+.q.must.answered .mustnote{display:none}
+.prev.us{background:var(--warn-soft)}
+.prev b{font-weight:700;font-size:12px;color:var(--muted)}
 .latest{font-size:13px;background:var(--sunk);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .latest b{font-weight:700}
 .status{font-size:13px;padding:10px 12px;border-radius:8px;background:var(--sunk)}
@@ -299,7 +306,7 @@ nav.tabs a.done .cnt::before{content:"✓ "}
   <div class="wrap">
     <div class="topin">
       <div class="brand">藝文星際通訊站｜UI/UX 討論室<small>亞巨多媒體 × 台北市電腦商業同業公會　2026/12/01 第 1 版</small></div>
-      <label class="prog" for="who">您的稱呼 <input id="who" type="text" maxlength="40" placeholder="例：蘇先生" style="width:8.5em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface)"></label>
+      <label class="prog" for="who">您的稱呼 <input id="who" type="text" maxlength="40" placeholder="例：活動窗口" style="width:8.5em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface)"></label>
       <div class="prog" id="prog" role="status">已回覆 <b>0</b>／0 題</div>
       <button class="btn sm pri" id="sendAll" type="button">送出回覆</button>
       <button class="btn sm" id="copyAll" type="button">複製我的回覆</button>
@@ -501,7 +508,7 @@ flowchart TD
         </div>
         <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" id="revBatch">批次核可勾選的留言</button><span class="hint" id="revBatchMsg" role="status"></span></div>
         <p class="hint" style="margin-top:4px">展示文字可以直接改；核可後可以「隱藏」。危機訊息單獨標示，不能核可。</p>
-        <p class="hint" style="margin-top:4px">權限分三種：舞台操作、審核、匯出。匯出的 CSV 不含 IP 或裝置資料。</p>
+        <p class="hint" style="margin-top:4px">後台共用一組帳號密碼，登入後可用所有功能。匯出的 CSV 不含 IP 或裝置資料。</p>
       </div>
     </div>
     <div class="qlist" data-sec="ops"></div>
@@ -574,7 +581,7 @@ const QUESTIONS = [
   { id:"N3", sec:"uflow", q:"記者會結束後，還要繼續開放留言嗎？（要的話請在補充寫截止日期）", type:S, opts:["要，繼續開放", "不用，記者會結束就關閉"], rec:-1, need:[0] },
   { id:"G2", sec:"uflow", q:"規模｜記者會現場約多少人掃碼？全國線上最多約多少人同時瀏覽？（寫估計範圍即可）", type:T, rec:-1 },
   { id:"F1", sec:"flow", q:"星球有幾顆、正式名稱用哪一組？（後面的副標、牆面排法都依這題）", type:S, opts:["書籍・文創工藝・表演藝術・電影・文化記憶", "書籍・博物・表演藝術・電影・文化記憶", "書籍・文創工藝・表演藝術・電影・音樂", "7 顆（前 5 顆用哪一組、另外 2 顆名稱請寫在補充；牆面排法另行確認）"], rec:-1 },
-  { id:"F2", sec:"flow", q:"留言要收縣市嗎？（選項：22 縣市＋「海外／其他」＋「不願透露」，不取得定位）", type:S, opts:["要，和留言放同一頁", "要，填留言前先選", "不收縣市（牆上也不顯示縣市統計）"], rec:0 },
+  { id:"F2", sec:"flow", q:"留言要收縣市嗎？（問參加者住的縣市，不是活動場地；選項：22 縣市＋「海外／其他」＋「不願透露」，不取得定位）", type:S, opts:["要，和留言放同一頁", "要，填留言前先選", "不收縣市（牆上也不顯示縣市統計）"], rec:0 },
   { id:"F4", sec:"flow", q:"靈感範例（依星球顯示，點了會填入輸入框）由誰寫？", type:S, opts:["我方先擬，貴方確認", "貴方提供", "不需要範例"], rec:0 },
   { id:"F5", sec:"flow", q:"送出後，手機要顯示一組代號和審核進度嗎？", type:S, opts:["要", "不要：只顯示已收到和最後審核結果"], rec:0 },
   { id:"F6", sec:"flow", q:"記者會播出這則留言時，如果手機還停在結果頁，要跳出「正在播出」提示嗎？（關掉頁面就收不到）", type:S, opts:["要", "不要"], rec:0 },
@@ -588,15 +595,15 @@ const QUESTIONS = [
   { id:"W2", sec:"wall", q:"QR Code 放在哪裡？", type:S, opts:["只放廊道訊號牆", "廊道和舞台背板都放"], rec:0 },
   { id:"W3", sec:"wall", q:"有留言排隊時，隔多久播下一則？（每顆星球會保留目前的留言，直到輪到它的新留言）", type:S, opts:["依排隊則數調整：8／6／4 秒", "固定 6 秒"], rec:0 },
   { id:"W4", sec:"wall", q:"記者會開始前，廊道訊號牆播什麼？（舞台大螢幕何時播在下一題）", type:S, opts:["廊道：活動畫面＋QR Code", "廊道：倒數計時", "廊道：兩者輪流（各 10 秒）"], rec:2 },
-  { id:"W5", sec:"wall", q:"記者會舞台大螢幕在哪個段落播留言？播幾分鐘？播完要顯示什麼？（誰下指令，第 5 步 O1 會問）", type:T, rec:-1 },
+  { id:"W5", sec:"wall", q:"記者會當天，舞台大螢幕切換到訊號牆的畫面，大約會露出多久？（例：約 10 分鐘。幾點開始、誰下指令，之後再對即可）", type:T, rec:-1 },
   { id:"W7", sec:"wall", q:"「累積訊號數」怎麼算？", type:S, opts:["送出就算", "審核通過才算", "第一次在網站公開或上牆時才算"], rec:1 },
-  { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰負責新增或停用後台帳號？⑥記者會後還開放留言時，誰負責審核？", type:T, rec:-1 },
+  { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰保管後台共用帳號密碼？⑥記者會後還開放留言時，誰負責審核？", type:T, rec:-1 },
   { id:"A1", sec:"ops", q:"哪些留言不能上牆？（審核原則，例如廣告、攻擊他人、政治宣傳）", type:T, rec:-1 },
   { id:"A2", sec:"ops", q:"明確違規的留言會被擋下、請參加者修改；判斷不了的交給人工。其餘通過檢查的留言，還要人工看嗎？", type:S, opts:["每則都由工作人員看過才公開", "關鍵字檢查通過的直接公開，有疑慮的工作人員再看"], rec:0 },
   { id:"A4", sec:"ops", q:"收到需要關心的留言時，要另外通知貴方指定人員嗎？要的話請寫窗口職稱與聯絡方式（沒有就寫不用）", type:T, rec:-1 },
   { id:"O2", sec:"ops", q:"要插播功能嗎？", type:S, opts:["不要", "要：排在下一則", "要：立刻換掉正在播的"], rec:1 },
-  { id:"O4", sec:"ops", q:"記者會開始前就收到並通過的留言，要加入記者會播放嗎？", type:S, opts:["要，一起排播，開場就有內容", "不用，只播記者會開始後送出並通過的留言"], rec:-1 },
-  { id:"P2", sec:"pages", q:"後台各頁（待審核、全部留言、星球設定、活動設定、帳號與權限、匯出資料）這樣可以嗎？", type:S, opts:["可以", "要修改（寫頁名和改法）"], rec:-1 },
+  { id:"O4", sec:"ops", q:"記者會當天，舞台切換到訊號牆時要播哪些留言？我方的理解：12/29 上午活動一開始就有人留言，下午舞台切換到訊號牆時，播當天通過的留言（G1 寫「12/29 下午記者會輪播上午留言的彈幕」）。這樣對嗎？", type:S, opts:["對：播 12/29 當天通過的留言", "不對：只播舞台切換之後才送出的留言"], rec:0 },
+  { id:"P2", sec:"pages", q:"後台各頁（待審核、全部留言、星球設定、活動設定、匯出資料）這樣可以嗎？", type:S, opts:["可以", "要修改（寫頁名和改法）"], rec:-1 },
   { id:"P4", sec:"pages", q:"活動中，貴方要自行修改星球名稱嗎？", type:S, opts:["要", "不用"], rec:-1 },
   { id:"P8", sec:"pages", q:"還有哪些頁面、功能或想法，是前面都沒列到的？", type:S, opts:["沒有", "有（寫在補充）"], rec:-1 },
   { id:"RA2", sec:"req", q:"留言 40 字以內，有字數顯示，超過不能送出", type:S, opts:["同意","要修改","不需要"], rec:-1 },
@@ -612,7 +619,7 @@ const QUESTIONS = [
   { id:"T02", sec:"copy", q:"星球副標（名稱依 F1）：「書籍星球：故事創作／博物星球：考古體驗／表演藝術星球：音效師體驗／電影星球：分鏡敘事／文化記憶星球：文化記憶策展人」（F1 有文創工藝、音樂或第 6、7 顆時，請選「要修改」並寫它們的副標）", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T03", sec:"copy", q:"留言題目：「下一次，你想用文化幣做什麼？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T04", sec:"copy", q:"輸入框提示：「例：想和朋友去看一場舞台劇」", type:S, opts:["照這樣用","要修改"], rec:-1 },
-  { id:"T05", sec:"copy", q:"縣市題目：「你從哪個縣市發射？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T05", sec:"copy", q:"縣市題目：「你的訊號基地在哪個縣市？（選你住的地方）」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T06", sec:"copy", q:"送出前提醒：人工審核版「請不要寫姓名、電話、Email 或地址。留言經審核後才會公開，審核人員可能修正錯字。」；直接公開版（A2）「請不要寫姓名、電話、Email 或地址。通過自動檢查的留言會以原文公開。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T07", sec:"copy", q:"送出按鈕：「送出訊號」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T12", sec:"copy", q:"結果頁標題：「訊號已發射！」", type:S, opts:["照這樣用","要修改"], rec:-1 },
@@ -647,11 +654,41 @@ const VIZ = {
   W7: [vChain(['送出', '＋1']), vChain(['送出', '審核通過', '＋1']), vChain(['審核通過', '上牆／公開', '＋1'])],
   X2: [vS(vR(10, 26, 42, 18, '', 9) + vT(31, 38, '星球 ▾', '', 8) + vR(62, 26, 46, 18, '', 9) + vT(85, 38, '縣市 ▾', '', 8)), vS(vR(36, 26, 48, 18, '', 9) + vT(60, 38, '星球 ▾', '', 8)), vS(vT(60, 38, '不篩選', '', 9))],
   O2: [vLine(['正在播', '下一則', '…'], '不插播'), vLine(['正在播', '★插播', '下一則'], '★ 排在下一則'), vLine(['★插播', '下一則', '…'], '★ 立刻換掉正在播的')],
-  O4: [vS(vR(4, 14, 34, 40, 'f') + vT(21, 30, '記者會前', '', 7) + vT(21, 42, '累積留言', '', 7) + vL(38, 34, 50, 34) + vR(50, 8, 66, 52, 'f') + vT(83, 26, '牆面', '', 8) + vT(83, 40, '之前＋當天', '', 7)),
-       vS(vR(4, 14, 34, 40, 'm') + vT(21, 34, '記者會前', '', 7) + vR(50, 8, 66, 52, 'f') + vT(83, 26, '牆面', '', 8) + vT(83, 40, '只有當天', '', 7))],
+
   A2: [vChain(['關鍵字', '人工看', '上牆']), vS(vR(4, 6, 34, 22, 'f') + vT(21, 20, '關鍵字', '', 7) + vL(38, 17, 48, 17) + vR(48, 6, 68, 22, 'f') + vT(82, 20, '全部通過→上牆', '', 7) + vR(4, 40, 34, 22, 'f') + vT(21, 54, '關鍵字', '', 7) + vL(38, 51, 48, 51) + vR(48, 40, 68, 22, 'f') + vT(82, 54, '其他→人工看', '', 7))],
 };
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+/* 貴方 12/03 已回覆的內容（a）與一定要回覆的題目（must） */
+const CLIENT = {
+  G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除" },
+  N1: { a: "記者會之前就上線；正式公開日 12/29" },
+  N2: { a: "記者會開始之前就開放（含當天上午）", must: "請在補充寫開放留言的日期與時間" },
+  N3: { a: "要，繼續開放", must: "請在補充寫留言截止日期" },
+  G2: { a: "記者會現場約 100 人掃碼，但無法排除同一人可能留言好幾次（線上人數未填）" },
+  F1: { must: "星球幾顆、名稱用哪一組，副標和牆面排法都要依這題才能開始做" },
+  F2: { a: "要，和留言放同一頁；擔心「你從哪個縣市發射？」被當成活動場地的縣市，希望填居住地或戶籍地，問法要符合星際主題；也提到或許不一定要填縣市，待確認", us: "暫改問「住的縣市」，文字見 T05；要不要收縣市，請再確認" },
+  F4: { a: "我方先擬，貴方確認；參考文化幣官網 QA 使用方法" },
+  F5: { a: "不要：只顯示已收到和最後審核結果" },
+  F6: { a: "要" },
+  F7: { a: "文化幣標誌" },
+  F8: { a: "不確定，請我方建議", us: "建議做到「基本」那一項" },
+  N4: { a: "訊號宇宙（每顆星球最新訊號）；另寫首頁要放文化幣官網、APP 下載連結", us: "這是指首頁放兩個按鈕，連到文化幣官方網站和文化幣 APP 的下載頁。我方先找官方網址放上，測試版再請貴方確認" },
+  N5: { a: "不變，和平常一樣" },
+  X1: { a: "留言截止後也保留（只能看）", must: "請在補充寫「大家的訊號」頁保留到哪天" },
+  X2: { a: "星球＋縣市" },
+  W1: { a: "1 則（最新）" },
+  W2: { a: "廊道和舞台背板都放" },
+  W3: { a: "依排隊則數調整：8／6／4 秒" },
+  W5: { us: "依貴方 G1：12/28 下午布置與最後測試；12/29 上午正式開始、開放留言；12/29 下午記者會輪播上午留言的彈幕", must: "舞台畫面大約露出多久" },
+  W7: { a: "第一次在網站公開或上牆時才算" },
+  A1: { must: "哪些留言不能上牆（審核原則）" },
+  A2: { must: "通過檢查的留言還要不要每則人工看過" },
+  O2: { a: "要：立刻換掉正在播的；兩面牆一起插播" },
+  O4: { a: "O4 選：不用，只播記者會開始後送出並通過的留言；G1 寫：12/29 下午記者會輪播上午留言的彈幕", us: "兩題看起來不同，我方理解是同一件事：「記者會開始」指 12/29 上午活動開始，所以下午舞台播當天通過的留言", must: "請確認我方的理解對不對" },
+  P8: { us: "其他舊題的回覆已記下：送出按鈕上方預覽（F3）；活動規則與隱私說明可以（P1）；斷線時先維持畫面，5 分鐘後切活動畫面（W6）；只顯示「海外／其他 n 則」（W8）；插播兩面牆一起（O3）；後台大家共用一組帳號，由我方提供帳號密碼（A5）；問到發射時的「能量集結」畫面、留言像煙火從中間出現再回到星球（W9），我方可以做" },
+  RK3: { must: "請在補充寫主視覺預計交件日期（測試版 12/16 起要套用）" },
+  RK5: { must: "請在補充寫活動規則與隱私說明預計交件日期" },
+};
 const SECNAME = { uflow: "參加者流程", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
 
 /* ---------- 回覆：每人每題一筆，選了就自動存 ---------- */
@@ -794,6 +831,10 @@ function qCard(q) {
   const pics = VIZ[q.id];
   const card = el("div", { class: "q" + (compact ? " compact" : ""), id: "q-" + q.id });
   card.append(el("div", { class: "qhead" }, el("span", { class: "qid", text: q.id }), el("span", { class: "qtext", text: q.q })));
+  const cl = CLIENT[q.id];
+  if (cl && cl.must) { card.classList.add("must"); card.append(el("p", { class: "mustnote", text: "● 一定要回覆：" + cl.must })); }
+  if (cl && cl.a) card.append(el("div", { class: "prev" }, el("b", { text: "貴方 12/03 的回覆" }), el("span", { text: cl.a })));
+  if (cl && cl.us) card.append(el("div", { class: "prev us" }, el("b", { text: "我方整理" }), el("span", { text: cl.us })));
   const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.type === T ? "請直接寫" : q.need ? "請寫日期或說明" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
   ta.value = d.note || "";
   // 清單型只有選了「要修改／不需要」或已有補充時才顯示補充欄
@@ -870,7 +911,7 @@ function renderAll() {
     const d = drafts[q.id];
     host.append(el("div", { class: "qitem" },
       el("span", { class: "qid", text: q.id }),
-      el("span", { class: "t" }, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請在補充欄寫" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
+      el("span", { class: "t" }, CLIENT[q.id] && CLIENT[q.id].must && !isDone(q) ? el("span", { class: "mustnote", text: "● 一定要回覆" }) : null, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請在補充欄寫" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
       el("button", { class: "btn sm", type: "button", text: hasAnswer(d) ? "去修改" : "去回答", onclick: () => jumpTo(q) })));
   }
 }
@@ -1069,7 +1110,7 @@ function renderPhone() {
     ph.append(
       el("div", { class: "field" }, el("label", { for: "msg", text: "下一次，你想用文化幣做什麼？" }), ta, cnt, err),
       el("div", { class: "chips", role: "group", "aria-label": "靈感範例，點了會填入" }, ...pl.ex.map((x, i) => el("button", { class: "ex", type: "button", "data-k": "ex" + i, text: "＋" + x, onclick: () => { ta.value = x; sync(); ta.focus(); } }))),
-      el("div", { class: "field" }, el("label", { for: "city", text: "你從哪個縣市發射？" }), sel),
+      el("div", { class: "field" }, el("label", { for: "city", text: "你的訊號基地在哪個縣市？（選你住的地方）" }), sel),
       el("div", { class: "grow" }), prev,
       el("p", { class: "fine" }, "請不要寫姓名、電話。公開的文字可能經過精簡，並經審核後才顯示。", el("button", { type: "button", class: "linkbtn", "data-k": "rules2", text: "活動規則與隱私", onclick: () => { P.rules = true; renderPhone(); $('#phone [data-k="rulesok"]')?.focus(); } })),
       P.sendErr ? el("p", { class: "err", role: "alert", text: P.sendErr }) : null, send, why);
@@ -1221,18 +1262,13 @@ document.addEventListener("fullscreenchange", () => setTimeout(fitWalls, 50));
 if (window.ResizeObserver) { const ro = new ResizeObserver(fitWalls); ro.observe($("#w768")); ro.observe($("#w1792")); }
 $$("[data-opsmode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.opsmode)));
 
-/* ---------- 後台原型（登入＋6 頁；設定會影響手機原型） ---------- */
+/* ---------- 後台原型（登入＋5 頁；設定會影響手機原型） ---------- */
 const ADM = { logged: false, page: "msgs", fStatus: "全部", fPlanet: "全部", q: "" };
 const STATUSES = ["已展示", "已核可", "待人工確認", "不予展示", "已隱藏"];
 const MSGS = SAMPLE.map(function (r, i) { return { code: pool[i].code, p: r[0], c: r[1], t: r[2], st: STATUSES[i % STATUSES.length], tm: "12/29 14:" + String(2 + i * 3).padStart(2, "0") }; });
 const SETTINGS = { phase: "記者會", open: true, max: 40, rate: 3 };
-const ACCOUNTS = [
-  { name: "主辦窗口", stage: true, review: true, exp: true, on: true },
-  { name: "現場技術人員", stage: true, review: false, exp: false, on: true },
-  { name: "審核人員", stage: false, review: true, exp: false, on: true },
-];
 PLANETS.forEach(function (p) { p.on = true; });
-const ADM_PAGES = [["msgs", "全部留言"], ["planets", "星球設定"], ["settings", "活動設定"], ["accounts", "帳號與權限"], ["export", "匯出資料"], ["#ops", "待審核留言"], ["#ops", "舞台控制台"]];
+const ADM_PAGES = [["msgs", "全部留言"], ["planets", "星球設定"], ["settings", "活動設定"], ["export", "匯出資料"], ["#ops", "待審核留言"], ["#ops", "舞台控制台"]];
 function admToast(t) { const n = $("#admToast"); if (!n) return; n.textContent = t; n.hidden = false; clearTimeout(admToast.t); admToast.t = setTimeout(function () { n.hidden = true; }, 2500); }
 function toggle(label, on, fn, k) {
   return el("button", { class: "tgl", type: "button", role: "switch", "aria-checked": String(on), "data-k": k, onclick: fn }, el("span", { class: "knob" }), el("span", { text: label }));
@@ -1244,10 +1280,10 @@ function renderAdmin() {
   if (!ADM.logged) {
     host.append(el("div", { class: "alogin" },
       el("b", { text: "主辦單位後台登入" }),
-      el("button", { class: "btn pri", type: "button", "data-k": "login", text: "使用 Google 帳號登入（示意）", onclick: function () { ADM.logged = true; ADM.denied = false; renderAdmin(); } }),
-      el("button", { class: "btn sm", type: "button", "data-k": "denied", text: "用不在名單的 Google 帳號（示意）", onclick: function () { ADM.denied = true; renderAdmin(); } }),
-      ADM.denied ? el("p", { class: "err", role: "alert", text: "您沒有後台權限。請聯絡主辦單位把您的 Google 帳號加入名單。" }) : null,
-      el("p", { class: "hint", text: "正式版用 Google 帳號登入，不另設密碼。只有加入後台名單的 Google 帳號能進入，而且只看得到有權限的功能；不在名單內的帳號會看到「您沒有後台權限」。原型按下去直接進入。" })));
+      el("input", { type: "text", "aria-label": "帳號", placeholder: "帳號", "data-k": "acc", autocomplete: "username" }),
+      el("input", { type: "password", "aria-label": "密碼", placeholder: "密碼", "data-k": "pw", autocomplete: "current-password" }),
+      el("button", { class: "btn pri", type: "button", "data-k": "login", text: "登入（示意）", onclick: function () { ADM.logged = true; renderAdmin(); } }),
+      el("p", { class: "hint", text: "正式版由我方提供一組帳號密碼，大家共用；活動結束後停用。原型不用填，按「登入」直接進入。" })));
     if (fk) { const f = host.querySelector('[data-k="' + fk + '"]'); if (f) f.focus(); }
     return;
   }
@@ -1294,17 +1330,6 @@ function renderAdmin() {
       el("div", { class: "qitem" }, el("span", { class: "t", text: "收件" }), toggle(SETTINGS.open ? "開放中" : "暫停中", SETTINGS.open, function () { SETTINGS.open = !SETTINGS.open; P.paused = !SETTINGS.open; renderAdmin(); renderPhone(); admToast(SETTINGS.open ? "已恢復收件" : "已暫停收件，到「手機留言」看看"); }, "open")),
       el("div", { class: "qitem" }, el("span", { class: "t", text: "留言字數上限" }), el("b", { text: SETTINGS.max + " 字" })),
       el("div", { class: "qitem" }, el("span", { class: "t", text: "同一個瀏覽器送出限制" }), el("b", { text: "1 分鐘 " + SETTINGS.rate + " 則" })));
-  }
-  if (ADM.page === "accounts") {
-    const tb = el("tbody");
-    ACCOUNTS.forEach(function (a, i) {
-      const cb = function (k, label) { const c = el("input", { type: "checkbox", "aria-label": a.name + " " + label, "data-k": k + i }); c.checked = a[k]; c.addEventListener("change", function () { a[k] = c.checked; }); return el("td", {}, c); };
-      tb.append(el("tr", {}, el("td", { text: a.name }), cb("stage", "舞台操作"), cb("review", "審核"), cb("exp", "匯出"),
-        el("td", {}, toggle(a.on ? "啟用" : "停用", a.on, function () { a.on = !a.on; renderAdmin(); }, "acc" + i))));
-    });
-    main.append(el("h3", { text: "帳號與權限" }), el("p", { class: "hint", text: "加入名單的 Google 帳號才能登入後台。每人權限可以複選；活動結束可以停用。" }),
-      el("div", { class: "scroll" }, el("table", { class: "tbl" }, el("thead", {}, el("tr", {}, ...["Google 帳號", "舞台操作", "審核", "匯出", "狀態"].map(function (h) { return el("th", { text: h }); }))), tb)),
-      el("button", { class: "btn sm", type: "button", "data-k": "addacc", text: "＋ 加入 Google 帳號", onclick: function () { ACCOUNTS.push({ name: "新成員（Google 帳號）" + (ACCOUNTS.length + 1), stage: false, review: false, exp: false, on: true }); renderAdmin(); } }));
   }
   if (ADM.page === "export") {
     main.append(el("h3", { text: "匯出資料" }),
