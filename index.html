@@ -598,9 +598,8 @@ const QUESTIONS = [
   { id:"W4", sec:"wall", q:"記者會開始前，廊道訊號牆播什麼？（舞台大螢幕何時播在下一題）", type:S, opts:["廊道：活動畫面＋QR Code", "廊道：倒數計時", "廊道：兩者輪流（各 10 秒）"], rec:2 },
   { id:"W5", sec:"wall", q:"記者會當天，舞台大螢幕切換到訊號牆的畫面，大約會露出多久？（例：約 10 分鐘。幾點開始之後再對即可）", type:T, rec:-1 },
   { id:"W7", sec:"wall", q:"「累積訊號數」怎麼算？", type:S, opts:["送出就算", "審核通過才算", "第一次在網站公開或上牆時才算"], rec:1 },
-  { id:"O1", sec:"ops", q:"記者會當天，需要我方人員協助什麼嗎？（例：操作控制台切換畫面、審核留言、狀況排除；沒有就寫不用）", type:T, rec:-1 },
-  { id:"A1", sec:"ops", q:"哪些留言不能上牆？（審核原則，例如廣告、攻擊他人、政治宣傳）", type:T, rec:-1 },
-  { id:"A2", sec:"ops", q:"明確違規的留言會被擋下、請參加者修改；判斷不了的交給人工。其餘通過檢查的留言，還要人工看嗎？", type:S, opts:["每則都由工作人員看過才公開", "關鍵字檢查通過的直接公開，有疑慮的工作人員再看"], rec:0 },
+  { id:"O1", sec:"ops", q:"記者會當天，需要我方人員協助什麼嗎？（例：上午開放留言後協助審核、操作控制台切換畫面、狀況排除；沒有就寫不用）", type:T, rec:-1 },
+  { id:"A1", sec:"ops", q:"哪些留言不能上牆？我方預設：廣告、攻擊或歧視他人、政治宣傳、色情暴力、個資（姓名、電話、地址）與網址。所有留言都由工作人員核可後才公開。", type:S, opts:["可以", "要增減（寫在補充）"], rec:-1 },
   { id:"A4", sec:"ops", q:"需要關心的留言只能靠關鍵字抓到，抓到時會在參加者手機跳出關心文字（1925 安心專線）；網站不收個資，不知道是誰留言，無法再聯絡本人。抓到時，還要另外通知貴方指定人員嗎？", type:S, opts:["要：通知窗口有這則留言（請在補充寫窗口職稱與聯絡方式）", "不用這個功能：只在手機跳出關心文字"], rec:-1, need:[0], ph:"請寫窗口職稱與聯絡方式" },
   { id:"O2", sec:"ops", q:"要插播功能嗎？", type:S, opts:["不要", "要：排在下一則", "要：立刻換掉正在播的"], rec:1 },
   { id:"O4", sec:"ops", q:"記者會舞台切換到訊號牆時，播哪些留言？", type:S, opts:["播記者會開始（12/29 10:30）後送出並通過的留言", "只播舞台切換之後才送出的留言"], rec:0 },
@@ -621,7 +620,7 @@ const QUESTIONS = [
   { id:"T03", sec:"copy", q:"留言題目：「下一次，你想用文化幣做什麼？」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T04", sec:"copy", q:"輸入框提示：「例：想和朋友去看一場舞台劇」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T05", sec:"copy", q:"縣市題目：「你的訊號基地在哪個縣市？（選你住的地方）」", type:S, opts:["照這樣用","要修改"], rec:-1 },
-  { id:"T06", sec:"copy", q:"送出前提醒：人工審核版「請不要寫姓名、電話、Email 或地址。留言經審核後才會公開，審核人員可能修正錯字。」；直接公開版（A2）「請不要寫姓名、電話、Email 或地址。通過自動檢查的留言會以原文公開。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"T06", sec:"copy", q:"送出前提醒：「請不要寫姓名、電話、Email 或地址。留言經審核後才會公開，審核人員可能修正錯字。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T07", sec:"copy", q:"送出按鈕：「送出訊號」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T12", sec:"copy", q:"結果頁標題：「訊號已發射！」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T17", sec:"copy", q:"需要關心的訊息：「我們收到你的訊號，也很在意你的狀況。如果需要有人聊聊，可以撥打 1925 安心專線（24 小時）。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
@@ -656,12 +655,11 @@ const VIZ = {
   X2: [vS(vR(10, 26, 42, 18, '', 9) + vT(31, 38, '星球 ▾', '', 8) + vR(62, 26, 46, 18, '', 9) + vT(85, 38, '縣市 ▾', '', 8)), vS(vR(36, 26, 48, 18, '', 9) + vT(60, 38, '星球 ▾', '', 8)), vS(vT(60, 38, '不篩選', '', 9))],
   O2: [vLine(['正在播', '下一則', '…'], '不插播'), vLine(['正在播', '★插播', '下一則'], '★ 排在下一則'), vLine(['★插播', '下一則', '…'], '★ 立刻換掉正在播的')],
 
-  A2: [vChain(['關鍵字', '人工看', '上牆']), vS(vR(4, 6, 34, 22, 'f') + vT(21, 20, '關鍵字', '', 7) + vL(38, 17, 48, 17) + vR(48, 6, 68, 22, 'f') + vT(82, 20, '全部通過→上牆', '', 7) + vR(4, 40, 34, 22, 'f') + vT(21, 54, '關鍵字', '', 7) + vL(38, 51, 48, 51) + vR(48, 40, 68, 22, 'f') + vT(82, 54, '其他→人工看', '', 7))],
 };
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 /* 貴方 12/03 已回覆的內容（a）與一定要回覆的題目（must） */
 const CLIENT = {
-  G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除" },
+  G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除", us: "正式時程：12/28 下午場佈；記者會 12/29（二）10:30–14:20；測試版 12/16～12/23；12/28 交付" },
   N1: { a: "記者會之前就上線；正式公開日 12/29" },
   N2: { a: "記者會開始之前就開放（含當天上午）", must: "請在補充寫開放留言的日期與時間" },
   N3: { a: "要，繼續開放" },
@@ -682,11 +680,10 @@ const CLIENT = {
   W3: { a: "依排隊則數調整：8／6／4 秒" },
   W5: { us: "記者會 12/29（二）10:30–14:20，12/28 下午場佈；貴方 G1 寫下午記者會輪播上午留言的彈幕", must: "舞台畫面大約露出多久" },
   W7: { a: "第一次在網站公開或上牆時才算" },
-  A1: { must: "哪些留言不能上牆（審核原則）" },
-  A2: { must: "通過檢查的留言還要不要每則人工看過" },
+  A1: { must: "請確認不能上牆的內容，要增減請寫在補充" },
   O2: { a: "要：立刻換掉正在播的；兩面牆一起插播" },
   O4: { a: "只播記者會開始後送出並通過的留言" },
-  P8: { a: "（其他舊題的回覆）送出按鈕上方預覽；活動規則與隱私說明可以；斷線時先維持斷線前的留言，5 分鐘後切到活動畫面；只顯示「海外／其他 n 則」；插播兩面牆一起；後台大家共用一組帳號；發射時是否有能量集結送出的畫面？彈幕能否像放煙火，在畫面中間跑出再回歸各星球？" },
+  P8: { a: "（其他舊題的回覆）送出按鈕上方預覽；活動規則與隱私說明可以；斷線時先維持斷線前的留言，5 分鐘後切到活動畫面；只顯示「海外／其他 n 則」；插播兩面牆一起；後台大家共用一組帳號；發射時是否有能量集結送出的畫面？彈幕能否像放煙火，在畫面中間跑出再回歸各星球？", us: "能量集結與煙火式播出的動畫，我方會做" },
   RK3: { must: "請在補充寫主視覺預計交件日期（測試版 12/16 起要套用）" },
   RK5: { must: "請在補充寫活動規則與隱私說明預計交件日期" },
 };
@@ -706,13 +703,14 @@ const setStatus = (msg, cls) => { const s = $("#dbStatus"); s.textContent = msg;
 const fmt = ts => { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const answerText = a => [(a.choice || []).map(i => QMAP[a.qid]?.opts?.[i]).filter(Boolean).join("、"), (a.note || "").trim()].filter(Boolean).join("｜");
 const hasAnswer = d => d && ((d.choice || []).length || (d.note || "").trim());
-const DEPS = { X2: ["X1", 2], O4: ["N2", 1], T05: ["F2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
+const DEPS = { X2: ["X1", 2], T05: ["F2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
 const SHOWIF = {};   // 前題選了這個選項才需要回答
 const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
   && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
 const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => q.need === "all" || (q.need || []).includes(i) || /要修改|要調整|寫在補充|在補充寫/.test(q.opts[i] || "")) && !(d.note || "").trim();
 const settled = q => !!(CLIENT[q.id] && CLIENT[q.id].a && !CLIENT[q.id].must);   // 客戶已回覆、不需追問：定案
-const isDone = q => (settled(q) && !hasAnswer(drafts[q.id])) || (!!hasAnswer(drafts[q.id]) && !needsNote(q, drafts[q.id]));
+const answered = q => { const d = drafts[q.id]; return !!d && (q.opts ? (d.choice || []).length > 0 : !!(d.note || "").trim()); };
+const isDone = q => (settled(q) && !hasAnswer(drafts[q.id])) || (answered(q) && !needsNote(q, drafts[q.id]));
 const isSaved = id => { const d = drafts[id]; return !!d && !!d.savedAt && d.savedAt >= (d.editedAt || 0); };
 function copyText() {
   const name = (who.value || "").trim();
@@ -894,15 +892,16 @@ function renderCardState(id) {
   box.hidden = false;
 }
 
+if (drafts.O4 && (drafts.O4.editedAt || drafts.O4.savedAt || 0) < 1796378563000) { delete drafts.O4; store.set("cs-drafts2", drafts); }   // 12/04 前 O4 選項意思相反
 function mountQuestions() {
   for (const q of QUESTIONS) { const d = drafts[q.id]; if (d && q.opts && d.choice) d.choice = d.choice.filter(i => i < q.opts.length); }
   for (const host of $$(".qlist[data-sec]")) {
     const sec = host.dataset.sec;
     host.replaceChildren(el("h3", { text: "要和您討論" }));
-    if (["req", "copy", "pages"].includes(sec)) host.append(el("div", { class: "status" },
+    if (["req", "copy"].includes(sec)) host.append(el("div", { class: "status" },
       "沒意見的可以一次同意，再改有意見的那幾條。 ",
       el("button", { class: "btn sm pri", type: "button", text: "這一區還沒回覆的全部同意", onclick: () => {
-        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !settled(q) && !hasAnswer(drafts[q.id]))) {
+        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !settled(q) && !q.need && !(CLIENT[q.id] && CLIENT[q.id].must) && !hasAnswer(drafts[q.id]))) {
           drafts[q.id] = { choice: [0], note: "", ...drafts[q.id], choice: [0], editedAt: Date.now() }; queueSave(q.id);
         }
         store.set("cs-drafts2", drafts); mountQuestions(); renderProgress(); renderAll();
@@ -1330,7 +1329,7 @@ function renderAdmin() {
         el("td", {}, canHide || hidden ? el("button", { class: "btn sm", type: "button", "data-k": "h" + m.code, text: hidden ? "恢復" : "隱藏", onclick: function () { m.st = hidden ? "已展示" : "已隱藏"; syncHide(m.code, m.t, m.p, m.c, !hidden); renderAdmin(); admToast(m.code + (hidden ? " 已恢復" : " 已隱藏，牆面與公開頁都不再顯示")); } }) : null)));
     });
     main.append(el("div", { class: "scroll" }, el("table", { class: "tbl" }, el("thead", {}, el("tr", {}, ...["代號", "展示文字", "星球／縣市", "狀態", "時間", ""].map(function (h) { return el("th", { text: h }); }))), tb)),
-      rows.length ? null : el("p", { class: "hint", text: "沒有符合的留言。" }));
+      ...(rows.length ? [] : [el("p", { class: "hint", text: "沒有符合的留言。" })]));
   }
   if (ADM.page === "planets") {
     main.append(el("h3", { text: "星球設定" }), el("p", { class: "hint", text: "關掉的星球，手機上會變灰、不能選。可以用 ↑↓ 調整順序。" }));
