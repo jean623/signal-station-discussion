@@ -147,6 +147,7 @@ main{padding-block:24px 80px}
 .prev{font-size:13px;background:var(--sunk);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
 .q.must.answered{border-left-color:var(--line)}
 .q.must.answered .mustnote{display:none}
+.prev.done{background:var(--accent-soft)}
 .prev.us{background:var(--warn-soft)}
 .prev b{font-weight:700;font-size:12px;color:var(--muted)}
 .latest{font-size:13px;background:var(--sunk);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
@@ -600,7 +601,7 @@ const QUESTIONS = [
   { id:"O1", sec:"ops", q:"記者會當天分工：①舞台何時開始、結束播留言，由誰下指令？②誰操作控制台切換？③誰審核留言？④有人臨時不能操作時誰代理？⑤誰保管後台共用帳號密碼？⑥記者會後還開放留言時，誰負責審核？", type:T, rec:-1 },
   { id:"A1", sec:"ops", q:"哪些留言不能上牆？（審核原則，例如廣告、攻擊他人、政治宣傳）", type:T, rec:-1 },
   { id:"A2", sec:"ops", q:"明確違規的留言會被擋下、請參加者修改；判斷不了的交給人工。其餘通過檢查的留言，還要人工看嗎？", type:S, opts:["每則都由工作人員看過才公開", "關鍵字檢查通過的直接公開，有疑慮的工作人員再看"], rec:0 },
-  { id:"A4", sec:"ops", q:"收到需要關心的留言時，要另外通知貴方指定人員嗎？要的話請寫窗口職稱與聯絡方式（沒有就寫不用）", type:T, rec:-1 },
+  { id:"A4", sec:"ops", q:"需要關心的留言只能靠關鍵字抓到，抓到時會在參加者手機跳出關心文字（1925 安心專線）；網站不收個資，不知道是誰留言，無法再聯絡本人。抓到時，還要另外通知貴方指定人員嗎？", type:S, opts:["要：通知窗口有這則留言（請在補充寫窗口職稱與聯絡方式）", "不用這個功能：只在手機跳出關心文字"], rec:-1, need:[0], ph:"請寫窗口職稱與聯絡方式" },
   { id:"O2", sec:"ops", q:"要插播功能嗎？", type:S, opts:["不要", "要：排在下一則", "要：立刻換掉正在播的"], rec:1 },
   { id:"O4", sec:"ops", q:"記者會當天，舞台切換到訊號牆時要播哪些留言？我方的理解：12/29 上午活動一開始就有人留言，下午舞台切換到訊號牆時，播當天通過的留言（G1 寫「12/29 下午記者會輪播上午留言的彈幕」）。這樣對嗎？", type:S, opts:["對：播 12/29 當天通過的留言", "不對：只播舞台切換之後才送出的留言"], rec:0 },
   { id:"P2", sec:"pages", q:"後台各頁（待審核、全部留言、星球設定、活動設定、匯出資料）這樣可以嗎？", type:S, opts:["可以", "要修改（寫頁名和改法）"], rec:-1 },
@@ -660,21 +661,21 @@ const VIZ = {
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 /* 貴方 12/03 已回覆的內容（a）與一定要回覆的題目（must） */
 const CLIENT = {
-  G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除" },
+  G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除", must: "⑥驗收由誰確認還沒填，請補窗口職稱" },
   N1: { a: "記者會之前就上線；正式公開日 12/29" },
   N2: { a: "記者會開始之前就開放（含當天上午）", must: "請在補充寫開放留言的日期與時間" },
-  N3: { a: "要，繼續開放", must: "請在補充寫留言截止日期" },
+  N3: { a: "要，繼續開放", us: "貴方在 G1 寫「記者會結束後可依管理者設定繼續使用」；後台「活動設定」可以隨時關閉收件，不一定要先定日期", must: "請寫留言截止日期；若要自己在後台關閉，請寫「由後台關閉」" },
   G2: { a: "記者會現場約 100 人掃碼，但無法排除同一人可能留言好幾次（線上人數未填）" },
   F1: { must: "星球幾顆、名稱用哪一組，副標和牆面排法都要依這題才能開始做" },
-  F2: { a: "要，和留言放同一頁；擔心「你從哪個縣市發射？」被當成活動場地的縣市，希望填居住地或戶籍地，問法要符合星際主題；也提到或許不一定要填縣市，待確認", us: "暫改問「住的縣市」，文字見 T05；要不要收縣市，請再確認" },
+  F2: { a: "要，和留言放同一頁；擔心「你從哪個縣市發射？」被當成活動場地的縣市，希望填居住地或戶籍地，問法要符合星際主題；也提到或許不一定要填縣市，待確認", us: "暫改問「住的縣市」，文字見 T05；要不要收縣市，請再確認", must: "請確認：要收縣市（用 T05 的新問法），還是不收縣市" },
   F4: { a: "我方先擬，貴方確認；參考文化幣官網 QA 使用方法" },
   F5: { a: "不要：只顯示已收到和最後審核結果" },
   F6: { a: "要" },
-  F7: { a: "文化幣標誌" },
-  F8: { a: "不確定，請我方建議", us: "建議做到「基本」那一項" },
-  N4: { a: "訊號宇宙（每顆星球最新訊號）；另寫首頁要放文化幣官網、APP 下載連結", us: "這是指首頁放兩個按鈕，連到文化幣官方網站和文化幣 APP 的下載頁。我方先找官方網址放上，測試版再請貴方確認" },
+  F7: { a: "文化幣標誌", must: "主辦單位的標誌確定不放嗎？（貴方已提供文化幣與主辦單位標誌檔）" },
+  F8: { a: "不確定，請我方建議" },
+  N4: { a: "訊號宇宙（每顆星球最新訊號）；另寫首頁要放文化幣官網、APP 下載連結" },
   N5: { a: "不變，和平常一樣" },
-  X1: { a: "留言截止後也保留（只能看）", must: "請在補充寫「大家的訊號」頁保留到哪天" },
+  X1: { a: "留言截止後也保留（只能看）", must: "請寫「大家的訊號」頁保留到哪天；若要自己在後台關閉，請寫「由後台關閉」" },
   X2: { a: "星球＋縣市" },
   W1: { a: "1 則（最新）" },
   W2: { a: "廊道和舞台背板都放" },
@@ -685,7 +686,7 @@ const CLIENT = {
   A2: { must: "通過檢查的留言還要不要每則人工看過" },
   O2: { a: "要：立刻換掉正在播的；兩面牆一起插播" },
   O4: { a: "O4 選：不用，只播記者會開始後送出並通過的留言；G1 寫：12/29 下午記者會輪播上午留言的彈幕", us: "兩題看起來不同，我方理解是同一件事：「記者會開始」指 12/29 上午活動開始，所以下午舞台播當天通過的留言", must: "請確認我方的理解對不對" },
-  P8: { us: "其他舊題的回覆已記下：送出按鈕上方預覽（F3）；活動規則與隱私說明可以（P1）；斷線時先維持畫面，5 分鐘後切活動畫面（W6）；只顯示「海外／其他 n 則」（W8）；插播兩面牆一起（O3）；後台大家共用一組帳號，由我方提供帳號密碼（A5）；問到發射時的「能量集結」畫面、留言像煙火從中間出現再回到星球（W9），我方可以做" },
+  P8: { a: "（其他舊題的回覆）送出按鈕上方預覽；活動規則與隱私說明可以；斷線時先維持斷線前的留言，5 分鐘後切到活動畫面；只顯示「海外／其他 n 則」；插播兩面牆一起；後台大家共用一組帳號；發射時是否有能量集結送出的畫面？彈幕能否像放煙火，在畫面中間跑出再回歸各星球？" },
   RK3: { must: "請在補充寫主視覺預計交件日期（測試版 12/16 起要套用）" },
   RK5: { must: "請在補充寫活動規則與隱私說明預計交件日期" },
 };
@@ -710,7 +711,8 @@ const SHOWIF = {};   // 前題選了這個選項才需要回答
 const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
   && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
 const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => q.need === "all" || (q.need || []).includes(i) || /要修改|要調整|寫在補充|在補充寫/.test(q.opts[i] || "")) && !(d.note || "").trim();
-const isDone = q => !!hasAnswer(drafts[q.id]) && !needsNote(q, drafts[q.id]);
+const settled = q => !!(CLIENT[q.id] && CLIENT[q.id].a && !CLIENT[q.id].must);   // 客戶已回覆、不需追問：定案
+const isDone = q => (settled(q) && !hasAnswer(drafts[q.id])) || (!!hasAnswer(drafts[q.id]) && !needsNote(q, drafts[q.id]));
 const isSaved = id => { const d = drafts[id]; return !!d && !!d.savedAt && d.savedAt >= (d.editedAt || 0); };
 function copyText() {
   const name = (who.value || "").trim();
@@ -757,7 +759,15 @@ function renderSummary() {
   const filled = qs.filter(q => hasAnswer(drafts[q.id])), pending = filled.filter(q => !isSaved(q.id)), noteless = qs.filter(q => needsNote(q, drafts[q.id]));
   let msg, warn = false;
   if (db && canWrite) { msg = pending.length ? "已存到雲端 " + (filled.length - pending.length) + " 題，還有 " + pending.length + " 題等待補傳。" : "已填的 " + filled.length + " 題都已存到雲端，我們看得到。"; warn = pending.length > 0; }
-  else { msg = "目前沒有連上回覆系統，答案沒有傳給我們：請用下方「複製回覆」，貼到 LINE 或 Email 傳回。"; warn = true; }
+  else if (CAN_SEND) {
+    const sent = store.get("cs-sent:" + me, null);
+    const changed = sent && sent.ts && Object.values(drafts).some(d => (d.editedAt || 0) > sent.ts);
+    if (changed) { msg = "您在 " + fmt(sent.ts) + " 送出後又改了答案，還沒重新送出：請再按「送出回覆」，我們以最新一次為準。"; warn = true; }
+    else if (sent && sent.ts) { msg = "已送出 " + sent.n + " 題（" + fmt(sent.ts) + "）。之後改了答案，請再按「送出回覆」，我們以最新一次為準。"; }
+    else { msg = "答案先記在這台裝置，還沒傳給我們：答好的題目，請按上方「送出回覆」傳給我們，不用全部答完。"; warn = true; }
+    msg += " 標示「已定案」的題目我們已經收到，不用再送。";
+  }
+  else { msg = "這個畫面只能看、不能送出：請用下方「複製回覆」，貼到 LINE 或 Email 傳回。"; warn = true; }
   if (!LS_OK) { msg += " 這台裝置也無法暫存答案，離開或重新整理前請一定要複製。"; warn = true; }
   const retry = db && canWrite && pending.length ? el("button", { class: "btn sm", type: "button", text: "重新補傳", onclick: () => pending.forEach(q => queueSave(q.id)) }) : null;
   const pre = el("textarea", { readonly: true, rows: 6, "aria-label": "回覆內容預覽，可以全選複製", style: "width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sunk);font-size:12.5px" });
@@ -774,12 +784,12 @@ function renderSummary() {
     mountQuestions(); renderProgress(); renderAll();
   } });
   const sendBtn = el("button", { class: "btn pri", type: "button", text: "送出回覆", onclick: () => sendAnswers(sendBtn) });
-  host.replaceChildren(el("h3", { text: done === all ? "全部回覆完成，謝謝您！" : "已完成 " + done + "／" + all + " 題" }), ...rows,
+  host.replaceChildren(...[el("h3", { text: done === all ? "全部回覆完成，謝謝您！" : "已完成 " + done + "／" + all + " 題" }), ...rows,
     el("p", { style: "margin-top:10px" }, sendBtn, " ", el("span", { class: "hint", text: "填完按這裡送給我們；之後改了可以再送一次，以最新一次為準。" })),
     noteless.length ? el("p", { class: "hint", style: "margin-top:8px", text: "有 " + noteless.length + " 題還要在補充欄寫說明，下方清單標示為「待補說明」。" }) : null,
     el("p", { class: "status " + (warn ? "warn" : "ok"), style: "margin-top:10px" }, msg, retry ? " " : null, retry),
     el("details", { style: "margin-top:10px" }, el("summary", { text: "回覆內容預覽與複製" }), pre, el("div", { class: "chips", style: "margin-top:6px" }, cbtn)),
-    el("p", { style: "margin-top:10px" }, reset));
+    el("p", { style: "margin-top:10px" }, reset)].filter(Boolean));
 }
 function renderProgress() {
   const qs = QUESTIONS.filter(active), done = qs.filter(isDone).length;
@@ -833,9 +843,9 @@ function qCard(q) {
   card.append(el("div", { class: "qhead" }, el("span", { class: "qid", text: q.id }), el("span", { class: "qtext", text: q.q })));
   const cl = CLIENT[q.id];
   if (cl && cl.must) { card.classList.add("must"); card.append(el("p", { class: "mustnote", text: "● 一定要回覆：" + cl.must })); }
-  if (cl && cl.a) card.append(el("div", { class: "prev" }, el("b", { text: "貴方 12/03 的回覆" }), el("span", { text: cl.a })));
+  if (cl && cl.a) card.append(el("div", { class: "prev" + (settled(q) ? " done" : "") }, el("b", { text: settled(q) ? "已定案（貴方 12/03 的回覆）" : "貴方 12/03 的回覆" }), el("span", { text: cl.a })));
   if (cl && cl.us) card.append(el("div", { class: "prev us" }, el("b", { text: "我方整理" }), el("span", { text: cl.us })));
-  const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.type === T ? "請直接寫" : q.need ? "請寫日期或說明" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
+  const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.ph ? q.ph : q.type === T ? "請直接寫" : q.need ? "請寫日期或說明" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
   ta.value = d.note || "";
   // 清單型只有選了「要修改／不需要」或已有補充時才顯示補充欄
   const syncNote = () => { if (compact && q.type !== T) ta.hidden = !(((drafts[q.id] || {}).choice || []).some(i => i > 0) || ta.value.trim() || needsNote(q, drafts[q.id])); };
@@ -860,6 +870,10 @@ function qCard(q) {
   }
   ta.addEventListener("input", () => setDraft(q.id, { note: ta.value }));
   card.append(ta); syncNote();
+  if (settled(q) && !hasAnswer(d)) {   // 定案題：選項與補充欄先收起，要改再打開
+    const parts = $$(".opts, .vgrid, .seg, textarea", card); parts.forEach(x => x.hidden = true);
+    card.append(el("button", { class: "btn sm", type: "button", text: "要修改這題", onclick: function () { parts.forEach(x => x.hidden = false); syncNote(); this.remove(); } }));
+  }
   const clear = el("button", { class: "btn sm", type: "button", text: "清除這題", onclick: () => {
     $$("input", card).forEach(x => x.checked = false); ta.value = ""; setDraft(q.id, { choice: [], note: "" });
   } });
@@ -888,7 +902,7 @@ function mountQuestions() {
     if (["req", "copy", "pages"].includes(sec)) host.append(el("div", { class: "status" },
       "沒意見的可以一次同意，再改有意見的那幾條。 ",
       el("button", { class: "btn sm pri", type: "button", text: "這一區還沒回覆的全部同意", onclick: () => {
-        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !hasAnswer(drafts[q.id]))) {
+        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !settled(q) && !hasAnswer(drafts[q.id]))) {
           drafts[q.id] = { choice: [0], note: "", ...drafts[q.id], choice: [0], editedAt: Date.now() }; queueSave(q.id);
         }
         store.set("cs-drafts2", drafts); mountQuestions(); renderProgress(); renderAll();
@@ -911,7 +925,7 @@ function renderAll() {
     const d = drafts[q.id];
     host.append(el("div", { class: "qitem" },
       el("span", { class: "qid", text: q.id }),
-      el("span", { class: "t" }, CLIENT[q.id] && CLIENT[q.id].must && !isDone(q) ? el("span", { class: "mustnote", text: "● 一定要回覆" }) : null, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請在補充欄寫" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : "還沒回覆"}` })),
+      el("span", { class: "t" }, CLIENT[q.id] && CLIENT[q.id].must && !isDone(q) ? el("span", { class: "mustnote", text: "● 一定要回覆" }) : null, el("span", { text: q.q }), el("span", { class: "hint", style: "display:block", text: `${SECNAME[q.sec]}・${needsNote(q, d) ? "待補說明：請在補充欄寫" : hasAnswer(d) ? "我的回覆：" + answerText({ qid: q.id, ...d }) : settled(q) ? "已定案：" + CLIENT[q.id].a : "還沒回覆"}` })),
       el("button", { class: "btn sm", type: "button", text: hasAnswer(d) ? "去修改" : "去回答", onclick: () => jumpTo(q) })));
   }
 }
@@ -937,16 +951,18 @@ async function sendAnswers(btn) {
   if (!name) { who.focus(); say("請先在右上角填稱呼", 4000); return; }
   const answers = QUESTIONS.filter(q => active(q) && hasAnswer(drafts[q.id])).map(q => ({ qid: q.id, q: q.q, answer: answerText({ qid: q.id, choice: drafts[q.id].choice }), note: (drafts[q.id].note || "").trim() }));
   if (!answers.length) { say("還沒有填寫任何題目", 4000); return; }
+  const takenAt = Date.now(), cid = me;
   if (!CAN_SEND) { say("這個預覽網址不能送出，請按「複製我的回覆」傳給我們", 8000); return; }
   b.disabled = true; say("送出中…");
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
   try {
-    const payload = { name, cid: me, answers };
+    const payload = { name, cid, answers };
     const gs = window.google && google.script && google.script.run;   // 放在 Google Apps Script 時直接呼叫，不經外部連線
     const j = gs ? await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).submit(payload))
       : await (await fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), signal: ctl.signal })).json();
     if (!j.ok) throw new Error(j.error || "fail");
-    store.set("cs-sent", { ts: Date.now(), n: answers.length });
+    store.set("cs-sent:" + cid, { ts: takenAt, n: answers.length });
+    renderSummary();
     say("已送出 " + answers.length + " 題（" + fmt(Date.now()) + "），改了可以再送一次", 8000);
   } catch { say("送出失敗，請改按「複製我的回覆」傳給我們", 8000); }
   finally { clearTimeout(t); b.disabled = false; }
@@ -1113,7 +1129,7 @@ function renderPhone() {
       el("div", { class: "field" }, el("label", { for: "city", text: "你的訊號基地在哪個縣市？（選你住的地方）" }), sel),
       el("div", { class: "grow" }), prev,
       el("p", { class: "fine" }, "請不要寫姓名、電話。公開的文字可能經過精簡，並經審核後才顯示。", el("button", { type: "button", class: "linkbtn", "data-k": "rules2", text: "活動規則與隱私", onclick: () => { P.rules = true; renderPhone(); $('#phone [data-k="rulesok"]')?.focus(); } })),
-      P.sendErr ? el("p", { class: "err", role: "alert", text: P.sendErr }) : null, send, why);
+      ...(P.sendErr ? [el("p", { class: "err", role: "alert", text: P.sendErr })] : []), send, why);
     sync();
   } else if (P.status === "crisis") {
     ph.append(el("div", { class: "grow", style: "display:flex;flex-direction:column;gap:10px;justify-content:center" },
