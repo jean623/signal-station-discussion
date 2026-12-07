@@ -306,7 +306,7 @@ nav.tabs a.done .cnt::before{content:"✓ "}
 <header class="top">
   <div class="wrap">
     <div class="topin">
-      <div class="brand">藝文星際通訊站｜UI/UX 討論室<small>亞巨多媒體 × 台北市電腦商業同業公會　2026/12/01 第 1 版</small></div>
+      <div class="brand">藝文星際通訊站｜UI/UX 討論室<small>亞巨多媒體 × 台北市電腦商業同業公會　2026/12/07 更新</small></div>
       <label class="prog" for="who">您的稱呼 <input id="who" type="text" maxlength="40" placeholder="例：活動窗口" style="width:8.5em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--surface)"></label>
       <div class="prog" id="prog" role="status">已回覆 <b>0</b>／0 題</div>
       <button class="btn sm pri" id="sendAll" type="button">送出回覆</button>
@@ -343,7 +343,7 @@ nav.tabs a.done .cnt::before{content:"✓ "}
     <h3>參加者流程（一）：從掃碼到送出</h3>
 <pre class="mermaid">
 flowchart TD
-  A["掃廊道訊號牆上的 QR Code"] --> B{"現在開放收件？"}
+  A["掃牆上的 QR Code（廊道或舞台）"] --> B{"現在開放收件？"}
   B -- 否 --> B1["顯示「通訊站目前暫停收件」"]
   B -- 是 --> C["① 選一顆星球"]
   C --> D["② 寫留言（40 字內）＋選縣市"]
@@ -354,7 +354,7 @@ flowchart TD
   F --> G{"網路正常？"}
   G -- 否 --> G1["內容保留，按「再試一次」"]
   G1 --> F
-  G -- 是 --> H["③ 結果頁：拿到代號，例如 #A12"]
+  G -- 是 --> H["③ 結果頁：訊號已發射！可以分享給朋友"]
   C -.-> R["隨時可以打開「活動規則與隱私」"]
 </pre>
   </div>
@@ -362,9 +362,9 @@ flowchart TD
     <h3>參加者流程（二）：送出之後</h3>
 <pre class="mermaid">
 flowchart TD
-  H["結果頁：審核中"] --> I{"審核結果"}
+  H["結果頁：已收到"] --> I{"審核結果"}
   H --> S["再寫一則（保留星球和縣市）"]
-  I -- 通過 --> J["已核可，排隊上牆"]
+  I -- 通過 --> J["審核通過"]
   J --> K{"現在是哪個階段？"}
   K -- 記者會 --> L["廊道訊號牆播出；記者會段落內舞台背板也播"]
   L --> L2["手機跳出「你的訊號正在牆上播出！」"]
@@ -396,7 +396,7 @@ flowchart TD
         <div class="notes">
           <div class="note"><b>只有 2 個填寫畫面</b>拿掉確認頁，改成送出鈕上方預覽。現場人多、時間短，少一步就少一些人中途放棄。</div>
           <div class="note"><b>返回不清空</b>回上一步換星球，寫好的字還在。</div>
-          <div class="note"><b>訊號代號＋即時進度</b>送出後拿到 #代號，牆上播出時也顯示，現場找得到自己那則。</div>
+          <div class="note"><b>結果簡單清楚</b>送出後只顯示「已收到」和最後審核結果；牆上播出時，手機會跳出提示。</div>
         </div>
       </div>
       <div class="sim" id="sendSim" hidden>
@@ -609,11 +609,11 @@ const QUESTIONS = [
   { id:"RA2", sec:"req", q:"留言 40 字以內，有字數顯示，超過不能送出", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA3", sec:"req", q:"自動擋下網址、電話、Email、地址、無意義文字；不當用語用後台詞庫擋，判斷不了的交給人工", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RA4", sec:"req", q:"需要關心的留言：不公開，手機顯示 1925 安心專線", type:S, opts:["同意","要修改","不需要"], rec:-1 },
-  { id:"RA5", sec:"req", q:"防洗版：同一個瀏覽器 1 分鐘最多 3 則（次數可調）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
-  { id:"RC1", sec:"req", q:"廊道訊號牆 768×768：5 顆星球排成 2－1－2，每顆掛最新留言與代號（星球數不同會重排）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RA5", sec:"req", q:"防洗版：同一個瀏覽器 1 分鐘最多 5 則（次數可調）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
+  { id:"RC1", sec:"req", q:"廊道訊號牆 768×768：5 顆星球排成 2－1－2，每顆掛最新留言與縣市（星球數不同會重排）", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RC2", sec:"req", q:"舞台背板 1792×768（記者會短時間播出）：5 顆星球排成上 3 下 2，下方正中間留給主持人", type:S, opts:["同意","要修改","不需要"], rec:-1 },
   { id:"RK1", sec:"req", q:"活動名稱、標語、牆面標題：由貴方決定（例：藝文星際通訊站／下一次，你想用文化幣展開什麼冒險？）", type:S, opts:["可以","要調整"], rec:-1 },
-  { id:"RK3", sec:"req", q:"主視覺：貴方提供，我方依此設計網站畫面（請在補充寫預計交件日期）", type:S, opts:["可以","要調整"], rec:-1, need:[0] },
+  { id:"RK3", sec:"req", q:"主視覺：貴方提供，我方依此設計網站畫面", type:S, opts:["可以","要調整"], rec:-1 },
   { id:"RK5", sec:"req", q:"活動規則與隱私說明：貴方提供（請在補充寫預計交件日期）", type:S, opts:["可以","要調整"], rec:-1, need:[0] },
   { id:"T01", sec:"copy", q:"選星球頁標題：「選一顆你想探索的星球」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T02", sec:"copy", q:"星球副標（名稱依 F1）：「書籍星球：故事創作／博物星球：考古體驗／表演藝術星球：音效師體驗／電影星球：分鏡敘事／文化記憶星球：文化記憶策展人」（F1 有文創工藝、音樂或第 6、7 顆時，請選「要修改」並寫它們的副標）", type:S, opts:["照這樣用","要修改"], rec:-1 },
@@ -646,7 +646,7 @@ function vLine(items, cap) {
 const VIZ = {
   F2: [vChain(['星球', '留言＋縣市', '結果']), vChain(['縣市', '星球', '留言', '結果']), vChain(['星球', '留言', '結果'])],
   F5: [vPhone(vT(60, 24, '#A12', '', 12) + vC(50, 42, 3, 'a') + vC(57, 42, 3, 'a') + vC(64, 42, 3) + vC(71, 42, 3) + vT(60, 57, '審核中', '', 7)), vPhone(vT(60, 32, '已收到', '', 9) + vT(60, 48, '最後結果', '', 7))],
-  F6: [vPhone(vT(60, 26, '#A12', '', 10) + vR(43, 46, 34, 15, 'a', 3) + vT(60, 56, '上牆了！', 'at', 7)), vPhone(vT(60, 26, '#A12', '', 10))],
+  F6: [vPhone(vT(60, 26, '已收到', '', 9) + vR(43, 46, 34, 15, 'a', 3) + vT(60, 56, '上牆了！', 'at', 7)), vPhone(vT(60, 26, '已收到', '', 9))],
   W1: [vS(vC(28, 35, 14, 'f') + vR(50, 23, 62, 24, '', 8) + vT(81, 38, '最新 1 則', '', 8)), vS(vC(22, 35, 14, 'f') + vR(42, 9, 72, 22, '', 8) + vT(78, 23, '最新', '', 8) + vR(42, 39, 72, 22, '', 8) + vT(78, 53, '前一則', '', 8))],
   W2: [vS(vR(6, 8, 44, 44, 'f') + vR(36, 38, 10, 10, 'a', 1) + vT(28, 64, '廊道', '', 7) + vR(58, 18, 58, 25, 'f') + vT(87, 64, '舞台', '', 7)), vS(vR(6, 8, 44, 44, 'f') + vR(36, 38, 10, 10, 'a', 1) + vT(28, 64, '廊道', '', 7) + vR(58, 18, 58, 25, 'f') + vR(102, 29, 10, 10, 'a', 1) + vT(87, 64, '舞台', '', 7))],
   W3: [vS(vR(14, 20, 22, 36, 'a', 2) + vT(25, 15, '8 秒', '', 8) + vT(25, 66, '排隊少', '', 7) + vR(49, 29, 22, 27, 'a', 2) + vT(60, 24, '6 秒', '', 8) + vT(60, 66, '中', '', 7) + vR(84, 38, 22, 18, 'a', 2) + vT(95, 33, '4 秒', '', 8) + vT(95, 66, '排隊多', '', 7)), vS(vR(14, 29, 22, 27, 'a', 2) + vR(49, 29, 22, 27, 'a', 2) + vR(84, 29, 22, 27, 'a', 2) + vT(60, 20, '一律 6 秒', '', 8))],
@@ -657,7 +657,7 @@ const VIZ = {
 
 };
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
-/* 貴方 12/03 已回覆的內容（a）與一定要回覆的題目（must） */
+/* 貴方已回覆的內容（a；d 是回覆日期，沒寫就是 12/03）與一定要回覆的題目（must） */
 const CLIENT = {
   G1: { a: "①12/29 ②12/28 下午 1 點至 12/29 下午 6 點；記者會結束後可依管理者設定繼續使用 ③12/28 下午設置與會前最後測試；12/29 上午正式開始；12/29 下午記者會輪播上午留言的彈幕 ④12/16～12/23 ⑤12/28，12/29 僅現場協助操作與狀況排除", us: "正式時程：12/28 下午場佈；記者會 12/29（二）10:30–14:20；測試版 12/16～12/23；12/28 交付" },
   N1: { a: "記者會之前就上線；正式公開日 12/29" },
@@ -665,18 +665,18 @@ const CLIENT = {
   N3: { a: "要，繼續開放" },
   G2: { a: "記者會現場約 100 人掃碼，但無法排除同一人可能留言好幾次（線上人數未填）" },
   F1: { must: "星球幾顆、名稱用哪一組，副標和牆面排法都要依這題才能開始做" },
-  F2: { a: "要，和留言放同一頁；擔心「你從哪個縣市發射？」被當成活動場地的縣市，希望填居住地或戶籍地，問法要符合星際主題；也提到或許不一定要填縣市，待確認", us: "暫改問「住的縣市」，文字見 T05；要不要收縣市，請再確認", must: "請確認：要收縣市（用 T05 的新問法），還是不收縣市" },
+  F2: { a: "要，和留言放同一頁；擔心「你從哪個縣市發射？」被當成活動場地的縣市，希望填居住地或戶籍地，問法要符合星際主題；也提到或許不一定要填縣市，待確認", us: "貴方 12/07 已同意 T05「問住的縣市」的寫法，所以收縣市，和留言放同一頁" },
   F4: { a: "我方先擬，貴方確認；參考文化幣官網 QA 使用方法" },
-  F5: { a: "不要：只顯示已收到和最後審核結果" },
+  F5: { a: "不要：只顯示已收到和最後審核結果", us: "手機不顯示代號，所以牆上也不顯示代號；原型已改" },
   F6: { a: "要" },
   F7: { a: "文化幣標誌", must: "主辦單位的標誌確定不放嗎？（貴方已提供文化幣與主辦單位標誌檔）" },
   F8: { a: "不確定，請我方建議" },
-  N4: { a: "訊號宇宙（每顆星球最新訊號）；另寫首頁要放文化幣官網、APP 下載連結" },
+  N4: { a: "訊號宇宙（每顆星球最新訊號）；另寫首頁要放文化幣官網、APP 下載連結", us: "原型首頁已改成：活動介紹、訊號宇宙、文化幣官網與 APP 下載按鈕；發射按鈕是留言入口，所以保留" },
   N5: { a: "不變，和平常一樣" },
   X1: { a: "留言截止後也保留（只能看）", must: "請在補充寫「大家的訊號」頁保留到哪天（例：2028/12/28）；若要自己在後台關閉，請寫「由後台關閉」" },
   X2: { a: "星球＋縣市" },
   W1: { a: "1 則（最新）" },
-  W2: { a: "廊道和舞台背板都放" },
+  W2: { a: "廊道和舞台背板都放", us: "原型已改，兩面牆都有 QR Code" },
   W3: { a: "依排隊則數調整：8／6／4 秒" },
   W5: { us: "記者會 12/29（二）10:30–14:20，12/28 下午場佈；貴方 G1 寫下午記者會輪播上午留言的彈幕", must: "舞台畫面大約露出多久" },
   W7: { a: "第一次在網站公開或上牆時才算" },
@@ -684,8 +684,18 @@ const CLIENT = {
   O2: { a: "要：立刻換掉正在播的；兩面牆一起插播" },
   O4: { a: "只播記者會開始後送出並通過的留言" },
   P8: { a: "（其他舊題的回覆）送出按鈕上方預覽；活動規則與隱私說明可以；斷線時先維持斷線前的留言，5 分鐘後切到活動畫面；只顯示「海外／其他 n 則」；插播兩面牆一起；後台大家共用一組帳號；發射時是否有能量集結送出的畫面？彈幕能否像放煙火，在畫面中間跑出再回歸各星球？", us: "能量集結與煙火式播出的動畫，我方會做" },
-  RK3: { must: "請在補充寫主視覺預計交件日期（測試版 12/16 起要套用）" },
+  RK3: { d: "12/07", a: "已提供主視覺檔案", us: "已收到，網站畫面會依主視覺延伸設計" },
   RK5: { must: "請在補充寫活動規則與隱私說明預計交件日期" },
+  RA3: { d: "12/07", a: "同意" },
+  RA4: { d: "12/07", a: "同意" },
+  T03: { d: "12/07", a: "照這樣用" },
+  T04: { d: "12/07", a: "照這樣用" },
+  T05: { d: "12/07", a: "照這樣用" },
+  T07: { d: "12/07", a: "照這樣用" },
+  T17: { d: "12/07", a: "照這樣用" },
+  T23: { d: "12/07", a: "照這樣用" },
+  RA5: { d: "12/07", a: "要修改：1 分鐘最多 5 則", us: "已改成 1 分鐘最多 5 則" },
+  T12: { d: "12/07", a: "是否有可能分享到 IG／Threads 等青少年常用的社群平台", us: "可以，標題不變，結果頁加「分享給朋友」按鈕：按了會打開手機的分享選單，由參加者選 App（出現哪些 App 依手機而定）；不支援時改成複製文字。分享的是活動邀請，不含留言內容" },
 };
 const SECNAME = { uflow: "參加者流程", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
 
@@ -705,7 +715,7 @@ const answerText = a => [(a.choice || []).map(i => QMAP[a.qid]?.opts?.[i]).filte
 const hasAnswer = d => d && ((d.choice || []).length || (d.note || "").trim());
 const DEPS = { X2: ["X1", 2], T05: ["F2", 2], T17: ["RA4", 2] };   // 前題選了這個選項，後題就不用答
 const SHOWIF = {};   // 前題選了這個選項才需要回答
-const active = q => !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
+const active = q => !!(CLIENT[q.id] && CLIENT[q.id].a) || !(DEPS[q.id] && ((drafts[DEPS[q.id][0]] || {}).choice || []).includes(DEPS[q.id][1]))
   && !(SHOWIF[q.id] && !((drafts[SHOWIF[q.id][0]] || {}).choice || []).includes(SHOWIF[q.id][1]));
 const needsNote = (q, d) => !!d && !!q.opts && (d.choice || []).some(i => q.need === "all" || (q.need || []).includes(i) || /要修改|要調整|寫在補充|在補充寫/.test(q.opts[i] || "")) && !(d.note || "").trim();
 const settled = q => !!(CLIENT[q.id] && CLIENT[q.id].a && !CLIENT[q.id].must);   // 客戶已回覆、不需追問：定案
@@ -841,7 +851,7 @@ function qCard(q) {
   card.append(el("div", { class: "qhead" }, el("span", { class: "qid", text: q.id }), el("span", { class: "qtext", text: q.q })));
   const cl = CLIENT[q.id];
   if (cl && cl.must) { card.classList.add("must"); card.append(el("p", { class: "mustnote", text: "● 一定要回覆：" + cl.must })); }
-  if (cl && cl.a) card.append(el("div", { class: "prev" + (settled(q) ? " done" : "") }, el("b", { text: settled(q) ? "已定案（貴方 12/03 的回覆）" : "貴方 12/03 的回覆" }), el("span", { text: cl.a })));
+  if (cl && cl.a) card.append(el("div", { class: "prev" + (settled(q) ? " done" : "") }, el("b", { text: settled(q) ? `已定案（貴方 ${cl.d || "12/03"} 的回覆）` : `貴方 ${cl.d || "12/03"} 的回覆` }), el("span", { text: cl.a })));
   if (cl && cl.us) card.append(el("div", { class: "prev us" }, el("b", { text: "我方整理" }), el("span", { text: cl.us })));
   const ta = el("textarea", { maxlength: 2000, rows: q.type === T ? 3 : 1, placeholder: q.ph ? q.ph : q.type === T ? "請直接寫" : q.need ? "請寫日期或說明" : compact ? "請寫要怎麼改" : "補充說明（選填）", "aria-label": q.id + " 補充說明" });
   ta.value = d.note || "";
@@ -901,7 +911,7 @@ function mountQuestions() {
     if (["req", "copy"].includes(sec)) host.append(el("div", { class: "status" },
       "沒意見的可以一次同意，再改有意見的那幾條。 ",
       el("button", { class: "btn sm pri", type: "button", text: "這一區還沒回覆的全部同意", onclick: () => {
-        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^G/.test(q.id) && !settled(q) && !q.need && !(CLIENT[q.id] && CLIENT[q.id].must) && !hasAnswer(drafts[q.id]))) {
+        for (const q of QUESTIONS.filter(q => q.sec === sec && q.opts && active(q) && !/^(G|T02)/.test(q.id) && !settled(q) && !q.need && !(CLIENT[q.id] && CLIENT[q.id].must) && !hasAnswer(drafts[q.id]))) {
           drafts[q.id] = { choice: [0], note: "", ...drafts[q.id], choice: [0], editedAt: Date.now() }; queueSave(q.id);
         }
         store.set("cs-drafts2", drafts); mountQuestions(); renderProgress(); renderAll();
@@ -1121,7 +1131,7 @@ function renderPhone() {
       P.code = P.pendingCode || newCode(); P.pendingCode = null; P.retry = false; P.sendErr = "";
       linkNew();
       P.status = "review"; P.step = 3; P.toast = "";
-      if (wasRetry) showToast("重送成功：系統只收到 1 則，代號不變");
+      if (wasRetry) showToast("重送成功：系統只收到 1 則");
       renderPhone();
       $('#phone [data-k="again"]')?.focus();
     });
@@ -1135,24 +1145,19 @@ function renderPhone() {
     sync();
   } else if (P.status === "crisis") {
     ph.append(el("div", { class: "grow", style: "display:flex;flex-direction:column;gap:10px;justify-content:center" },
-      el("b", { text: "我們收到你的訊號，也很在意你的狀況" }),
+      el("b", { text: "我們收到你的訊號，也很在意你的狀況。" }),
       el("p", { text: "如果需要有人聊聊，可以撥打 1925 安心專線（24 小時）。" }),
-      el("p", { class: "hint", text: "這則訊號不會公開，也沒有代號。" })),
+      el("p", { class: "hint", text: "這則訊號不會公開。" })),
       el("button", { class: "cta ghost", type: "button", "data-k": "home", text: "回到首頁", onclick: resetPhone }));
   } else {
-    const pl = planetOf(P.planet);
-    const steps = SETTINGS.phase === "記者會" ? ["已收到", "審核中", "已核可，排隊上牆", "正在牆上播出"] : ["已收到", "審核中", "已在網站公開"];
-    const cur = { review: 1, approved: 2, onair: 3, rejected: 1 }[P.status];
+    const result = { review: "已收到！審核結果會顯示在這裡", approved: "審核通過", onair: "審核通過", rejected: "這次沒有進入展示，可以調整後再發射" }[P.status];
     ph.append(el("div", { style: "text-align:center" }, el("b", { text: "訊號已發射！" })),
-      el("div", { class: "code", text: P.code, "aria-label": "你的訊號代號 " + P.code }),
-      el("p", { class: "fine", style: "text-align:center", text: "記住這組代號，牆上播出時會顯示" }));
-    const track = el("ol");
-    steps.forEach((label, i) => track.append(el("li", { class: i < cur ? "done" : i === cur ? "now" : "" }, el("span", { class: "dot" }), el("span", { text: i === 1 && P.status === "rejected" ? "這次沒有進入展示，可以調整後再發射" : label }))));
-    ph.append(el("div", { class: "track", role: "status" }, track));
+      el("p", { role: "status", style: "text-align:center", text: result }));
     const approved = P.status === "approved" || P.status === "onair";
     ph.append(el("div", { class: "grow" }));
     ph.append(el("button", { class: "cta", type: "button", "data-k": "again", text: "再寫一則", onclick: () => { P.text = ""; P.step = 2; renderPhone(); $("#msg")?.focus(); } }));
     ph.append(el("p", { class: "fine", style: "text-align:center", text: "「再寫一則」會保留星球和縣市" }));
+    ph.append(el("button", { class: "cta ghost", type: "button", "data-k": "share", text: "分享給朋友", onclick: sharePhone }));
     if (approved) ph.append(el("a", { href: "#explore", class: "btn sm", style: "align-self:center", text: "到「大家的訊號」看看" }));
     if (P.status === "review") ph.append(el("a", { href: "#ops", class: "btn sm", style: "align-self:center", text: "示範：到第 5 步核可這則 →" }));
   }
@@ -1164,12 +1169,24 @@ function renderPhone() {
   if (P.toast) ph.append(el("div", { class: "toast", role: "status", text: P.toast }));
   if (fk) $(`#phone [data-k="${fk}"]`)?.focus();
 }
+/* 分享：開手機的分享選單；不支援就複製。只分享活動邀請，不帶未審核的留言 */
+const SHARE_TEXT = "我在藝文星際通訊站發射了一則訊號！下一次，你想用文化幣做什麼？";   // 正式版再加上活動網址
+async function sharePhone() {
+  if (navigator.share) {
+    try { await navigator.share({ title: "藝文星際通訊站", text: SHARE_TEXT }); return; }
+    catch (e) { if (e.name === "AbortError") return; }   // 參加者自己關掉選單
+  }
+  try { await navigator.clipboard.writeText(SHARE_TEXT); showToast("已複製，可以貼到 IG、Threads 或 LINE"); }
+  catch (e) { showToast("這個瀏覽器不能分享，請改用 Chrome 或 Safari 開啟"); }
+  renderPhone();
+}
 function resetPhone() { Object.assign(P, { step: 1, planet: null, text: "", city: "", status: "review", toast: "" }); renderPhone(); }
 $$("[data-send]").forEach(b => b.addEventListener("click", () => { P.nextSend = P.nextSend === b.dataset.send ? null : b.dataset.send; renderPhone(); }));
 $$("#flowSim [data-sim]").forEach(b => b.addEventListener("click", () => {
   const s = b.dataset.sim;
+  if (s === "crisis") { const r = REV.find(x => x.mine && x.mine.code === P.code && x.res !== "已核可"); if (r) { r.crisis = true; r.res = null; r.ai = "—"; renderRev(); } }   // 需要關心的留言不能核可公開
   if (s === "paused") P.paused = true;
-  else { P.status = s; if (s === "onair") showToast(`你的訊號 ${P.code} 正在牆上播出！抬頭看看`); else if (s === "approved") showToast("審核通過，排隊上牆中"); else P.toast = ""; }
+  else { P.status = s; if (s === "onair") showToast("你的訊號正在牆上播出！抬頭看看"); else if (s === "approved") showToast("審核通過"); else P.toast = ""; }
   renderPhone();
 }));
 
@@ -1204,8 +1221,10 @@ const W = { mode: "live", queue: [], shown: 0, onScreen: [], timer: null, idx: 0
 const pool = SAMPLE.map(([p, c, t], i) => ({ code: "#" + "ABCDEFGH"[i % 8] + (12 + i), p, c, t }));
 SAMPLE.forEach((r, i) => { r[3] = pool[i].code; });
 const secsFor = n => n <= 5 ? 8 : n <= 20 ? 6 : 4;
-W.latest = {}; W.fresh = null;
+W.latest = {}; W.fresh = null; W.sea = SAMPLE.filter(r => r[1] === "海外／其他").length; W.cities = new Set(SAMPLE.map(r => r[1]).filter(c => c !== "海外／其他"));
 for (const it of pool) if (!W.latest[it.p]) W.latest[it.p] = it;   // 開場每顆星球先有一則
+// 累積數：第一次在網站公開或上牆時算 1 次（W7）
+function countOnce(it) { if (it.counted) return; it.counted = true; W.shown++; if (it.c === "海外／其他") W.sea++; if (it.c && !["海外／其他", "不願透露"].includes(it.c)) W.cities.add(it.c); }
 function nextItem() {
   if (W.mode === "offline") { const list = W.backup.filter(x => !W.removed.has(x.code)); return list.length ? list[(W.bIdx++) % list.length] : null; }
   while (W.queue.length) { const it = W.queue.shift(); if (!W.removed.has(it.code)) return it; }
@@ -1218,7 +1237,7 @@ function tick() {
   if (playing && W.mode === "live" && W.queue.length) {
     // 只有新核可的留言才換掉該星球的泡泡並計入累積數；沒有新留言時各星球維持最新一則
     const it = nextItem();
-    if (it) { onAir(it); W.latest[it.p] = it; W.fresh = it.code; W.shown++; if (!["海外／其他", "不願透露"].includes(it.c)) W.cities.add(it.c); W.onScreen = [it, ...W.onScreen.filter(x => x !== it)].slice(0, 5); }
+    if (it) { onAir(it); W.latest[it.p] = it; W.fresh = it.code; countOnce(it); W.onScreen = [it, ...W.onScreen.filter(x => x !== it)].slice(0, 5); }
   }
   renderWalls(); if (!$("#v-ops").hidden) renderOps(); if (!$("#v-online").hidden) renderOnline();
   if (playing) W.timer = setTimeout(tick, secsFor(W.queue.length) * 1000 / SPEED);
@@ -1241,34 +1260,35 @@ function renderWalls() {
   const c1 = el("div", { class: "cv", style: "width:768px;height:768px" }), c2 = el("div", { class: "cv", style: "width:1792px;height:768px" });
   s768.append(c1); sw.append(c2); s768 = c1; sw = c2;
   // 5 顆星球與留言平均分布在整面牆上（位置為示意）
+  const qrNote = (r, t, w, f) => el("div", { style: `position:absolute;right:${r}px;top:${t}px;width:${w}px;font-size:${f}px;line-height:1.3;text-align:center`, text: "用手機掃描，加入星際通訊站" });
   const bg = () => el("div", { class: "kvbg" });
   const logo = () => el("div", { class: "logo", text: "標誌" });
   s768.append(bg(), logo()); sw.append(bg(), logo());
   if (W.mode === "pre") {   // 記者會開始前（W4 讓客戶選要播什麼）
     s768.append(el("div", { class: "idle" }, el("b", { text: "活動畫面" }), el("span", { text: "記者會即將開始・掃碼加入" }), el("div", { class: "qr", style: "position:static;width:120px;height:120px", text: "QR" })));
-    sw.append(el("div", { class: "idle" }, el("b", { text: "活動畫面" }), el("span", { text: "記者會即將開始" })));
+    sw.append(el("div", { class: "idle" }, el("b", { text: "活動畫面" }), el("span", { text: "記者會即將開始・掃碼加入" }), el("div", { class: "qr", style: "position:static;width:120px;height:120px", text: "QR" })));
   } else {
-    const count = `累積 ${128 + W.shown} 則・${Math.min(22, 9 + W.cities.size)}／22 縣市`;
+    const count = `累積 ${128 + W.shown} 則・${W.cities.size}／22 縣市・海外／其他 ${W.sea} 則`;
     // 參考「星際訊號留言牆」示意：5 顆星球各掛自己最新的 1 則留言
     const planetNode = (p, x, y, cls) => {
       const it = W.latest[p.id] && !W.removed.has(W.latest[p.id].code) ? W.latest[p.id] : null;
       return el("div", { class: "pl " + cls + (it && it.code === W.fresh ? " fresh" : ""), style: `left:${x}%;top:${y}%` },
         el("div", { class: "ball", text: "圖示" }), el("div", { class: "pname", text: p.name }),
-        it ? el("div", { class: "bubble" }, el("span", { text: it.t }), el("small", { text: `${it.code}・${it.c !== "不願透露" ? it.c : ""}` }))
+        it ? el("div", { class: "bubble" }, el("span", { text: it.t }), it.c && it.c !== "不願透露" ? el("small", { text: it.c }) : null)
            : el("div", { class: "bubble wait", text: "等待訊號…" }));
     };
     const L768 = [[28, 26], [72, 26], [50, 51], [28, 75], [72, 75]];
     const L1792 = [[18, 31], [50, 31], [82, 31], [34, 70], [66, 70]];
     PLANETS.forEach((p, i) => { s768.append(planetNode(p, ...L768[i], "s")); sw.append(planetNode(p, ...L1792[i], "l")); });
-    s768.append(el("div", { class: "stats", style: "left:20px;bottom:20px", text: count }), el("div", { class: "qr", style: "right:20px;top:20px;bottom:auto;width:96px;height:96px", text: "QR" }));
-    sw.append(el("div", { class: "stats", style: "left:24px;bottom:24px", text: count }));   // QR Code 只放在廊道訊號牆
+    s768.append(el("div", { class: "stats", style: "left:20px;bottom:20px", text: count }), el("div", { class: "qr", style: "right:20px;top:20px;bottom:auto;width:96px;height:96px", text: "QR" }), qrNote(8, 122, 120, 14));
+    sw.append(el("div", { class: "stats", style: "left:24px;bottom:24px", text: count }), el("div", { class: "qr", style: "right:24px;top:24px;bottom:auto;width:120px;height:120px", text: "QR" }), qrNote(8, 150, 152, 18));
     const badge = W.mode === "offline" ? "備援播放（只播斷線前已核可的）" : W.mode === "paused" ? "已暫停" : null;
     if (badge) { s768.append(el("div", { class: "badge", text: badge })); sw.append(el("div", { class: "badge", text: badge })); }
   }
   fitWalls();
   const n = W.queue.length;
   $("#meter").textContent = W.mode === "live" ? (n ? `等候播出 ${n} 則 → 每則停留 ${secsFor(n)} 秒（原型以 ${SPEED} 倍速播放）` : "沒有新留言：各星球維持顯示最新一則")
-    : W.mode === "offline" ? "斷線中：畫面維持斷線前已核可的留言；新留言等重新連線後再播" : W.mode === "pre" ? "開場前：播活動畫面與 QR Code，等記者會開始" : "已暫停：畫面停在目前這則";
+    : W.mode === "offline" ? "斷線中：畫面維持斷線前已核可的留言；超過 5 分鐘切到活動畫面；新留言等重新連線後再播" : W.mode === "pre" ? "開場前：播活動畫面與 QR Code，等記者會開始" : "已暫停：畫面停在目前這則";
 }
 $("#surge").addEventListener("click", () => {
   for (let i = 0; i < 10; i++) { const b = pool[(i + W.idx) % pool.length]; W.seq = (W.seq || 100) + 1; W.queue.push({ ...b, code: "#N" + W.seq }); }   // 每則唯一代號
@@ -1283,8 +1303,9 @@ $$("[data-opsmode]").forEach(b => b.addEventListener("click", () => setMode(b.da
 /* ---------- 後台原型（登入＋5 頁；設定會影響手機原型） ---------- */
 const ADM = { logged: false, page: "msgs", fStatus: "全部", fPlanet: "全部", q: "" };
 const STATUSES = ["已展示", "已核可", "待人工確認", "不予展示", "已隱藏"];
-const MSGS = SAMPLE.map(function (r, i) { return { code: pool[i].code, p: r[0], c: r[1], t: r[2], st: STATUSES[i % STATUSES.length], tm: "12/29 14:" + String(2 + i * 3).padStart(2, "0") }; });
-const SETTINGS = { phase: "記者會", open: true, max: 40, rate: 3 };
+const MSGS = SAMPLE.map(function (r, i) { return { code: pool[i].code, p: r[0], c: r[1], t: r[2], st: STATUSES[i % 2], tm: "12/29 14:" + String(2 + i * 3).padStart(2, "0") }; })
+  .concat([["#K41", "stage", "桃園市", "想看一場音樂會", "待人工確認"], ["#K42", "books", "新竹市", "買東西買東西", "不予展示"], ["#K43", "film", "屏東縣", "想看國片首映", "已隱藏"]].map(r => ({ code: r[0], p: r[1], c: r[2], t: r[3], st: r[4], tm: "12/29 14:40" })));   // 沒有公開的範例只在後台
+const SETTINGS = { phase: "記者會", open: true, max: 40, rate: 5 };
 PLANETS.forEach(function (p) { p.on = true; });
 const ADM_PAGES = [["msgs", "全部留言"], ["planets", "星球設定"], ["settings", "活動設定"], ["export", "匯出資料"], ["#ops", "待審核留言"], ["#ops", "舞台控制台"]];
 function admToast(t) { const n = $("#admToast"); if (!n) return; n.textContent = t; n.hidden = false; clearTimeout(admToast.t); admToast.t = setTimeout(function () { n.hidden = true; }, 2500); }
@@ -1469,13 +1490,13 @@ function onReview(r) {
   const it = r.mine, m = MSGS.find(x => x.code === it.code), ok = r.res === "已核可";
   it.t = (r.ai || "").trim();
   if (m) { m.st = ok ? "已核可" : "不予展示"; m.t = it.t; }
-  if (ok) { SAMPLE.unshift([it.p, it.c === "不願透露" ? "" : it.c, it.t, it.code]); if (SETTINGS.phase === "記者會") W.queue.push(it); else { W.latest[it.p] = it; W.shown++; if (m) m.st = "已展示"; } renderExplore(); renderOnline(); }
+  if (ok) { countOnce(it); SAMPLE.unshift([it.p, it.c === "不願透露" ? "" : it.c, it.t, it.code]); if (SETTINGS.phase === "記者會") W.queue.push(it); else { W.latest[it.p] = it; if (m) m.st = "已展示"; } renderExplore(); renderOnline(); }
   renderAdmin(); renderOps();
-  if (P.code === it.code && P.step === 3) { P.status = ok ? "approved" : "rejected"; if (ok) showToast(SETTINGS.phase === "記者會" ? (W.mode === "live" ? "審核通過，排隊上牆中" : "審核通過；牆面目前暫停，恢復後播出") : "審核通過，已出現在網站「大家的訊號」"); renderPhone(); }
+  if (P.code === it.code && P.step === 3) { P.status = ok ? "approved" : "rejected"; if (ok) showToast(SETTINGS.phase === "記者會" ? "審核通過" : "審核通過，已出現在網站「大家的訊號」"); renderPhone(); }
 }
 function onAir(it) {
   const m = MSGS.find(x => x.code === it.code); if (m) m.st = "已展示";
-  if (P.code === it.code && P.step === 3 && P.status !== "onair") { P.status = "onair"; showToast("你的訊號 " + it.code + " 正在牆上播出！抬頭看看"); renderPhone(); }
+  if (P.code === it.code && P.step === 3 && P.status !== "onair") { P.status = "onair"; showToast("你的訊號正在牆上播出！抬頭看看"); renderPhone(); }
 }
 
 
@@ -1490,19 +1511,17 @@ let siteDev = "pc";
 function renderOnline() {
   const host = $("#site"); if (!host) return;
   host.className = "site " + siteDev;
-  const latest = PLANETS.map(p => [p, W.latest[p.id] && !W.removed.has(W.latest[p.id].code) ? W.latest[p.id] : null]);
+  const latest = PLANETS.map(p => [p, SAMPLE.find(r => r[0] === p.id)]);   // 已公開的留言，新的在前
   host.replaceChildren(
     el("div", { class: "sbar" }, el("b", { text: "標誌　藝文星際通訊站" }), el("a", { href: "#flow", class: "btn sm", text: "發射我的訊號" })),
     el("div", { class: "shero" }, el("h2", { text: "下一次，你想用文化幣展開什麼冒險？" }),
       el("p", { class: "hint", text: "選一顆星球，留下 40 字內的探索訊號。審核通過後會出現在這裡。" }),
-      el("a", { href: "#flow", class: "btn pri", text: "發射我的訊號 →" }),
-      el("div", { class: "sstats" }, el("div", {}, el("b", { text: String(128 + W.shown) }), "累積訊號"), el("div", {}, el("b", { text: Math.min(22, 9 + W.cities.size) + "／22" }), "縣市已發射"))),
-    el("div", { class: "ssec" }, el("b", { text: "訊號宇宙：每顆星球最新的訊號" }),
+      el("a", { href: "#flow", class: "btn pri", text: "發射我的訊號 →" })),
+    el("div", { class: "ssec" }, el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px" }, el("b", { text: "訊號宇宙：每顆星球最新的訊號" }), el("a", { href: "#explore", text: "看全部 →" })),
       el("div", { class: "splanets" }, ...latest.map(([p, it]) => el("div", { class: "sp" }, el("div", { class: "ball" }), el("b", { text: p.name }),
-        el("div", { class: "msg", text: it ? it.t : "等待訊號…" }))))),
-    el("div", { class: "ssec" }, el("div", { style: "display:flex;justify-content:space-between;align-items:center" }, el("b", { text: "最新訊號" }), el("a", { href: "#explore", text: "看全部 →" })),
-      el("div", { class: "slist" }, ...SAMPLE.slice(0, siteDev === "pc" ? 6 : 4).map(([pid, c, t]) => el("div", { class: "panel", style: "padding:10px" }, el("b", { text: t }), el("p", { class: "hint", text: planetOf(pid).name + (c ? "・" + c : "") }))))),
-    el("div", { class: "sfoot" }, el("button", { type: "button", class: "linkbtn", text: "活動規則與隱私", onclick: () => { location.hash = "#flow"; P.rules = true; renderPhone(); } }), el("span", { text: "Powered by 亞巨多媒體有限公司" })));
+        el("div", { class: "msg", text: it ? it[2] : "等待訊號…" }))))),
+    el("div", { class: "ssec" }, el("b", { text: "認識文化幣" }), el("div", { class: "chips" }, ...["文化幣官網", "下載文化幣 APP"].map(t => el("button", { class: "btn", type: "button", disabled: true, text: t + "（示意）" })))),
+    el("div", { class: "sfoot" }, el("button", { type: "button", class: "linkbtn", text: "活動規則與隱私", onclick: () => { location.hash = "#flow"; P.rules = true; renderPhone(); } })));
 }
 $$("[data-dev]").forEach(b => b.addEventListener("click", () => { siteDev = b.dataset.dev; $$("[data-dev]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderOnline(); }));
 
