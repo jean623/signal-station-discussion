@@ -301,6 +301,12 @@ nav.tabs a.done .cnt::before{content:"✓ "}
 .flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
 .flowline span{border:1.5px solid var(--ink);border-radius:6px;padding:4px 9px;background:var(--surface)}
 .flowline i{color:var(--muted);font-style:normal}
+.lookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px;margin:16px 0}
+.look{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.look video{display:block;width:100%;background:#000;object-fit:contain}
+.look .body{padding:14px 16px 16px;display:grid;gap:10px}
+.look .row{display:flex;gap:8px;flex-wrap:wrap}
+.look .btn{min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <header class="top">
@@ -338,6 +344,7 @@ nav.tabs a.done .cnt::before{content:"✓ "}
   <p class="status warn"><b>請注意：</b>這裡的畫面只是原型，用來確認功能、流程和按鈕；顏色、字體、插圖等畫面，之後會依貴方主視覺，由我們延伸設計。</p>
   <div class="status" id="dbStatus" role="status">正在連線回覆系統…</div>
   <p class="hint">完整流程可以一路走：在第 1 步送出一則留言 → 第 5 步核可 → 第 4 步看它上牆，手機也會跳通知。</p>
+  <p><a class="btn" href="#look">看訊號牆的畫面設計，挑一版 →</a></p>
   <p><a class="btn pri" href="#flow" id="startBtn">開始：第 1 步 手機留言 →</a>　<span class="hint">請先在右上角填稱呼；可以分次填、隨時改。</span></p>
   <div class="panel">
     <h3>參加者流程（一）：從掃碼到送出</h3>
@@ -539,6 +546,14 @@ flowchart TD
   <div class="qlist" data-sec="copy" style="max-width:760px"></div>
 </section>
 
+<!-- 畫面設計挑選：影片與可操作版放在 pages/options/ -->
+<section class="view" id="v-look" data-view="look" hidden>
+  <h1>挑選訊號牆的畫面設計</h1>
+  <p class="lead">每一版都有影片，也可以自己操作看看。看完請在最下面選一版。影片裡的留言是示範，五顆星球和太空人都依貴方主視覺延伸。</p>
+  <div class="lookgrid" id="looks"></div>
+  <div class="qlist" data-sec="look" style="max-width:760px"></div>
+</section>
+
 <section class="view" id="v-all" data-view="all" hidden>
   <h1>回覆總覽</h1>
   <div class="panel" id="allSummary"></div>
@@ -575,6 +590,14 @@ const chars = t => [...t].length;
 
 /* ---------- 題庫 ---------- */
 const S = "single", M = "multi", T = "text";
+/* 畫面設計版本：n 對應 options/<n>-stage.mp4、<n>-hall.mp4、<n>.html */
+const LOOKS = [
+  { n: 1, name: "文化幣送訊號", d: "新留言像一枚文化幣，拖著彩帶飛向訊號站，撞出震波後放大成字。" },
+  { n: 2, name: "文化幣星門", d: "文化幣化成一道光環，打開星門，新留言的星球從門裡出來，字一起放大。" },
+  { n: 3, name: "星際雷達", d: "文化幣是太陽系的中心，雷達掃到新訊號，鏡頭就飛到那顆星球讀留言。" },
+  { n: 4, name: "全息訊號站", d: "訊號先是一團光點，在太空站上解碼成大字，旁邊的星球帶著其他人的留言繞行。" },
+  { n: 5, name: "星球地平線", d: "站在巨大的星球上抬頭看，留言是夜空裡最大的字；換一則，整個世界就轉到下一顆星球。" },
+];
 const QUESTIONS = [
   { id:"G1", sec:"uflow", q:"時程｜請先填記者會：①日期 ②開始與預計結束時間 ③主要流程；以及 ④希望看到測試版的日期 ⑤正式交付（我方完成、可驗收）的日期", type:T, rec:-1 },
   { id:"N1", sec:"uflow", q:"網站什麼時候上線、讓民眾可以瀏覽？（請在補充寫日期與時間）", type:S, opts:["記者會之前就上線", "記者會當天上線", "其他（寫在補充）"], rec:-1, need:"all" },
@@ -625,6 +648,8 @@ const QUESTIONS = [
   { id:"T12", sec:"copy", q:"結果頁標題：「訊號已發射！」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T17", sec:"copy", q:"需要關心的訊息：「我們收到你的訊號，也很在意你的狀況。如果需要有人聊聊，可以撥打 1925 安心專線（24 小時）。」", type:S, opts:["照這樣用","要修改"], rec:-1 },
   { id:"T23", sec:"copy", q:"QR Code 引導：「用手機掃描，加入星際通訊站」", type:S, opts:["照這樣用","要修改"], rec:-1 },
+  { id:"V1", sec:"look", q:"最喜歡哪一版？", type:S, opts:[...LOOKS.map(x => "選項 " + x.n + "：" + x.name), "都不合適，或想混搭（寫在補充）"], rec:-1, need:[LOOKS.length] },
+  { id:"V2", sec:"look", q:"喜歡哪裡？想調整哪裡？（例如某一版的文字效果、某顆星球、速度快慢）", type:T, rec:-1 },
 ];
 /* ---------- 選項示意圖（灰階小圖，讓題目少字好懂） ---------- */
 function vS(b) { return '<svg viewBox="0 0 120 70" class="viz" aria-hidden="true">' + b + '</svg>'; }
@@ -697,7 +722,7 @@ const CLIENT = {
   RA5: { d: "12/07", a: "要修改：1 分鐘最多 5 則", us: "已改成 1 分鐘最多 5 則" },
   T12: { d: "12/07", a: "是否有可能分享到 IG／Threads 等青少年常用的社群平台", us: "可以，標題不變，結果頁加「分享給朋友」按鈕：按了會打開手機的分享選單，由參加者選 App（出現哪些 App 依手機而定）；不支援時改成複製文字。分享的是活動邀請，不含留言內容" },
 };
-const SECNAME = { uflow: "參加者流程", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
+const SECNAME = { uflow: "參加者流程", look: "挑選畫面", flow: "手機留言", explore: "大家的訊號", online: "全國線上網站", wall: "LED 訊號牆", ops: "控制台與審核", pages: "後台原型", req: "需求總表", copy: "文字確認" };
 
 /* ---------- 回覆：每人每題一筆，選了就自動存 ---------- */
 let db = null, canWrite = true, me = store.get("cs-cid", null);
@@ -732,8 +757,20 @@ function copyText() {
 
 /* ---------- 步驟導覽：編號、每步進度、上一步／下一步、回覆總覽 ---------- */
 const STEPS = [["overview", "開始", ["uflow"]], ["flow", "手機留言", ["flow"]], ["online", "全國線上網站", ["online"]], ["explore", "大家的訊號", ["explore"]], ["wall", "LED 訊號牆", ["wall"]],
-  ["ops", "控制台與審核", ["ops"]], ["pages", "後台", ["pages"]], ["req", "需求總表", ["req"]], ["copy", "文字確認", ["copy"]], ["all", "回覆總覽", []]];
+  ["ops", "控制台與審核", ["ops"]], ["pages", "後台", ["pages"]], ["req", "需求總表", ["req"]], ["copy", "文字確認", ["copy"]], ["look", "挑選畫面", ["look"]], ["all", "回覆總覽", []]];
 const stepCount = st => { const qs = QUESTIONS.filter(q => st[2].includes(q.sec) && active(q)); return [qs.filter(isDone).length, qs.length]; };
+function renderLooks() {
+  $("#looks").replaceChildren(...LOOKS.map(x => {
+    const v = el("video", { playsinline: "", preload: "none" }); v.controls = v.muted = v.loop = true;
+    const kinds = [["stage", "舞台版", "1792/768"], ["hall", "廊道版", "1/1"]];
+    const show = n => { const [k, t, ar] = kinds[n]; v.pause(); v.style.aspectRatio = ar; v.poster = `options/${x.n}-${k}.jpg`; v.src = `options/${x.n}-${k}.mp4`; v.setAttribute("aria-label", `選項 ${x.n} ${t}影片`); bs.forEach((b, m) => b.setAttribute("aria-pressed", String(m === n))); };
+    const bs = kinds.map((k, n) => el("button", { class: "btn sm", type: "button", text: k[1], onclick: () => show(n) }));
+    show(0);
+    return el("article", { class: "look" }, v, el("div", { class: "body" }, el("h3", { text: "選項 " + x.n + "　" + x.name }), el("p", { text: x.d }),
+      el("div", { class: "row" }, ...bs, el("a", { class: "btn sm pri", href: `options/${x.n}.html`, target: "_blank", rel: "noopener", text: "操作看看（開新分頁）" }))));
+  }));
+}
+addEventListener("hashchange", () => $$("#looks video").forEach(v => v.pause()));
 function renderNav() {
   const nav = $("nav.tabs"); const cur = location.hash.slice(1) || "overview";
   nav.replaceChildren(...STEPS.map((st, i) => {
@@ -747,7 +784,7 @@ function renderStepNav() {
   STEPS.forEach((st, i) => {
     const v = $("#v-" + st[0]); if (!v) return;
     v.querySelector(".stepnav")?.remove();
-    if (!["overview", "all", "req", "copy"].includes(st[0]) && !v.querySelector(".protonote"))   // 每個原型頁都提醒：只確認功能，不代表畫面設計
+    if (!["overview", "all", "req", "copy", "look"].includes(st[0]) && !v.querySelector(".protonote"))   // 每個原型頁都提醒：只確認功能，不代表畫面設計
       v.querySelector("h1").after(el("p", { class: "hint protonote", text: "原型只用來確認功能和按鈕，不代表最後的畫面設計。" }));
     const prev = STEPS[i - 1], next = STEPS[i + 1];
     v.append(el("div", { class: "stepnav" },
@@ -1042,7 +1079,7 @@ async function connectDb() {
 }
 
 /* ---------- 分頁 ---------- */
-const VIEWS = ["overview", "flow", "online", "explore", "wall", "ops", "pages", "req", "copy", "all"];
+const VIEWS = ["overview", "flow", "online", "explore", "wall", "ops", "pages", "req", "copy", "look", "all"];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
   for (const s of $$(".view")) s.hidden = s.dataset.view !== v;
@@ -1052,6 +1089,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { route(); renderNav(); renderOnline(); });
+renderLooks();
 
 /* ---------- 手機留言原型 ---------- */
 const PLANETS = [
