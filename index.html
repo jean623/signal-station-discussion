@@ -590,11 +590,11 @@ const chars = t => [...t].length;
 
 /* ---------- 題庫 ---------- */
 const S = "single", M = "multi", T = "text";
-/* 畫面設計版本：n 對應 options/<n>-stage.mp4、<n>-hall.mp4、<n>.html */
+/* 畫面設計版本：n 是給業主看的編號；f 是檔名 options/<f>-stage.mp4、<f>-hall.mp4、<f>.html。檔名不可重複使用，否則瀏覽器會放到舊影片 */
 const LOOKS = [
-  { n: 1, name: "星際雷達", d: "文化幣是太陽系的中心，雷達掃到新訊號，鏡頭就飛到那顆星球讀留言。" },
-  { n: 2, name: "全息訊號站", d: "訊號先是一團光點，在太空站上解碼成大字，旁邊的星球帶著其他人的留言繞行。" },
-  { n: 3, name: "星球地平線", d: "站在巨大的星球上抬頭看，留言是夜空裡最大的字；換一則，整個世界就轉到下一顆星球。" },
+  { n: 1, f: 3, name: "星際雷達", d: "文化幣是太陽系的中心，雷達掃到新訊號，鏡頭就飛到那顆星球讀留言。" },
+  { n: 2, f: 4, name: "全息訊號站", d: "訊號先是一團光點，在太空站上解碼成大字，旁邊的星球帶著其他人的留言繞行。" },
+  { n: 3, f: 5, name: "星球地平線", d: "站在巨大的星球上抬頭看，留言是夜空裡最大的字；換一則，整個世界就轉到下一顆星球。" },
 ];
 const QUESTIONS = [
   { id:"G1", sec:"uflow", q:"時程｜請先填記者會：①日期 ②開始與預計結束時間 ③主要流程；以及 ④希望看到測試版的日期 ⑤正式交付（我方完成、可驗收）的日期", type:T, rec:-1 },
@@ -761,11 +761,11 @@ function renderLooks() {
   $("#looks").replaceChildren(...LOOKS.map(x => {
     const v = el("video", { playsinline: "", preload: "none" }); v.controls = v.muted = v.loop = true;
     const kinds = [["stage", "舞台版", "1792/768"], ["hall", "廊道版", "1/1"]];
-    const show = n => { const [k, t, ar] = kinds[n]; v.pause(); v.style.aspectRatio = ar; v.poster = `options/${x.n}-${k}.jpg`; v.src = `options/${x.n}-${k}.mp4`; v.setAttribute("aria-label", `選項 ${x.n} ${t}影片`); bs.forEach((b, m) => b.setAttribute("aria-pressed", String(m === n))); };
+    const show = n => { const [k, t, ar] = kinds[n]; v.pause(); v.style.aspectRatio = ar; v.poster = `options/${x.f}-${k}.jpg`; v.src = `options/${x.f}-${k}.mp4`; v.setAttribute("aria-label", `選項 ${x.n} ${t}影片`); bs.forEach((b, m) => b.setAttribute("aria-pressed", String(m === n))); };
     const bs = kinds.map((k, n) => el("button", { class: "btn sm", type: "button", text: k[1], onclick: () => show(n) }));
     show(0);
     return el("article", { class: "look" }, v, el("div", { class: "body" }, el("h3", { text: "選項 " + x.n + "　" + x.name }), el("p", { text: x.d }),
-      el("div", { class: "row" }, ...bs, el("a", { class: "btn sm pri", href: `options/${x.n}.html`, target: "_blank", rel: "noopener", text: "操作看看（開新分頁）" }))));
+      el("div", { class: "row" }, ...bs, el("a", { class: "btn sm pri", href: `options/${x.f}.html`, target: "_blank", rel: "noopener", text: "操作看看（開新分頁）" }))));
   }));
 }
 addEventListener("hashchange", () => $$("#looks video").forEach(v => v.pause()));
